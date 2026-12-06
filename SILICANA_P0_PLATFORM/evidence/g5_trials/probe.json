@@ -1,0 +1,11 @@
+{
+  "adapter": "http://127.0.0.1:11434/api/generate",
+  "authority": "NO_AUTHORITY_GRANTED",
+  "available": true,
+  "enabled": true,
+  "mode": "LOCAL_ONLY",
+  "model": "qwen2.5-coder:3b",
+  "model_count": 1,
+  "paid_ai_allowed": false,
+  "real_inference_completed": false
+}

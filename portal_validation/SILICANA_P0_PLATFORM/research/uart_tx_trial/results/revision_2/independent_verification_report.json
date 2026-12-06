@@ -1,0 +1,9 @@
+{
+  "engineering_qualified": false,
+  "failure_type": "JSONDecodeError",
+  "http_status": null,
+  "independent_rtl_verified": false,
+  "mechanical_pass": false,
+  "note": "No automatic retry and no credential data recorded.",
+  "outcome": "FAIL_OR_INCONCLUSIVE"
+}

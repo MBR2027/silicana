@@ -1,0 +1,28 @@
+{
+  "gate": "PORTAL-DATA-003-NATIVE",
+  "result": "PASS",
+  "database": "local-native-postgresql-18-isolated-role-and-databases",
+  "schema_version": 1,
+  "proposal_id": "92a8f3ed-322e-4ece-a82c-5f42b03a138c",
+  "record_sha256": "9fba09c3acd38f234db07453970e64305eb5424e68cc3383f2a9ac40aa9f164f",
+  "parent_file_sha256_before_and_after": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7",
+  "dump_sha256": "b6f87ac4c46ae1d7246253ed0cf4b090720f917bbccb52227f8480b347bdfbc3",
+  "dump_bytes": 5625,
+  "migration": "SCHEMA_V1_CREATED",
+  "verified": [
+    "schema_v1_migration",
+    "idempotent_migration",
+    "proposal_commit",
+    "audit_event",
+    "new_process_readback",
+    "forbidden_authority_rejection",
+    "stale_pin_rejection",
+    "forged_acceptance_rejection",
+    "pg_dump_custom_format",
+    "restored_new_database_readback",
+    "original_parent_byte_integrity"
+  ],
+  "customer_ready": false,
+  "canonical_sds_authority": "UNCHANGED",
+  "note": "Temporary isolated native PG databases; original Studio data untouched."
+}

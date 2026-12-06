@@ -1,0 +1,1993 @@
+[
+  {
+    "id": "D01.01",
+    "parent": "D01",
+    "name": "Use cases and workload",
+    "scope": "Use cases and workload engineering coverage",
+    "applicability": "Any product",
+    "primary_owner": "Product architect",
+    "shared_owners": "Customer, system architect",
+    "inputs": "Customer workloads and mission",
+    "outputs": "Workload suite and performance envelope",
+    "dependencies": [
+      "D03",
+      "D04",
+      "D06"
+    ],
+    "acceptance": "All contracted workload cases have measurable throughput, latency and operating conditions",
+    "evidence": "Workload acceptance matrix",
+    "review_required": "Product architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D01.02",
+    "parent": "D01",
+    "name": "Commercial scope and responsibility",
+    "scope": "Commercial scope and responsibility engineering coverage",
+    "applicability": "Any engagement",
+    "primary_owner": "Product architect",
+    "shared_owners": "Customer, program lead",
+    "inputs": "Delivery boundary, budget, schedule",
+    "outputs": "Scope and exclusions",
+    "dependencies": [
+      "D14",
+      "D23",
+      "D24"
+    ],
+    "acceptance": "Each deliverable has one accountable owner and explicit acceptance boundary",
+    "evidence": "Signed scope matrix",
+    "review_required": "Product architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D01.03",
+    "parent": "D01",
+    "name": "Product targets and tradeoffs",
+    "scope": "Product targets and tradeoffs engineering coverage",
+    "applicability": "Any product",
+    "primary_owner": "Product architect",
+    "shared_owners": "System, technology leads",
+    "inputs": "Workload, market, cost constraints",
+    "outputs": "PPA and cost budgets",
+    "dependencies": [
+      "D02",
+      "D15",
+      "D21"
+    ],
+    "acceptance": "Budget allocations reconcile with approved product targets",
+    "evidence": "Budget reconciliation report",
+    "review_required": "Product architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D01.04",
+    "parent": "D01",
+    "name": "Mission and operating envelope",
+    "scope": "Mission and operating envelope engineering coverage",
+    "applicability": "Any product",
+    "primary_owner": "Product architect",
+    "shared_owners": "Reliability, customer",
+    "inputs": "Environment, lifetime, usage",
+    "outputs": "Operating and mission profile",
+    "dependencies": [
+      "D10",
+      "D22"
+    ],
+    "acceptance": "Each required mode has bounded environment and duty cycle or explicit open decision",
+    "evidence": "Mission profile review",
+    "review_required": "Product architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D02.01",
+    "parent": "D02",
+    "name": "Functional partition",
+    "scope": "Functional partition engineering coverage",
+    "applicability": "Multiple functional blocks",
+    "primary_owner": "SoC architect",
+    "shared_owners": "Subsystem architects",
+    "inputs": "Use cases and responsibility",
+    "outputs": "Block boundary and ownership map",
+    "dependencies": [
+      "D03",
+      "D04",
+      "D05"
+    ],
+    "acceptance": "Each required function assigned exactly one accountable partition",
+    "evidence": "Allocation trace matrix",
+    "review_required": "SoC architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D02.02",
+    "parent": "D02",
+    "name": "Interface and integration architecture",
+    "scope": "Interface and integration architecture engineering coverage",
+    "applicability": "Multiple interacting components",
+    "primary_owner": "SoC architect",
+    "shared_owners": "Interface, IP leads",
+    "inputs": "Partition and traffic",
+    "outputs": "Interface and integration map",
+    "dependencies": [
+      "D05",
+      "D06",
+      "D14"
+    ],
+    "acceptance": "Every required connection has compatible producer and consumer contracts",
+    "evidence": "Interface audit",
+    "review_required": "SoC architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D02.03",
+    "parent": "D02",
+    "name": "Resource and budget allocation",
+    "scope": "Resource and budget allocation engineering coverage",
+    "applicability": "Shared resources or performance targets",
+    "primary_owner": "SoC architect",
+    "shared_owners": "System analysis leads",
+    "inputs": "Product budgets and demand",
+    "outputs": "Allocated latency, bandwidth, power, area",
+    "dependencies": [
+      "D01",
+      "D21"
+    ],
+    "acceptance": "Allocated budgets plus reserves fit approved system limits",
+    "evidence": "Budget model",
+    "review_required": "SoC architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D02.04",
+    "parent": "D02",
+    "name": "Mode and configuration composition",
+    "scope": "Mode and configuration composition engineering coverage",
+    "applicability": "Multiple operating configurations",
+    "primary_owner": "SoC architect",
+    "shared_owners": "Power, boot, security leads",
+    "inputs": "Product modes and dependencies",
+    "outputs": "Mode compatibility matrix",
+    "dependencies": [
+      "D09",
+      "D10",
+      "D11"
+    ],
+    "acceptance": "All supported mode combinations evaluated; illegal combinations identified",
+    "evidence": "Mode reachability review",
+    "review_required": "SoC architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D03.01",
+    "parent": "D03",
+    "name": "CPU and instruction execution",
+    "scope": "CPU and instruction execution engineering coverage",
+    "applicability": "Programmable CPU present",
+    "primary_owner": "Compute architect",
+    "shared_owners": "Firmware, security",
+    "inputs": "ISA, privilege, workload",
+    "outputs": "Core and architectural feature contract",
+    "dependencies": [
+      "D04",
+      "D11",
+      "D25"
+    ],
+    "acceptance": "Selected ISA and feature tests meet contracted conformance scope",
+    "evidence": "Architecture test results",
+    "review_required": "Compute architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D03.02",
+    "parent": "D03",
+    "name": "Accelerator and DSP datapath",
+    "scope": "Accelerator and DSP datapath engineering coverage",
+    "applicability": "Accelerator present",
+    "primary_owner": "Compute architect",
+    "shared_owners": "DV, software",
+    "inputs": "Algorithms, numeric accuracy, throughput",
+    "outputs": "Datapath and numerical contract",
+    "dependencies": [
+      "D04",
+      "D18"
+    ],
+    "acceptance": "Error and throughput measured against approved reference model",
+    "evidence": "Numerical comparison",
+    "review_required": "Compute architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D03.03",
+    "parent": "D03",
+    "name": "Scheduling and concurrency",
+    "scope": "Scheduling and concurrency engineering coverage",
+    "applicability": "Multiple execution contexts",
+    "primary_owner": "Compute architect",
+    "shared_owners": "Interconnect, firmware",
+    "inputs": "Workload, dependencies, priorities",
+    "outputs": "Scheduling and synchronization contract",
+    "dependencies": [
+      "D05",
+      "D25"
+    ],
+    "acceptance": "Stress workloads meet specified progress and ordering rules",
+    "evidence": "Concurrency test report",
+    "review_required": "Compute architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D03.04",
+    "parent": "D03",
+    "name": "Compute exceptions and recovery",
+    "scope": "Compute exceptions and recovery engineering coverage",
+    "applicability": "Compute faults or interrupts exposed",
+    "primary_owner": "Compute architect",
+    "shared_owners": "Security, firmware",
+    "inputs": "Fault model and recovery needs",
+    "outputs": "Exception and recovery contract",
+    "dependencies": [
+      "D11",
+      "D22",
+      "D25"
+    ],
+    "acceptance": "All specified exception classes produce expected state and recovery",
+    "evidence": "Exception coverage matrix",
+    "review_required": "Compute architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D04.01",
+    "parent": "D04",
+    "name": "On-chip memory macros",
+    "scope": "On-chip memory macros engineering coverage",
+    "applicability": "SRAM or ROM instantiated",
+    "primary_owner": "Memory architect",
+    "shared_owners": "IP, DFT",
+    "inputs": "Capacity, ports, PVT, ECC",
+    "outputs": "Macro and access contract",
+    "dependencies": [
+      "D12",
+      "D14",
+      "D15"
+    ],
+    "acceptance": "Access timing and capacity match selected macro and required modes",
+    "evidence": "Macro qualification and tests",
+    "review_required": "Memory architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D04.02",
+    "parent": "D04",
+    "name": "Cache hierarchy",
+    "scope": "Cache hierarchy engineering coverage",
+    "applicability": "Caching present",
+    "primary_owner": "Memory architect",
+    "shared_owners": "Compute, interconnect",
+    "inputs": "Workload, sharing, consistency",
+    "outputs": "Capacity, line, associativity and policy contract",
+    "dependencies": [
+      "D03",
+      "D05"
+    ],
+    "acceptance": "Hit/miss, eviction and coherence scenarios match approved policy",
+    "evidence": "Cache model comparison",
+    "review_required": "Memory architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D04.03",
+    "parent": "D04",
+    "name": "External DRAM and HBM",
+    "scope": "External DRAM and HBM engineering coverage",
+    "applicability": "External DRAM or stacked memory present",
+    "primary_owner": "Memory architect",
+    "shared_owners": "Interface, package",
+    "inputs": "Capacity, bandwidth, memory type",
+    "outputs": "Controller, PHY and memory organization contract",
+    "dependencies": [
+      "D06",
+      "D07",
+      "D16"
+    ],
+    "acceptance": "Training, refresh and sustained bandwidth meet bound configuration",
+    "evidence": "Controller/PHY qualification report",
+    "review_required": "Memory architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D04.04",
+    "parent": "D04",
+    "name": "Memory integrity and repair boundary",
+    "scope": "Memory integrity and repair boundary engineering coverage",
+    "applicability": "ECC, parity or redundancy required",
+    "primary_owner": "Memory architect",
+    "shared_owners": "DFT, reliability",
+    "inputs": "Fault model, macro repair capability",
+    "outputs": "Integrity and repair interface",
+    "dependencies": [
+      "D12",
+      "D22"
+    ],
+    "acceptance": "Specified correctable and detectable fault classes exercised",
+    "evidence": "Fault injection and repair results",
+    "review_required": "Memory architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D05.01",
+    "parent": "D05",
+    "name": "Address spaces and translation",
+    "scope": "Address spaces and translation engineering coverage",
+    "applicability": "Addressed transactions present",
+    "primary_owner": "Interconnect architect",
+    "shared_owners": "HSI, security",
+    "inputs": "Initiator views, regions, translation policy",
+    "outputs": "Map and translation contract",
+    "dependencies": [
+      "D11",
+      "D25"
+    ],
+    "acceptance": "No unapproved overlaps; translations and permissions match defined views",
+    "evidence": "Map audit and access tests",
+    "review_required": "Interconnect architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D05.02",
+    "parent": "D05",
+    "name": "Routing and flow control",
+    "scope": "Routing and flow control engineering coverage",
+    "applicability": "Shared transaction transport",
+    "primary_owner": "Interconnect architect",
+    "shared_owners": "Compute, memory",
+    "inputs": "Traffic, endpoints, capacity",
+    "outputs": "Routing, arbitration and credit contract",
+    "dependencies": [
+      "D03",
+      "D04"
+    ],
+    "acceptance": "No prohibited loss or deadlock under stated assumptions; service bounds met",
+    "evidence": "Formal and stress results",
+    "review_required": "Interconnect architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D05.03",
+    "parent": "D05",
+    "name": "Coherence and ordering",
+    "scope": "Coherence and ordering engineering coverage",
+    "applicability": "Shared coherent resources or ordering constraints",
+    "primary_owner": "Interconnect architect",
+    "shared_owners": "Compute, memory",
+    "inputs": "Consistency model and agents",
+    "outputs": "Coherence and ordering contract",
+    "dependencies": [
+      "D03",
+      "D04",
+      "D18"
+    ],
+    "acceptance": "Required litmus tests and coherence invariants pass",
+    "evidence": "Protocol verification results",
+    "review_required": "Interconnect architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D05.04",
+    "parent": "D05",
+    "name": "QoS and performance",
+    "scope": "QoS and performance engineering coverage",
+    "applicability": "Shared bandwidth or latency targets",
+    "primary_owner": "Interconnect architect",
+    "shared_owners": "System, DV",
+    "inputs": "Traffic envelopes, budgets",
+    "outputs": "Service classes and performance contract",
+    "dependencies": [
+      "D01",
+      "D21"
+    ],
+    "acceptance": "Per-class latency and throughput meet defined load conditions",
+    "evidence": "Performance workload report",
+    "review_required": "Interconnect architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D06.01",
+    "parent": "D06",
+    "name": "PCIe and CXL",
+    "scope": "PCIe and CXL engineering coverage",
+    "applicability": "Selected external protocol",
+    "primary_owner": "Interface architect",
+    "shared_owners": "HSI, IP, PHY",
+    "inputs": "Role, version, lanes, traffic",
+    "outputs": "Protocol and configuration contract",
+    "dependencies": [
+      "D07",
+      "D14",
+      "D25"
+    ],
+    "acceptance": "Applicable protocol and interoperability tests pass for chosen profile",
+    "evidence": "Protocol compliance evidence",
+    "review_required": "Interface architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D06.02",
+    "parent": "D06",
+    "name": "UCIe and die-to-die links",
+    "scope": "UCIe and die-to-die links engineering coverage",
+    "applicability": "Die-to-die link used",
+    "primary_owner": "Interface architect",
+    "shared_owners": "Package, IP",
+    "inputs": "Die roles, package, protocol mapping",
+    "outputs": "Link and adaptation contract",
+    "dependencies": [
+      "D14",
+      "D16"
+    ],
+    "acceptance": "Selected link modes, initialization and error handling meet agreed profile",
+    "evidence": "Link integration tests",
+    "review_required": "Interface architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D06.03",
+    "parent": "D06",
+    "name": "Ethernet and other serial protocols",
+    "scope": "Ethernet and other serial protocols engineering coverage",
+    "applicability": "Network or serial link selected",
+    "primary_owner": "Interface architect",
+    "shared_owners": "AMS, DV",
+    "inputs": "Rates, framing, roles",
+    "outputs": "Protocol stack boundary",
+    "dependencies": [
+      "D07",
+      "D18"
+    ],
+    "acceptance": "Frame handling and error cases meet selected protocol profile",
+    "evidence": "Protocol verification report",
+    "review_required": "Interface architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D06.04",
+    "parent": "D06",
+    "name": "PHY integration boundary",
+    "scope": "PHY integration boundary engineering coverage",
+    "applicability": "Separate PHY or hard transceiver",
+    "primary_owner": "Interface architect",
+    "shared_owners": "AMS, clock, package",
+    "inputs": "Lane map, reference clocks, electrical profile",
+    "outputs": "Controller/PHY interface contract",
+    "dependencies": [
+      "D07",
+      "D08",
+      "D16"
+    ],
+    "acceptance": "Lane, polarity and clock/reset interface mappings reconcile",
+    "evidence": "Interface conformance matrix",
+    "review_required": "Interface architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D07.01",
+    "parent": "D07",
+    "name": "Data converters and analog signal path",
+    "scope": "Data converters and analog signal path engineering coverage",
+    "applicability": "Analog conversion present",
+    "primary_owner": "AMS lead",
+    "shared_owners": "System, DV",
+    "inputs": "Signal range, resolution, bandwidth",
+    "outputs": "Transfer, noise and linearity contract",
+    "dependencies": [
+      "D01",
+      "D18"
+    ],
+    "acceptance": "INL/DNL, noise or conversion accuracy meet applicable bound targets",
+    "evidence": "Corner simulation report",
+    "review_required": "AMS lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D07.02",
+    "parent": "D07",
+    "name": "PLL and clock analog IP",
+    "scope": "PLL and clock analog IP engineering coverage",
+    "applicability": "PLL or analog clock generation used",
+    "primary_owner": "AMS lead",
+    "shared_owners": "Clock, technology",
+    "inputs": "Reference, output modes, supply",
+    "outputs": "PLL lock, jitter and operating contract",
+    "dependencies": [
+      "D08",
+      "D15"
+    ],
+    "acceptance": "Lock, jitter and frequency measured within vendor-qualified envelope",
+    "evidence": "PLL characterization and model report",
+    "review_required": "AMS lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D07.03",
+    "parent": "D07",
+    "name": "SerDes analog front end",
+    "scope": "SerDes analog front end engineering coverage",
+    "applicability": "High-speed analog lanes present",
+    "primary_owner": "AMS lead",
+    "shared_owners": "Interface, SI",
+    "inputs": "Channel, baud, modulation, supply",
+    "outputs": "TX/RX equalization and electrical contract",
+    "dependencies": [
+      "D06",
+      "D21"
+    ],
+    "acceptance": "Eye/BER and electrical budgets satisfy selected profile",
+    "evidence": "Channel simulation and qualification",
+    "review_required": "AMS lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D07.04",
+    "parent": "D07",
+    "name": "Analog references and regulators",
+    "scope": "Analog references and regulators engineering coverage",
+    "applicability": "Analog bias or on-chip regulator present",
+    "primary_owner": "AMS lead",
+    "shared_owners": "Power, technology",
+    "inputs": "Load, noise, voltage, startup",
+    "outputs": "Reference/regulator contract",
+    "dependencies": [
+      "D10",
+      "D15"
+    ],
+    "acceptance": "Load regulation, stability and startup meet bound conditions",
+    "evidence": "SPICE corner results",
+    "review_required": "AMS lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D08.01",
+    "parent": "D08",
+    "name": "Clock sources and generated clocks",
+    "scope": "Clock sources and generated clocks engineering coverage",
+    "applicability": "Clocked design",
+    "primary_owner": "Clock architect",
+    "shared_owners": "AMS, timing",
+    "inputs": "Reference and operating modes",
+    "outputs": "Clock tree logical definitions",
+    "dependencies": [
+      "D07",
+      "D21"
+    ],
+    "acceptance": "Each functional/test clock has defined source, frequency and relationship",
+    "evidence": "Clock inventory and constraint check",
+    "review_required": "Clock architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D08.02",
+    "parent": "D08",
+    "name": "Clock control and switching",
+    "scope": "Clock control and switching engineering coverage",
+    "applicability": "Gating, muxing or dynamic clocks used",
+    "primary_owner": "Clock architect",
+    "shared_owners": "Power, DV",
+    "inputs": "Mode transitions, enables",
+    "outputs": "Clock control protocol",
+    "dependencies": [
+      "D10",
+      "D18"
+    ],
+    "acceptance": "No forbidden pulse or clock transition in approved switch conditions",
+    "evidence": "Clock assertions and timing checks",
+    "review_required": "Clock architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D08.03",
+    "parent": "D08",
+    "name": "CDC architecture",
+    "scope": "CDC architecture engineering coverage",
+    "applicability": "Asynchronous or unrelated clock domains",
+    "primary_owner": "Clock architect",
+    "shared_owners": "DV, implementation",
+    "inputs": "Domain relationships and interfaces",
+    "outputs": "Crossing and synchronization plan",
+    "dependencies": [
+      "D18",
+      "D19"
+    ],
+    "acceptance": "All crossings classified; no unapproved CDC violations",
+    "evidence": "CDC analysis and waivers",
+    "review_required": "Clock architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D08.04",
+    "parent": "D08",
+    "name": "Clock distribution and test clocks",
+    "scope": "Clock distribution and test clocks engineering coverage",
+    "applicability": "Physical clock implementation or scan",
+    "primary_owner": "Clock architect",
+    "shared_owners": "DFT, PD",
+    "inputs": "Skew, insertion, test requirements",
+    "outputs": "Clock distribution and test clock constraints",
+    "dependencies": [
+      "D12",
+      "D20"
+    ],
+    "acceptance": "Skew, pulse width and test clock checks satisfy mode budgets",
+    "evidence": "CTS/STA reports",
+    "review_required": "Clock architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D09.01",
+    "parent": "D09",
+    "name": "Reset domains and release",
+    "scope": "Reset domains and release engineering coverage",
+    "applicability": "Resettable state exists",
+    "primary_owner": "Reset/boot architect",
+    "shared_owners": "Clock, DV",
+    "inputs": "Power states, clocks, reset causes",
+    "outputs": "Reset assertion/release contract",
+    "dependencies": [
+      "D08",
+      "D18"
+    ],
+    "acceptance": "Reset sequence and RDC analysis have no unresolved unsafe crossings",
+    "evidence": "RDC and reset tests",
+    "review_required": "Reset/boot architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D09.02",
+    "parent": "D09",
+    "name": "Boot and initialization",
+    "scope": "Boot and initialization engineering coverage",
+    "applicability": "Boot or initialization sequence exists",
+    "primary_owner": "Reset/boot architect",
+    "shared_owners": "Security, firmware",
+    "inputs": "ROM, configuration, power readiness",
+    "outputs": "Boot state and handoff contract",
+    "dependencies": [
+      "D11",
+      "D25"
+    ],
+    "acceptance": "All approved boot paths reach correct state or defined recovery",
+    "evidence": "Boot scenario results",
+    "review_required": "Reset/boot architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D09.03",
+    "parent": "D09",
+    "name": "Fault recovery and watchdog",
+    "scope": "Fault recovery and watchdog engineering coverage",
+    "applicability": "Recovery required",
+    "primary_owner": "Reset/boot architect",
+    "shared_owners": "Safety, firmware",
+    "inputs": "Fault sources, timeout and state policy",
+    "outputs": "Recovery and reset scope",
+    "dependencies": [
+      "D22",
+      "D25"
+    ],
+    "acceptance": "Fault triggers recover within bound or reach safe state",
+    "evidence": "Fault recovery tests",
+    "review_required": "Reset/boot architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D09.04",
+    "parent": "D09",
+    "name": "Power-on and test reset coordination",
+    "scope": "Power-on and test reset coordination engineering coverage",
+    "applicability": "Power switching or test reset modes",
+    "primary_owner": "Reset/boot architect",
+    "shared_owners": "Power, DFT",
+    "inputs": "Rail good, clock lock, test modes",
+    "outputs": "Reset sequencing matrix",
+    "dependencies": [
+      "D10",
+      "D12"
+    ],
+    "acceptance": "Release occurs only under specified prerequisites in each mode",
+    "evidence": "Sequence verification",
+    "review_required": "Reset/boot architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D10.01",
+    "parent": "D10",
+    "name": "Rails, voltage domains and states",
+    "scope": "Rails, voltage domains and states engineering coverage",
+    "applicability": "Powered silicon",
+    "primary_owner": "Low-power architect",
+    "shared_owners": "Technology, clock",
+    "inputs": "Supply limits, domain membership",
+    "outputs": "Rail and power-state contract",
+    "dependencies": [
+      "D08",
+      "D15"
+    ],
+    "acceptance": "All legal states map to qualified rails and domain memberships",
+    "evidence": "Power state audit",
+    "review_required": "Low-power architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D10.02",
+    "parent": "D10",
+    "name": "Isolation and level shifting",
+    "scope": "Isolation and level shifting engineering coverage",
+    "applicability": "Crossings between switchable or unequal supplies",
+    "primary_owner": "Low-power architect",
+    "shared_owners": "PD, DV",
+    "inputs": "Source/destination states, cell limits",
+    "outputs": "Crossing protection contract",
+    "dependencies": [
+      "D18",
+      "D20"
+    ],
+    "acceptance": "Every applicable crossing has correct protection or justified exclusion",
+    "evidence": "Static low-power checks",
+    "review_required": "Low-power architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D10.03",
+    "parent": "D10",
+    "name": "Retention and sequencing",
+    "scope": "Retention and sequencing engineering coverage",
+    "applicability": "State loss or power switching present",
+    "primary_owner": "Low-power architect",
+    "shared_owners": "Reset, firmware",
+    "inputs": "State preservation and reset policy",
+    "outputs": "Save/restore and sequence contract",
+    "dependencies": [
+      "D09",
+      "D25"
+    ],
+    "acceptance": "All legal transitions preserve required state and prevent unsafe access",
+    "evidence": "Power-aware simulation",
+    "review_required": "Low-power architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D10.04",
+    "parent": "D10",
+    "name": "DVFS and power control",
+    "scope": "DVFS and power control engineering coverage",
+    "applicability": "Dynamic voltage/frequency modes",
+    "primary_owner": "Low-power architect",
+    "shared_owners": "Clock, timing",
+    "inputs": "Operating points, regulator and PLL limits",
+    "outputs": "Transition and operating-point contract",
+    "dependencies": [
+      "D08",
+      "D21"
+    ],
+    "acceptance": "Transitions stay within qualified V/f envelope; deadlines met",
+    "evidence": "Transition assertions and corner analysis",
+    "review_required": "Low-power architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D11.01",
+    "parent": "D11",
+    "name": "Root of trust and boot integrity",
+    "scope": "Root of trust and boot integrity engineering coverage",
+    "applicability": "Security claims or authenticated boot",
+    "primary_owner": "Security architect",
+    "shared_owners": "Boot, firmware",
+    "inputs": "Assets, threats, lifecycle",
+    "outputs": "Trust and boot authentication contract",
+    "dependencies": [
+      "D09",
+      "D25"
+    ],
+    "acceptance": "Authorized images accepted and specified invalid cases rejected",
+    "evidence": "Security test and threat trace",
+    "review_required": "Security architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D11.02",
+    "parent": "D11",
+    "name": "Access isolation and privilege",
+    "scope": "Access isolation and privilege engineering coverage",
+    "applicability": "Protected resources or multiple trust levels",
+    "primary_owner": "Security architect",
+    "shared_owners": "Interconnect, HSI",
+    "inputs": "Initiator identities, policy",
+    "outputs": "Access control contract",
+    "dependencies": [
+      "D05",
+      "D25"
+    ],
+    "acceptance": "Every tested unauthorized access is blocked per policy",
+    "evidence": "Permission matrix and negative tests",
+    "review_required": "Security architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D11.03",
+    "parent": "D11",
+    "name": "Keys, OTP and fuse lifecycle",
+    "scope": "Keys, OTP and fuse lifecycle engineering coverage",
+    "applicability": "Secrets or programmable fuses present",
+    "primary_owner": "Security architect",
+    "shared_owners": "DFT, technology",
+    "inputs": "Lifecycle, map, programming permissions",
+    "outputs": "OTP/key access and lock contract",
+    "dependencies": [
+      "D12",
+      "D15"
+    ],
+    "acceptance": "Programming and access limited to authorized state and regions",
+    "evidence": "Lifecycle and lock tests",
+    "review_required": "Security architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D11.04",
+    "parent": "D11",
+    "name": "Crypto, entropy and debug security",
+    "scope": "Crypto, entropy and debug security engineering coverage",
+    "applicability": "Crypto, entropy or privileged debug required",
+    "primary_owner": "Security architect",
+    "shared_owners": "AMS, bring-up",
+    "inputs": "Algorithm/profile, threat model",
+    "outputs": "Crypto/entropy/debug controls",
+    "dependencies": [
+      "D07",
+      "D26"
+    ],
+    "acceptance": "Selected algorithm tests and applicable entropy/debug criteria pass",
+    "evidence": "Known-answer and security qualification",
+    "review_required": "Security architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D12.01",
+    "parent": "D12",
+    "name": "Scan and compression",
+    "scope": "Scan and compression engineering coverage",
+    "applicability": "Scan test selected",
+    "primary_owner": "DFT lead",
+    "shared_owners": "Clock, PD",
+    "inputs": "Fault targets, clocks, partitions",
+    "outputs": "Scan and compression architecture",
+    "dependencies": [
+      "D08",
+      "D20"
+    ],
+    "acceptance": "Chain integrity and applicable coverage/test time meet targets",
+    "evidence": "Scan DRC and ATPG reports",
+    "review_required": "DFT lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D12.02",
+    "parent": "D12",
+    "name": "Memory BIST and repair",
+    "scope": "Memory BIST and repair engineering coverage",
+    "applicability": "Memory test or redundancy required",
+    "primary_owner": "DFT lead",
+    "shared_owners": "Memory, security",
+    "inputs": "Macro test/repair ports and fault models",
+    "outputs": "MBIST/BIRA/BISR contract",
+    "dependencies": [
+      "D04",
+      "D11"
+    ],
+    "acceptance": "Required memory fault and repair cases pass within configured resources",
+    "evidence": "MBIST fault-injection results",
+    "review_required": "DFT lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D12.03",
+    "parent": "D12",
+    "name": "Test access and at-speed clocks",
+    "scope": "Test access and at-speed clocks engineering coverage",
+    "applicability": "Embedded instruments or at-speed tests",
+    "primary_owner": "DFT lead",
+    "shared_owners": "Clock, I/O",
+    "inputs": "Access modes, clock plan",
+    "outputs": "TAP/IJTAG and OCC contract",
+    "dependencies": [
+      "D08",
+      "D13"
+    ],
+    "acceptance": "Instrument reachability and capture timing meet selected modes",
+    "evidence": "Access tests and test STA",
+    "review_required": "DFT lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D12.04",
+    "parent": "D12",
+    "name": "Production test handoff",
+    "scope": "Production test handoff engineering coverage",
+    "applicability": "Manufacturing test deliverables in scope",
+    "primary_owner": "DFT lead",
+    "shared_owners": "Reliability, tapeout",
+    "inputs": "ATE, coverage, test power limits",
+    "outputs": "Pattern, binning and test interface contract",
+    "dependencies": [
+      "D22",
+      "D23"
+    ],
+    "acceptance": "Patterns and test time/power evaluated against agreed tester limits",
+    "evidence": "Pattern validation and handoff review",
+    "review_required": "DFT lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D13.01",
+    "parent": "D13",
+    "name": "Pad cells and electrical I/O",
+    "scope": "Pad cells and electrical I/O engineering coverage",
+    "applicability": "External electrical pads present",
+    "primary_owner": "I/O lead",
+    "shared_owners": "Technology, package",
+    "inputs": "Voltage, load, interface roles",
+    "outputs": "Pad selection and electrical contract",
+    "dependencies": [
+      "D15",
+      "D16"
+    ],
+    "acceptance": "Pad operating range and drive satisfy interface requirements",
+    "evidence": "Pad library qualification",
+    "review_required": "I/O lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D13.02",
+    "parent": "D13",
+    "name": "Pin and bump mapping",
+    "scope": "Pin and bump mapping engineering coverage",
+    "applicability": "External terminals or die bumps",
+    "primary_owner": "I/O lead",
+    "shared_owners": "Package, HSI",
+    "inputs": "Interface and package allocation",
+    "outputs": "Pin/bump assignment and mux map",
+    "dependencies": [
+      "D16",
+      "D25"
+    ],
+    "acceptance": "Each signal and supply maps consistently without unapproved conflicts",
+    "evidence": "Pin connectivity audit",
+    "review_required": "I/O lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D13.03",
+    "parent": "D13",
+    "name": "ESD and latch-up integration",
+    "scope": "ESD and latch-up integration engineering coverage",
+    "applicability": "External exposed terminals or qualified protection required",
+    "primary_owner": "I/O lead",
+    "shared_owners": "Reliability, PD",
+    "inputs": "Stress targets, PDK pad rules",
+    "outputs": "Protection path and pad-ring contract",
+    "dependencies": [
+      "D20",
+      "D22"
+    ],
+    "acceptance": "Required protection paths verified and qualification evidence bound",
+    "evidence": "ESD/ERC reports and qualification plan",
+    "review_required": "I/O lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D13.04",
+    "parent": "D13",
+    "name": "I/O modes and isolation",
+    "scope": "I/O modes and isolation engineering coverage",
+    "applicability": "Muxed, bidirectional or power-dependent I/O",
+    "primary_owner": "I/O lead",
+    "shared_owners": "Power, security",
+    "inputs": "Mode, reset, voltage policies",
+    "outputs": "I/O control and safe-state contract",
+    "dependencies": [
+      "D10",
+      "D11"
+    ],
+    "acceptance": "All legal transitions meet drive and safe-state requirements",
+    "evidence": "I/O mode tests",
+    "review_required": "I/O lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D14.01",
+    "parent": "D14",
+    "name": "IP sourcing and licensing",
+    "scope": "IP sourcing and licensing engineering coverage",
+    "applicability": "Any reused or external IP",
+    "primary_owner": "IP lead",
+    "shared_owners": "Program, technology",
+    "inputs": "Feature requirements, rights",
+    "outputs": "Make/buy/reuse decision and license scope",
+    "dependencies": [
+      "D01",
+      "D15"
+    ],
+    "acceptance": "Every selected IP has approved version and permitted use",
+    "evidence": "IP selection and rights register",
+    "review_required": "IP lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D14.02",
+    "parent": "D14",
+    "name": "Functional and interface qualification",
+    "scope": "Functional and interface qualification engineering coverage",
+    "applicability": "IP integrated",
+    "primary_owner": "IP lead",
+    "shared_owners": "Subsystem, DV",
+    "inputs": "Vendor spec, models and interfaces",
+    "outputs": "IP integration contract",
+    "dependencies": [
+      "D02",
+      "D18"
+    ],
+    "acceptance": "Required features and interface assumptions mapped to evidence",
+    "evidence": "IP qualification matrix",
+    "review_required": "IP lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D14.03",
+    "parent": "D14",
+    "name": "Physical and technology views",
+    "scope": "Physical and technology views engineering coverage",
+    "applicability": "Hard IP or technology-bound soft IP",
+    "primary_owner": "IP lead",
+    "shared_owners": "Technology, PD",
+    "inputs": "PDK, macro views, corners",
+    "outputs": "Qualified view manifest",
+    "dependencies": [
+      "D15",
+      "D20"
+    ],
+    "acceptance": "Logical, timing and physical views match version and target process",
+    "evidence": "View consistency audit",
+    "review_required": "IP lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D14.04",
+    "parent": "D14",
+    "name": "IP release and change control",
+    "scope": "IP release and change control engineering coverage",
+    "applicability": "Versioned IP used",
+    "primary_owner": "IP lead",
+    "shared_owners": "Governance, signoff",
+    "inputs": "Errata, changes, support",
+    "outputs": "Version/errata acceptance record",
+    "dependencies": [
+      "D23",
+      "D24"
+    ],
+    "acceptance": "All relevant errata dispositioned and revision dependencies tracked",
+    "evidence": "Release and impact record",
+    "review_required": "IP lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D15.01",
+    "parent": "D15",
+    "name": "Process and PDK selection",
+    "scope": "Process and PDK selection engineering coverage",
+    "applicability": "Physical silicon target",
+    "primary_owner": "Technology lead",
+    "shared_owners": "Product, IP",
+    "inputs": "Cost, PPA, foundry access",
+    "outputs": "Process and PDK baseline",
+    "dependencies": [
+      "D01",
+      "D14"
+    ],
+    "acceptance": "Target process and permitted PDK revision explicitly bound",
+    "evidence": "Authorized PDK manifest",
+    "review_required": "Technology lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D15.02",
+    "parent": "D15",
+    "name": "Libraries and operating corners",
+    "scope": "Libraries and operating corners engineering coverage",
+    "applicability": "Technology-dependent implementation",
+    "primary_owner": "Technology lead",
+    "shared_owners": "Power, timing",
+    "inputs": "Voltage, temperature, process options",
+    "outputs": "Library and corner eligibility",
+    "dependencies": [
+      "D10",
+      "D21"
+    ],
+    "acceptance": "Each required mode has compatible qualified libraries/models",
+    "evidence": "Corner coverage matrix",
+    "review_required": "Technology lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D15.03",
+    "parent": "D15",
+    "name": "Rules, decks and tool qualification",
+    "scope": "Rules, decks and tool qualification engineering coverage",
+    "applicability": "Physical signoff required",
+    "primary_owner": "Technology lead",
+    "shared_owners": "PD, signoff",
+    "inputs": "Foundry rules and approved tools",
+    "outputs": "Qualified rule/deck/tool matrix",
+    "dependencies": [
+      "D20",
+      "D23"
+    ],
+    "acceptance": "All required decks and versions available and authorized",
+    "evidence": "Foundry/tool release manifest",
+    "review_required": "Technology lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D15.04",
+    "parent": "D15",
+    "name": "Device and macro constraints",
+    "scope": "Device and macro constraints engineering coverage",
+    "applicability": "Custom analog or foundation macros",
+    "primary_owner": "Technology lead",
+    "shared_owners": "AMS, memory",
+    "inputs": "Device limits, macro offerings",
+    "outputs": "Device/macro operating contract",
+    "dependencies": [
+      "D04",
+      "D07"
+    ],
+    "acceptance": "Selected devices/macros used within qualified operating envelope",
+    "evidence": "Device/model qualification",
+    "review_required": "Technology lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D16.01",
+    "parent": "D16",
+    "name": "Die and chiplet partition",
+    "scope": "Die and chiplet partition engineering coverage",
+    "applicability": "Multiple dies or partition tradeoffs",
+    "primary_owner": "Package architect",
+    "shared_owners": "System, IP",
+    "inputs": "System partition and technology",
+    "outputs": "Die allocation and boundary contract",
+    "dependencies": [
+      "D02",
+      "D14"
+    ],
+    "acceptance": "All cross-die functions and connections allocated",
+    "evidence": "Die connectivity review",
+    "review_required": "Package architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D16.02",
+    "parent": "D16",
+    "name": "Package and interconnect geometry",
+    "scope": "Package and interconnect geometry engineering coverage",
+    "applicability": "Packaged product",
+    "primary_owner": "Package architect",
+    "shared_owners": "I/O, PD",
+    "inputs": "Die dimensions, interfaces, assembly",
+    "outputs": "Package stack and bump map",
+    "dependencies": [
+      "D13",
+      "D20"
+    ],
+    "acceptance": "Bump connectivity and physical clearances meet approved assembly rules",
+    "evidence": "Package DRC and net reconciliation",
+    "review_required": "Package architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D16.03",
+    "parent": "D16",
+    "name": "Package electrical and thermal budgets",
+    "scope": "Package electrical and thermal budgets engineering coverage",
+    "applicability": "Package affects signal/power/thermal",
+    "primary_owner": "Package architect",
+    "shared_owners": "SI, reliability",
+    "inputs": "Channel, current, heat loads",
+    "outputs": "Electrical and thermal models",
+    "dependencies": [
+      "D21",
+      "D22"
+    ],
+    "acceptance": "Required channel, rail and junction metrics fit bound limits",
+    "evidence": "Package co-analysis results",
+    "review_required": "Package architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D16.04",
+    "parent": "D16",
+    "name": "Multi-die test and delivery seam",
+    "scope": "Multi-die test and delivery seam engineering coverage",
+    "applicability": "Multiple dies or outsourced package",
+    "primary_owner": "Package architect",
+    "shared_owners": "DFT, signoff",
+    "inputs": "Known-good-die and assembly flow",
+    "outputs": "Test and handoff ownership",
+    "dependencies": [
+      "D12",
+      "D23"
+    ],
+    "acceptance": "Each assembly/test stage has defined evidence and responsible party",
+    "evidence": "KGD and assembly handoff plan",
+    "review_required": "Package architect and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D17.01",
+    "parent": "D17",
+    "name": "Microarchitecture and state",
+    "scope": "Microarchitecture and state engineering coverage",
+    "applicability": "New digital logic",
+    "primary_owner": "Design lead",
+    "shared_owners": "Architecture, DV",
+    "inputs": "Scoped functional contracts",
+    "outputs": "State, pipelines, queues and invariants",
+    "dependencies": [
+      "D02",
+      "D18"
+    ],
+    "acceptance": "All contract functions and corner cases allocated to design behaviors",
+    "evidence": "Microarchitecture trace review",
+    "review_required": "Design lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D17.02",
+    "parent": "D17",
+    "name": "RTL implementation",
+    "scope": "RTL implementation engineering coverage",
+    "applicability": "Synthesizable new logic",
+    "primary_owner": "Design lead",
+    "shared_owners": "Synthesis, DV",
+    "inputs": "Microarchitecture, coding rules",
+    "outputs": "Versioned RTL and configuration",
+    "dependencies": [
+      "D18",
+      "D19"
+    ],
+    "acceptance": "Lint and elaboration meet agreed rules; required behavior verified",
+    "evidence": "RTL checks and test results",
+    "review_required": "Design lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D17.03",
+    "parent": "D17",
+    "name": "Integration and configurable IP",
+    "scope": "Integration and configurable IP engineering coverage",
+    "applicability": "Multiple RTL/IP units",
+    "primary_owner": "Design lead",
+    "shared_owners": "IP, PD",
+    "inputs": "Interface/version contracts",
+    "outputs": "Integrated hierarchy and configurations",
+    "dependencies": [
+      "D14",
+      "D20"
+    ],
+    "acceptance": "All declared configurations elaborate with compatible ports and parameters",
+    "evidence": "Integration build matrix",
+    "review_required": "Design lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D17.04",
+    "parent": "D17",
+    "name": "Resource and error handling",
+    "scope": "Resource and error handling engineering coverage",
+    "applicability": "Finite resources or defined faults",
+    "primary_owner": "Design lead",
+    "shared_owners": "DV, safety",
+    "inputs": "Capacity, recovery contract",
+    "outputs": "Resource bounds and error logic",
+    "dependencies": [
+      "D18",
+      "D22"
+    ],
+    "acceptance": "Bound and recovery invariants hold under defined stress",
+    "evidence": "Assertions and formal results",
+    "review_required": "Design lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D18.01",
+    "parent": "D18",
+    "name": "Verification planning and traceability",
+    "scope": "Verification planning and traceability engineering coverage",
+    "applicability": "Any design verification scope",
+    "primary_owner": "DV lead",
+    "shared_owners": "Architecture, signoff",
+    "inputs": "Requirements, risks, configuration",
+    "outputs": "Test/coverage plan",
+    "dependencies": [
+      "D02",
+      "D23"
+    ],
+    "acceptance": "Every applicable requirement mapped to a verification method or justified exclusion",
+    "evidence": "Traceability audit",
+    "review_required": "DV lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D18.02",
+    "parent": "D18",
+    "name": "Simulation and formal",
+    "scope": "Simulation and formal engineering coverage",
+    "applicability": "Behavioral properties in scope",
+    "primary_owner": "DV lead",
+    "shared_owners": "Design, AMS",
+    "inputs": "RTL/models and acceptance criteria",
+    "outputs": "Testbench, properties, results",
+    "dependencies": [
+      "D07",
+      "D17"
+    ],
+    "acceptance": "Specified tests and properties pass under recorded assumptions",
+    "evidence": "Regression and formal reports",
+    "review_required": "DV lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D18.03",
+    "parent": "D18",
+    "name": "Coverage and closure",
+    "scope": "Coverage and closure engineering coverage",
+    "applicability": "Coverage targets defined",
+    "primary_owner": "DV lead",
+    "shared_owners": "Design, signoff",
+    "inputs": "Coverage model, tests, waivers",
+    "outputs": "Coverage closure record",
+    "dependencies": [
+      "D17",
+      "D23"
+    ],
+    "acceptance": "Targets met per metric and exclusions accepted by authority",
+    "evidence": "Coverage database and waiver review",
+    "review_required": "DV lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D18.04",
+    "parent": "D18",
+    "name": "Emulation and system validation",
+    "scope": "Emulation and system validation engineering coverage",
+    "applicability": "Emulation or HW/SW validation selected",
+    "primary_owner": "DV lead",
+    "shared_owners": "Firmware, bring-up",
+    "inputs": "Workload, transactors, models",
+    "outputs": "Emulation configurations and results",
+    "dependencies": [
+      "D25",
+      "D26"
+    ],
+    "acceptance": "Selected workloads and observable behaviors match acceptance contract",
+    "evidence": "Emulation run evidence",
+    "review_required": "DV lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D19.01",
+    "parent": "D19",
+    "name": "Synthesis constraints",
+    "scope": "Synthesis constraints engineering coverage",
+    "applicability": "Digital synthesis in scope",
+    "primary_owner": "Synthesis lead",
+    "shared_owners": "Clock, power",
+    "inputs": "RTL, clocks, power intent, libraries",
+    "outputs": "SDC and synthesis setup",
+    "dependencies": [
+      "D08",
+      "D10"
+    ],
+    "acceptance": "All clocks and intended timing exceptions resolved; no unexplained unconstrained paths",
+    "evidence": "Constraint audit",
+    "review_required": "Synthesis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D19.02",
+    "parent": "D19",
+    "name": "Netlist generation and optimization",
+    "scope": "Netlist generation and optimization engineering coverage",
+    "applicability": "Synthesized logic required",
+    "primary_owner": "Synthesis lead",
+    "shared_owners": "Design, PD",
+    "inputs": "Approved RTL and technology views",
+    "outputs": "Mapped netlist and QoR",
+    "dependencies": [
+      "D17",
+      "D20"
+    ],
+    "acceptance": "Netlist meets scoped area/timing objectives or approved exceptions",
+    "evidence": "Synthesis reports",
+    "review_required": "Synthesis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D19.03",
+    "parent": "D19",
+    "name": "Equivalence and transformation checks",
+    "scope": "Equivalence and transformation checks engineering coverage",
+    "applicability": "Logic transformations applied",
+    "primary_owner": "Synthesis lead",
+    "shared_owners": "DV, signoff",
+    "inputs": "Source and transformed design",
+    "outputs": "Equivalence proof scope",
+    "dependencies": [
+      "D18",
+      "D23"
+    ],
+    "acceptance": "All required equivalence partitions proven or formally dispositioned",
+    "evidence": "LEC report",
+    "review_required": "Synthesis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D19.04",
+    "parent": "D19",
+    "name": "Test and low-power synthesis integration",
+    "scope": "Test and low-power synthesis integration engineering coverage",
+    "applicability": "Scan or UPF transformations used",
+    "primary_owner": "Synthesis lead",
+    "shared_owners": "DFT, power",
+    "inputs": "DFT and power contracts",
+    "outputs": "Insertion-compatible constraints/netlist",
+    "dependencies": [
+      "D10",
+      "D12"
+    ],
+    "acceptance": "Inserted structures and mode constraints match intended contract",
+    "evidence": "Insertion and equivalence checks",
+    "review_required": "Synthesis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D20.01",
+    "parent": "D20",
+    "name": "Floorplan and power grid",
+    "scope": "Floorplan and power grid engineering coverage",
+    "applicability": "Physical design in scope",
+    "primary_owner": "PD lead",
+    "shared_owners": "Package, power",
+    "inputs": "Macros, die, rails, budgets",
+    "outputs": "Floorplan and PDN",
+    "dependencies": [
+      "D10",
+      "D16"
+    ],
+    "acceptance": "Placement regions, utilization and grid feasibility meet bound constraints",
+    "evidence": "Floorplan/PDN analysis",
+    "review_required": "PD lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D20.02",
+    "parent": "D20",
+    "name": "Placement and clock tree",
+    "scope": "Placement and clock tree engineering coverage",
+    "applicability": "Standard-cell physical implementation",
+    "primary_owner": "PD lead",
+    "shared_owners": "Clock, timing",
+    "inputs": "Netlist, clock requirements",
+    "outputs": "Placed and clocked database",
+    "dependencies": [
+      "D08",
+      "D21"
+    ],
+    "acceptance": "Congestion, skew and placement checks meet agreed limits",
+    "evidence": "Placement and CTS reports",
+    "review_required": "PD lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D20.03",
+    "parent": "D20",
+    "name": "Routing and extraction",
+    "scope": "Routing and extraction engineering coverage",
+    "applicability": "Physical routing required",
+    "primary_owner": "PD lead",
+    "shared_owners": "Technology, timing",
+    "inputs": "Placed design and routing rules",
+    "outputs": "Routed database and parasitics",
+    "dependencies": [
+      "D15",
+      "D21"
+    ],
+    "acceptance": "Routing connectivity and extraction completeness verified",
+    "evidence": "Route and extraction reports",
+    "review_required": "PD lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D20.04",
+    "parent": "D20",
+    "name": "Physical verification and ECO",
+    "scope": "Physical verification and ECO engineering coverage",
+    "applicability": "Physical release or ECO required",
+    "primary_owner": "PD lead",
+    "shared_owners": "Technology, signoff",
+    "inputs": "Layout, decks, change list",
+    "outputs": "DRC/LVS/ERC and ECO record",
+    "dependencies": [
+      "D15",
+      "D23"
+    ],
+    "acceptance": "Required checks clean or authorized waivers; ECO equivalence assessed",
+    "evidence": "Physical verification reports",
+    "review_required": "PD lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D21.01",
+    "parent": "D21",
+    "name": "Timing and MMMC",
+    "scope": "Timing and MMMC engineering coverage",
+    "applicability": "Timed digital/AMS interfaces",
+    "primary_owner": "Signoff analysis lead",
+    "shared_owners": "Clock, synthesis",
+    "inputs": "Modes, corners, SDC, parasitics",
+    "outputs": "STA scenario and closure report",
+    "dependencies": [
+      "D08",
+      "D19"
+    ],
+    "acceptance": "All required setup/hold and other timing checks meet scenario limits",
+    "evidence": "STA and exception review",
+    "review_required": "Signoff analysis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D21.02",
+    "parent": "D21",
+    "name": "Power estimation and integrity",
+    "scope": "Power estimation and integrity engineering coverage",
+    "applicability": "Power or current limits apply",
+    "primary_owner": "Signoff analysis lead",
+    "shared_owners": "Power, PD",
+    "inputs": "Activity, rails, grid, models",
+    "outputs": "Power/IR/EM analysis",
+    "dependencies": [
+      "D10",
+      "D20"
+    ],
+    "acceptance": "Power, droop and current density within qualified mode limits",
+    "evidence": "Power and integrity reports",
+    "review_required": "Signoff analysis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D21.03",
+    "parent": "D21",
+    "name": "Signal integrity and channel analysis",
+    "scope": "Signal integrity and channel analysis engineering coverage",
+    "applicability": "Sensitive/high-speed nets present",
+    "primary_owner": "Signoff analysis lead",
+    "shared_owners": "AMS, package",
+    "inputs": "Channel models, aggressors, electrical budgets",
+    "outputs": "SI and channel assessment",
+    "dependencies": [
+      "D07",
+      "D16"
+    ],
+    "acceptance": "Eye, jitter, noise or crosstalk metrics within allocated limits",
+    "evidence": "SI simulation and extraction",
+    "review_required": "Signoff analysis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D21.04",
+    "parent": "D21",
+    "name": "Thermal and coupled analysis",
+    "scope": "Thermal and coupled analysis engineering coverage",
+    "applicability": "Thermal limits or coupling material",
+    "primary_owner": "Signoff analysis lead",
+    "shared_owners": "Package, reliability",
+    "inputs": "Power maps, cooling, package",
+    "outputs": "Thermal and derating model",
+    "dependencies": [
+      "D16",
+      "D22"
+    ],
+    "acceptance": "Junction temperatures and derated operating points meet mission limits",
+    "evidence": "Thermal report",
+    "review_required": "Signoff analysis lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D22.01",
+    "parent": "D22",
+    "name": "Device aging and robustness",
+    "scope": "Device aging and robustness engineering coverage",
+    "applicability": "Lifetime or device stress requirements",
+    "primary_owner": "Reliability/safety lead",
+    "shared_owners": "Technology, timing",
+    "inputs": "Mission, foundry models",
+    "outputs": "Aging/EM/TDDB and robustness plan",
+    "dependencies": [
+      "D15",
+      "D21"
+    ],
+    "acceptance": "Applicable lifetime and stress limits met using qualified models",
+    "evidence": "Reliability analysis",
+    "review_required": "Reliability/safety lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D22.02",
+    "parent": "D22",
+    "name": "Functional safety and fault tolerance",
+    "scope": "Functional safety and fault tolerance engineering coverage",
+    "applicability": "Safety claim or fault tolerance required",
+    "primary_owner": "Reliability/safety lead",
+    "shared_owners": "System, DV",
+    "inputs": "Hazards, fault model, applicable standards",
+    "outputs": "Safety mechanisms and assurance plan",
+    "dependencies": [
+      "D01",
+      "D18"
+    ],
+    "acceptance": "Safety metrics and fault response meet allocated safety requirements",
+    "evidence": "Fault analysis and independent assessment",
+    "review_required": "Reliability/safety lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D22.03",
+    "parent": "D22",
+    "name": "Manufacturability and yield",
+    "scope": "Manufacturability and yield engineering coverage",
+    "applicability": "Manufacturing target or yield constraints",
+    "primary_owner": "Reliability/safety lead",
+    "shared_owners": "DFT, PD",
+    "inputs": "Foundry DFM rules, redundancy",
+    "outputs": "DFM and yield improvement plan",
+    "dependencies": [
+      "D12",
+      "D20"
+    ],
+    "acceptance": "Required DFM checks and yield-related deliverables meet agreed scope",
+    "evidence": "DFM reports and test strategy",
+    "review_required": "Reliability/safety lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D22.04",
+    "parent": "D22",
+    "name": "Environmental and package reliability",
+    "scope": "Environmental and package reliability engineering coverage",
+    "applicability": "Package/environment qualification required",
+    "primary_owner": "Reliability/safety lead",
+    "shared_owners": "Package, I/O",
+    "inputs": "Mission, package and exposure",
+    "outputs": "Qualification and stress plan",
+    "dependencies": [
+      "D13",
+      "D16"
+    ],
+    "acceptance": "Required pre-silicon assessments complete; post-silicon tests explicitly pending",
+    "evidence": "Stress analysis and qualification plan",
+    "review_required": "Reliability/safety lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D23.01",
+    "parent": "D23",
+    "name": "Signoff aggregation and waivers",
+    "scope": "Signoff aggregation and waivers engineering coverage",
+    "applicability": "Tapeout delivery in scope",
+    "primary_owner": "Tapeout authority",
+    "shared_owners": "All signoff owners, governance",
+    "inputs": "Required checks and results",
+    "outputs": "Signoff matrix and waiver register",
+    "dependencies": [
+      "D21",
+      "D22",
+      "D24"
+    ],
+    "acceptance": "Every applicable release check accepted or authorized exception",
+    "evidence": "Signed release checklist",
+    "review_required": "Tapeout authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D23.02",
+    "parent": "D23",
+    "name": "Layout release and data integrity",
+    "scope": "Layout release and data integrity engineering coverage",
+    "applicability": "GDS/OASIS deliverable",
+    "primary_owner": "Tapeout authority",
+    "shared_owners": "PD, technology",
+    "inputs": "Final layout and foundry rules",
+    "outputs": "Release archive and manifest",
+    "dependencies": [
+      "D15",
+      "D20"
+    ],
+    "acceptance": "Released layout version/hash matches accepted checks and required format",
+    "evidence": "Release manifest and validation",
+    "review_required": "Tapeout authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D23.03",
+    "parent": "D23",
+    "name": "Manufacturing handoff",
+    "scope": "Manufacturing handoff engineering coverage",
+    "applicability": "Foundry submission in scope",
+    "primary_owner": "Tapeout authority",
+    "shared_owners": "Program, technology",
+    "inputs": "Release data and handoff terms",
+    "outputs": "Foundry/customer handoff package",
+    "dependencies": [
+      "D01",
+      "D15"
+    ],
+    "acceptance": "Required handoff files present and recipient acceptance recorded",
+    "evidence": "Submission receipt or handoff record",
+    "review_required": "Tapeout authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D23.04",
+    "parent": "D23",
+    "name": "Post-release change control",
+    "scope": "Post-release change control engineering coverage",
+    "applicability": "Release changes proposed",
+    "primary_owner": "Tapeout authority",
+    "shared_owners": "Governance, PD",
+    "inputs": "Change request and prior release",
+    "outputs": "Re-release and impact plan",
+    "dependencies": [
+      "D20",
+      "D24"
+    ],
+    "acceptance": "Affected signoff evidence rerun or justified; version trace retained",
+    "evidence": "ECO and re-release approval",
+    "review_required": "Tapeout authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D24.01",
+    "parent": "D24",
+    "name": "Authority and scope governance",
+    "scope": "Authority and scope governance engineering coverage",
+    "applicability": "Any engagement",
+    "primary_owner": "Engineering authority",
+    "shared_owners": "Customer, discipline leads",
+    "inputs": "Roles, scope, decision policy",
+    "outputs": "Responsibility and authority matrix",
+    "dependencies": [
+      "D01",
+      "D23"
+    ],
+    "acceptance": "Every approval has identified authorized role and scope",
+    "evidence": "Authority register",
+    "review_required": "Engineering authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D24.02",
+    "parent": "D24",
+    "name": "Version and provenance management",
+    "scope": "Version and provenance management engineering coverage",
+    "applicability": "Versioned artifacts",
+    "primary_owner": "Engineering authority",
+    "shared_owners": "IP, all owners",
+    "inputs": "Source versions and artifact identities",
+    "outputs": "Traceable baseline and change record",
+    "dependencies": [
+      "D14",
+      "D23"
+    ],
+    "acceptance": "All accepted artifacts trace to immutable source/version",
+    "evidence": "Manifest and provenance audit",
+    "review_required": "Engineering authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D24.03",
+    "parent": "D24",
+    "name": "Change impact and requalification",
+    "scope": "Change impact and requalification engineering coverage",
+    "applicability": "Change to accepted inputs",
+    "primary_owner": "Engineering authority",
+    "shared_owners": "Affected owners",
+    "inputs": "Dependency graph, changed facts",
+    "outputs": "Impact and requalification plan",
+    "dependencies": [
+      "D02",
+      "D23"
+    ],
+    "acceptance": "All known affected evidence invalidated or justified unchanged",
+    "evidence": "Impact and closure records",
+    "review_required": "Engineering authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D24.04",
+    "parent": "D24",
+    "name": "Activity authorization and escalation",
+    "scope": "Activity authorization and escalation engineering coverage",
+    "applicability": "Engineering activity requested",
+    "primary_owner": "Engineering authority",
+    "shared_owners": "Activity and acceptance owners",
+    "inputs": "Scope, prerequisites, exceptions",
+    "outputs": "Authorization and issue register",
+    "dependencies": [
+      "D17",
+      "D18",
+      "D20"
+    ],
+    "acceptance": "No activity promoted without scoped prerequisites and authorized decision",
+    "evidence": "Governor decision history",
+    "review_required": "Engineering authority and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D25.01",
+    "parent": "D25",
+    "name": "Registers and address-map handoff",
+    "scope": "Registers and address-map handoff engineering coverage",
+    "applicability": "Software-visible resources",
+    "primary_owner": "HSI lead",
+    "shared_owners": "Interconnect, DV",
+    "inputs": "Map, CSR behavior, ownership",
+    "outputs": "Register spec and generated views",
+    "dependencies": [
+      "D05",
+      "D18"
+    ],
+    "acceptance": "Addresses, access effects and reset values match RTL/software views",
+    "evidence": "CSR consistency and tests",
+    "review_required": "HSI lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D25.02",
+    "parent": "D25",
+    "name": "Interrupts and firmware ABI",
+    "scope": "Interrupts and firmware ABI engineering coverage",
+    "applicability": "Software interacts with hardware events",
+    "primary_owner": "HSI lead",
+    "shared_owners": "Compute, security",
+    "inputs": "Event IDs, privilege, calling contract",
+    "outputs": "Interrupt and ABI specification",
+    "dependencies": [
+      "D03",
+      "D11"
+    ],
+    "acceptance": "All specified events and API behaviors observed with correct privilege",
+    "evidence": "HW/SW integration tests",
+    "review_required": "HSI lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D25.03",
+    "parent": "D25",
+    "name": "Boot ROM and firmware handoff",
+    "scope": "Boot ROM and firmware handoff engineering coverage",
+    "applicability": "Boot firmware present",
+    "primary_owner": "HSI lead",
+    "shared_owners": "Boot, security",
+    "inputs": "Boot sequence, memory, security",
+    "outputs": "ROM and handoff contract",
+    "dependencies": [
+      "D09",
+      "D11"
+    ],
+    "acceptance": "Required boot handoff and failure paths verified against approved ABI",
+    "evidence": "Boot integration evidence",
+    "review_required": "HSI lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D25.04",
+    "parent": "D25",
+    "name": "Software-visible power and debug",
+    "scope": "Software-visible power and debug engineering coverage",
+    "applicability": "Software controls modes or debug",
+    "primary_owner": "HSI lead",
+    "shared_owners": "Power, bring-up",
+    "inputs": "Power states, access policies",
+    "outputs": "Control/status interface",
+    "dependencies": [
+      "D10",
+      "D26"
+    ],
+    "acceptance": "Legal requests complete or fail as specified; unauthorized operations blocked",
+    "evidence": "Firmware-mode tests",
+    "review_required": "HSI lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D26.01",
+    "parent": "D26",
+    "name": "Pre-silicon observability architecture",
+    "scope": "Pre-silicon observability architecture engineering coverage",
+    "applicability": "Bring-up/debug needs influence design",
+    "primary_owner": "Bring-up lead",
+    "shared_owners": "Security, I/O",
+    "inputs": "Observability goals and security",
+    "outputs": "Trace, monitor and debug hook plan",
+    "dependencies": [
+      "D11",
+      "D13"
+    ],
+    "acceptance": "Required signals/events observable in approved lifecycle modes",
+    "evidence": "Pre-silicon debug tests",
+    "review_required": "Bring-up lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D26.02",
+    "parent": "D26",
+    "name": "Bring-up and characterization planning",
+    "scope": "Bring-up and characterization planning engineering coverage",
+    "applicability": "Silicon validation planned by any party",
+    "primary_owner": "Bring-up lead",
+    "shared_owners": "DFT, reliability",
+    "inputs": "Mission, package, test access",
+    "outputs": "Bring-up plan and instrument needs",
+    "dependencies": [
+      "D12",
+      "D22"
+    ],
+    "acceptance": "Planned measurements map to accessible hooks and named downstream owner",
+    "evidence": "Readiness review",
+    "review_required": "Bring-up lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D26.03",
+    "parent": "D26",
+    "name": "Lab and board interface assumptions",
+    "scope": "Lab and board interface assumptions engineering coverage",
+    "applicability": "External lab/board interfaces affect design",
+    "primary_owner": "Bring-up lead",
+    "shared_owners": "Package, I/O",
+    "inputs": "Board power, clocks, connectors",
+    "outputs": "Board/lab boundary contract",
+    "dependencies": [
+      "D13",
+      "D16"
+    ],
+    "acceptance": "Required external assumptions and pin access documented and reconciled",
+    "evidence": "Interface readiness matrix",
+    "review_required": "Bring-up lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  },
+  {
+    "id": "D26.04",
+    "parent": "D26",
+    "name": "Post-silicon evidence boundary",
+    "scope": "Post-silicon evidence boundary engineering coverage",
+    "applicability": "Post-silicon work contracted or downstream",
+    "primary_owner": "Bring-up lead",
+    "shared_owners": "Customer, governance",
+    "inputs": "Release design and validation plan",
+    "outputs": "Evidence handoff and issue loop",
+    "dependencies": [
+      "D23",
+      "D24"
+    ],
+    "acceptance": "Pre-silicon release does not imply actual lab results; downstream ownership explicit",
+    "evidence": "Handoff and pending-evidence register",
+    "review_required": "Bring-up lead and listed shared owners: confirm applicability, numerical limits, authorized sources and evidence scope; no acceptance granted",
+    "basis": "Proposed research inventory; not normative or approved"
+  }
+]

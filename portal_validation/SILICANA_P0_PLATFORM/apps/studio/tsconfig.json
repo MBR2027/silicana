@@ -1,0 +1,4 @@
+{
+  "compilerOptions": {"target":"ES2020","lib":["ES2020","DOM"],"module":"none","strict":false,"noEmitOnError":true,"skipLibCheck":true,"outFile":"studio.js"},
+  "files":["src/studio.ts"]
+}

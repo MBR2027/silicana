@@ -1,0 +1,1 @@
+PERSISTENCE_TEST_PASS: schema version, idempotent migration, backup, reject tamper, restore, readback, reject overwrite

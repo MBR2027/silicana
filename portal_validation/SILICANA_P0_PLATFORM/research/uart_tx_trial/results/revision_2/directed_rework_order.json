@@ -1,0 +1,44 @@
+{
+  "authority": "RESEARCH_ONLY_NO_WRITEBACK",
+  "directive_id": "RWK-UART-TX-REV1-001",
+  "observed_defects": [
+    {
+      "finding": "No S_DATA to S_STOP transition when parity is disabled",
+      "id": "TX-RWK-01",
+      "required_resolution": "Provide an explicit parity-disabled data-to-stop FSM path and verification obligation",
+      "severity": "FUNCTIONAL"
+    },
+    {
+      "finding": "S_DISABLED has no exit on TX re-enable",
+      "id": "TX-RWK-02",
+      "required_resolution": "Provide an explicit disabled-to-active FSM path and prove queued bytes can resume",
+      "severity": "FUNCTIONAL"
+    },
+    {
+      "finding": "All five declarative frame vectors disagree with independent UART framing oracle",
+      "id": "TX-RWK-03",
+      "required_resolution": "Correct all five bit strings for start/8 LSB data/optional parity/stop",
+      "severity": "BEHAVIORAL"
+    },
+    {
+      "finding": "Bit-counter update and exit boundaries are not precise enough to rule out off-by-one error",
+      "id": "TX-RWK-04",
+      "required_resolution": "State initialization, tick-driven increment, and exact eight-bit termination",
+      "severity": "SPECIFICATION"
+    },
+    {
+      "finding": "Constraints were incorrectly listed as design blocks, and per-block contracts were missing",
+      "id": "TX-RWK-05",
+      "required_resolution": "Separate real blocks from constraints; define implementable contracts per block",
+      "severity": "DECOMPOSITION"
+    },
+    {
+      "finding": "tx_done timing relative to stop completion and FIFO empty was underspecified",
+      "id": "TX-RWK-06",
+      "required_resolution": "Specify completion boundary and local/cross-block verification checks",
+      "severity": "QUALIFICATION_GAP"
+    }
+  ],
+  "revision_1_disposition": "NO_GO_UNREVIEWED",
+  "target_scope_node_id": "EU:UART_TX"
+}

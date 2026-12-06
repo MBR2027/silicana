@@ -1,0 +1,902 @@
+{
+  "status": "FOUNDER_DECISIONS_ENACTED_CONSOLIDATED_ABSTRACT",
+  "notation": "closed abstract records; all fields mandatory except explicit null; no executable schema or SDS mapping",
+  "entities": {
+    "Scope": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "parent": "Ref<Scope>|null",
+        "kind": "PRODUCT|SUBSYSTEM|EU|CU|INTERFACE|MODE|PHYSICAL_REGION",
+        "domain_ids": "Set<DomainID>",
+        "membership": "Set<Ref<Scope>>",
+        "source_refs": "Set<SourceRef>"
+      },
+      "trace": [
+        "AF03",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Requirement": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "source": "SourceRef",
+        "predicate": "Predicate",
+        "applicability": "Predicate",
+        "owner": "RoleRef",
+        "priority": "MANDATORY|CONDITIONAL|OPTIONAL",
+        "acceptance_method": "Ref<Methodology>|null"
+      },
+      "trace": [
+        "AF03",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Contract": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "parties": "Set<RoleRef>",
+        "requirements": "Set<Ref<Requirement>>",
+        "assumptions": "Set<Predicate>",
+        "guarantees": "Set<Predicate>",
+        "ports": "Set<Ref<Interface>>",
+        "obligations": "Set<Ref<Obligation>>",
+        "realization": "NEW|REUSE|CUSTOMER|VENDOR|FOUNDRY|EXTERNAL",
+        "source_refs": "Set<SourceRef>",
+        "extensions": "Set<TypedExtension>",
+        "realization_decision": "Ref<Decision>",
+        "realization_profile": "TypeRef",
+        "context": "ContextRef"
+      },
+      "trace": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Interface": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "producer": "Ref<Contract>",
+        "consumer": "Ref<Contract>",
+        "payload_schema": "TypeRef",
+        "units": "UnitMap",
+        "precondition": "Predicate",
+        "guarantee": "Predicate",
+        "protocol": "TypeRef|null",
+        "scope": "Ref<Scope>",
+        "applicability": "Predicate",
+        "source_refs": "Set<SourceRef>",
+        "temporal_semantics": "RuleRef",
+        "reference_plane": "ID|null",
+        "context": "ContextRef"
+      },
+      "trace": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Constraint": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "predicate": "Predicate",
+        "inputs": "Set<FieldRef>",
+        "derivation": "RuleRef|null",
+        "source_refs": "Set<SourceRef>",
+        "owner": "RoleRef",
+        "applicability": "Predicate"
+      },
+      "trace": [
+        "AF01",
+        "AF03"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Decision": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "alternatives": "Set<ID>",
+        "selected": "ID|null",
+        "rationale": "Text",
+        "source_refs": "Set<SourceRef>",
+        "authority": "RoleRef",
+        "affected_fields": "Set<FieldRef>",
+        "waiver_terms": "WaiverTerms|null"
+      },
+      "trace": [
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Obligation": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "contract": "Ref<Contract>",
+        "predicate": "Predicate",
+        "applicability": "Predicate",
+        "required_maturity": "Maturity",
+        "responsible": "RoleRef",
+        "acceptor": "RoleRef",
+        "evidence_requirements": "Set<Ref<EvidenceRequirement>>",
+        "activity_refs": "Set<Ref<ActivityDefinition>>",
+        "source_refs": "Set<SourceRef>",
+        "scope": "Ref<Scope>",
+        "priority": "MANDATORY|CONDITIONAL|OPTIONAL",
+        "waivability": "WAIVABLE|LEGAL|FOUNDRY_NONWAIVABLE|MANDATORY_SAFETY",
+        "contributors": "Set<RoleRef>"
+      },
+      "trace": [
+        "AF02",
+        "AF03",
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Methodology": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "method": "TypeRef",
+        "tool_qualification": "Predicate",
+        "required_artifact_types": "Set<TypeRef>",
+        "assumptions": "Set<Predicate>"
+      },
+      "trace": [
+        "AF02",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "EvidenceRequirement": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "obligation": "Ref<Obligation>",
+        "method": "Ref<Methodology>",
+        "criterion": "Predicate",
+        "required_inputs": "Set<FieldRef>",
+        "required_artifact_types": "Set<TypeRef>",
+        "acceptance_role": "RoleRef",
+        "dimension": "TypeRef",
+        "context": "ContextRef"
+      },
+      "trace": [
+        "AF02",
+        "AF03"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "ActivityDefinition": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "kind": "TypeRef",
+        "entry": "Predicate",
+        "exit": "Predicate",
+        "read_set": "Set<FieldRef>",
+        "permitted_output_types": "Set<TypeRef>",
+        "provisional_allowed": "Bool",
+        "prohibited_effects": "Set<TypeRef>",
+        "required_authority": "RoleRef",
+        "dependency_review_required": "Bool",
+        "allowed_assumption_fields": "Set<FieldRef>",
+        "allowed_effects": "Set<TypeRef>"
+      },
+      "trace": [
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Dependency": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "producer": "FieldRef",
+        "consumer": "FieldRef",
+        "kind": "VALUE|ASSUMPTION|INTERFACE|ALLOCATION|EVIDENCE_INPUT",
+        "condition": "Predicate",
+        "required_maturity": "Maturity",
+        "invalidation": "RuleRef",
+        "owner": "RoleRef",
+        "context": "ContextRef",
+        "read_set_review": "Ref<SpecReview>|null"
+      },
+      "trace": [
+        "AF01",
+        "AF03",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Allocation": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "parent": "Ref<Requirement>",
+        "children": "Set<Ref<Obligation>>",
+        "composition": "ALL|BUDGET|ASSUME_GUARANTEE|CUSTOM_RULE",
+        "rule": "RuleRef",
+        "residual": "Predicate",
+        "owner": "RoleRef",
+        "residual_obligations": "Set<Ref<Obligation>>",
+        "composition_evidence": "Set<Ref<EvidenceRequirement>>",
+        "assumption_discharge": "Set<Ref<Obligation>>"
+      },
+      "trace": [
+        "AF01",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Binding": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "scope": "Ref<Scope>",
+        "parameter": "FieldRef",
+        "value": "TypedValue|UNBOUND",
+        "source": "SourceRef",
+        "conditions": "Predicate",
+        "qualification": "Ref<EvidenceRequirement>|null",
+        "unit": "UnitRef|null",
+        "source_revision": "ID",
+        "qualification_acceptance": "Ref<Acceptance>|null",
+        "qualification_status": "UNBOUND|UNQUALIFIED|QUALIFIED|STALE",
+        "context": "ContextRef"
+      },
+      "trace": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "RoleAssignment": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "role": "RoleRef",
+        "principal": "PrincipalID",
+        "scope": "Ref<Scope>",
+        "rights": "Set<Right>",
+        "delegation_source": "SourceRef",
+        "valid_interval": "Interval",
+        "separation_group": "ID",
+        "delegator": "Ref<RoleAssignment>|null",
+        "revocable": "Bool"
+      },
+      "trace": [
+        "AF02",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "SpecSnapshot": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "records": "Set<VersionRef>",
+        "digest": "Digest",
+        "parent_snapshot": "Ref<SpecSnapshot>|null",
+        "source_refs": "Set<SourceRef>"
+      },
+      "trace": [
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "SpecReview": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "covered_records": "Set<VersionRef>",
+        "verdict": "ACCEPT|REJECT",
+        "evidence": "Set<Ref<Evidence>>",
+        "authority": "Ref<RoleAssignment>",
+        "signature": "Signature",
+        "time": "Instant",
+        "context": "ContextRef",
+        "purpose": "DEFINITION|READ_SET|BASELINE"
+      },
+      "trace": [
+        "AF02",
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "ChangeProposal": {
+      "plane": "A",
+      "fields": {
+        "id": "ID",
+        "revision": "PositiveInt",
+        "base": "Ref<SpecSnapshot>",
+        "proposed_records": "Set<VersionRef>",
+        "reason": "Text",
+        "affected_fields": "Set<FieldRef>",
+        "proposer": "PrincipalID",
+        "source_refs": "Set<SourceRef>"
+      },
+      "trace": [
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Lease": {
+      "plane": "B",
+      "fields": {
+        "id": "ID",
+        "activity": "Ref<ActivityDefinition>",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "executor": "PrincipalID",
+        "authority": "Ref<RoleAssignment>",
+        "read_fingerprints": "Map<FieldRef,Digest>",
+        "assumptions": "Set<Predicate>",
+        "output_types": "Set<TypeRef>",
+        "mode": "NORMAL|PROVISIONAL",
+        "epoch": "PositiveInt",
+        "expires": "Instant",
+        "prohibited_effects": "Set<TypeRef>",
+        "issued": "Instant",
+        "ttl": "Duration",
+        "dependency_review": "Ref<SpecReview>",
+        "allowed_effects": "Set<TypeRef>",
+        "provisional_inputs": "Set<Ref<Artifact>>",
+        "assumption_ids": "Set<ID>",
+        "assumption_records": "Set<ProvisionalAssumption>"
+      },
+      "trace": [
+        "AF04",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "ExecutionEvent": {
+      "plane": "B",
+      "fields": {
+        "id": "ID",
+        "lease": "Ref<Lease>",
+        "previous_event": "ID|null",
+        "transition": "GRANT|START|REGISTER_PROVISIONAL|SUBMIT|ACCEPT|REJECT|EXPIRE|REVOKE|INVALIDATE|QUARANTINE",
+        "actor": "PrincipalID",
+        "time": "Instant",
+        "reason": "Text",
+        "epoch": "PositiveInt",
+        "registered_artifacts": "Set<Ref<Artifact>>",
+        "outcome": "RECORDED|QUARANTINED|DENIED"
+      },
+      "trace": [
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Artifact": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "digest": "Digest",
+        "type": "TypeRef",
+        "lease": "Ref<Lease>",
+        "snapshot": "Ref<SpecSnapshot>",
+        "input_fingerprints": "Map<FieldRef,Digest>",
+        "location": "URI",
+        "producer": "PrincipalID",
+        "provisional": "Bool",
+        "parents": "Set<Ref<Artifact>>",
+        "provisional_origins": "Set<ID>",
+        "registration": "Ref<ExecutionEvent>",
+        "context": "ContextRef"
+      },
+      "trace": [
+        "AF02",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Evidence": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "artifact_refs": "Set<Ref<Artifact>>",
+        "requirement": "Ref<EvidenceRequirement>",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "input_fingerprints": "Map<FieldRef,Digest>",
+        "method": "Ref<Methodology>",
+        "result": "PASS|FAIL|INCONCLUSIVE",
+        "observed": "TypedValue",
+        "environment": "Digest",
+        "producer": "PrincipalID",
+        "time": "Instant",
+        "lease": "Ref<Lease>",
+        "provisional_origins": "Set<ID>",
+        "tool_model_library_digests": "Map<ID,Digest>",
+        "context": "ContextRef",
+        "limitations": "Set<Text>"
+      },
+      "trace": [
+        "AF02",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Acceptance": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "evidence": "Set<Ref<Evidence>>",
+        "requirement": "Ref<EvidenceRequirement>",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "verdict": "ACCEPT|REJECT|WAIVE",
+        "authority": "Ref<RoleAssignment>",
+        "rationale": "Text",
+        "exception": "Ref<Decision>|null",
+        "signature": "Signature",
+        "time": "Instant",
+        "assessments": "Set<Ref<Assessment>>",
+        "discharges": "Set<Ref<Disposition>>",
+        "context": "ContextRef",
+        "waiver": "Ref<Decision>|null"
+      },
+      "trace": [
+        "AF02",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "ImpactAssessment": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "old_snapshot": "Ref<SpecSnapshot>",
+        "new_snapshot": "Ref<SpecSnapshot>",
+        "changed_fields": "Set<FieldRef>",
+        "affected": "Set<VersionRef>",
+        "retained": "Set<VersionRef>",
+        "uncertain": "Set<VersionRef>",
+        "reasons": "Map<VersionRef,Text>",
+        "authority": "Ref<RoleAssignment>",
+        "time": "Instant",
+        "paths": "Set<ImpactPath>",
+        "dependency_reviews": "Set<Ref<SpecReview>>",
+        "outcomes": "Map<VersionRef,ImpactOutcome>"
+      },
+      "trace": [
+        "AF01",
+        "AF02",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Disposition": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "target": "VersionRef",
+        "new_snapshot": "Ref<SpecSnapshot>",
+        "assessment": "Ref<ImpactAssessment>",
+        "verdict": "STALE|RETAINED|SUPERSEDED|REVOKED|REASSESS_REQUIRED|REEXECUTION_REQUIRED|UNKNOWN|ASSUMPTION_DISCHARGED",
+        "authority": "Ref<RoleAssignment>",
+        "reason": "Text",
+        "time": "Instant",
+        "support": "Set<VersionRef>",
+        "context": "ContextRef",
+        "assumption_ids": "Set<ID>"
+      },
+      "trace": [
+        "AF02",
+        "AF04"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "ReleaseDecision": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "accepted_obligations": "Set<Ref<Acceptance>>",
+        "spec_reviews": "Set<Ref<SpecReview>>",
+        "authority": "Ref<RoleAssignment>",
+        "verdict": "ACCEPT|REJECT",
+        "manifest": "Digest",
+        "signature": "Signature",
+        "time": "Instant",
+        "artifact_refs": "Set<Ref<Artifact>>",
+        "residual_acceptances": "Set<Ref<Acceptance>>",
+        "composition_acceptances": "Set<Ref<Acceptance>>",
+        "delivery_boundary": "TypeRef"
+      },
+      "trace": [
+        "AF02",
+        "AF05"
+      ],
+      "identity": "immutable (id, revision) for normative records; append-only id for events; execution projection derived from events"
+    },
+    "Assessment": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "context": "ContextRef",
+        "criterion": "Ref<EvidenceRequirement>",
+        "evidence": "Set<Ref<Evidence>>",
+        "rule": "RuleRef",
+        "result": "PASS|FAIL|INCONCLUSIVE|BLOCKED",
+        "assessor": "PrincipalID",
+        "authority": "Ref<RoleAssignment>",
+        "rationale": "Text",
+        "time": "Instant"
+      },
+      "trace": [
+        "AF01",
+        "AF02",
+        "AF05"
+      ],
+      "identity": "append-only immutable event identity"
+    },
+    "ApplicabilityAssessment": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "snapshot": "Ref<SpecSnapshot>",
+        "obligation": "Ref<Obligation>",
+        "context": "ContextRef",
+        "predicate": "Predicate",
+        "inputs": "Map<FieldRef,Digest>",
+        "result": "TRUE|FALSE|UNKNOWN",
+        "justification": "Text",
+        "authority": "Ref<RoleAssignment>",
+        "time": "Instant"
+      },
+      "trace": [
+        "AF03",
+        "AF04"
+      ],
+      "identity": "append-only immutable event identity"
+    },
+    "EquivalenceAssessment": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "old_digest": "Digest",
+        "new_digest": "Digest",
+        "scope": "Ref<Scope>",
+        "context": "ContextRef",
+        "criteria": "Set<Ref<EvidenceRequirement>>",
+        "evidence": "Set<Ref<Evidence>>",
+        "verdict": "CERTIFIED_EQUIVALENT|NOT_EQUIVALENT|UNKNOWN",
+        "authority": "Ref<RoleAssignment>",
+        "time": "Instant"
+      },
+      "trace": [
+        "AF01",
+        "AF02",
+        "AF04"
+      ],
+      "identity": "append-only immutable event identity"
+    },
+    "Finding": {
+      "plane": "C",
+      "fields": {
+        "id": "ID",
+        "snapshot": "Ref<SpecSnapshot>",
+        "scope": "Ref<Scope>",
+        "context": "ContextRef",
+        "fields": "Set<FieldRef>",
+        "sources": "Set<SourceRef>",
+        "rule": "RuleRef|null",
+        "kind": "PROVEN_CONTRADICTION|SUSPECTED_CONTRADICTION|MISSING|UNSUPPORTED|UNKNOWN_APPLICABILITY|UNSUPPORTED_CYCLE",
+        "result": "FAIL|BLOCKED",
+        "witness": "TypedValue|UNBOUND",
+        "resolution": "Ref<ChangeProposal>|null",
+        "time": "Instant"
+      },
+      "trace": [
+        "AF01",
+        "AF03",
+        "AF04"
+      ],
+      "identity": "append-only immutable event identity"
+    }
+  },
+  "implementation_authorized": false,
+  "value_types": {
+    "ContextRef": "exact version-bound scope, instance, mode, realization, operating-condition bindings",
+    "TypedExtension": "versioned TypeRef, typed payload, qualified semantics RuleRef set, validation RuleRef set, authority and SourceRef",
+    "ImpactPath": "ordered dependency references and context with reason; finite witness path",
+    "ImpactOutcome": "UNAFFECTED|REASSESS_REQUIRED|REEXECUTION_REQUIRED|UNKNOWN",
+    "Duration": "positive bounded time interval",
+    "UnitRef": "qualified unit and dimension",
+    "Maturity": "INTAKE|DEFINED|REVIEWED|BASELINED",
+    "Predicate": "closed typed expression tree; registered qualified rule calls only; UNBOUND distinct from null",
+    "TypeRef": "exact version and digest of qualified type definition",
+    "RuleRef": "exact version and digest of qualified rule definition",
+    "WaiverTerms": "affected obligations, scope/context, risk, rationale, valid interval, authorizing role; cannot waive prohibited classes",
+    "ProvisionalAssumption": "stable ID, field, proposed typed value or predicate, bounds, source, approving authority, required discharge evidence"
+  },
+  "decision_trace": {
+    "CA01": {
+      "AF": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "entities": [
+        "Constraint",
+        "Contract",
+        "Decision",
+        "Finding",
+        "Obligation",
+        "Requirement"
+      ]
+    },
+    "CA02": {
+      "AF": [
+        "AF01",
+        "AF05"
+      ],
+      "entities": [
+        "Allocation",
+        "Assessment",
+        "Contract",
+        "Scope"
+      ]
+    },
+    "CA03": {
+      "AF": [
+        "AF03"
+      ],
+      "entities": [
+        "ApplicabilityAssessment",
+        "Binding",
+        "Obligation",
+        "Scope"
+      ]
+    },
+    "CA04": {
+      "AF": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "entities": [
+        "Binding",
+        "Constraint",
+        "EquivalenceAssessment",
+        "Interface"
+      ]
+    },
+    "CA05": {
+      "AF": [
+        "AF02",
+        "AF05"
+      ],
+      "entities": [
+        "Contract",
+        "Interface",
+        "Obligation",
+        "RoleAssignment"
+      ]
+    },
+    "CA06": {
+      "AF": [
+        "AF02",
+        "AF04"
+      ],
+      "entities": [
+        "ApplicabilityAssessment",
+        "Decision",
+        "SpecReview",
+        "SpecSnapshot"
+      ]
+    },
+    "CA07": {
+      "AF": [
+        "AF04",
+        "AF05"
+      ],
+      "entities": [
+        "ActivityDefinition",
+        "Artifact",
+        "ExecutionEvent",
+        "Lease"
+      ]
+    },
+    "CA08": {
+      "AF": [
+        "AF02",
+        "AF05"
+      ],
+      "entities": [
+        "Acceptance",
+        "Artifact",
+        "Assessment",
+        "Disposition",
+        "Evidence",
+        "ReleaseDecision"
+      ]
+    },
+    "CA09": {
+      "AF": [
+        "AF01",
+        "AF02",
+        "AF04"
+      ],
+      "entities": [
+        "ApplicabilityAssessment",
+        "ChangeProposal",
+        "Dependency",
+        "Disposition",
+        "EquivalenceAssessment",
+        "ImpactAssessment"
+      ]
+    },
+    "CA10": {
+      "AF": [
+        "AF03",
+        "AF05"
+      ],
+      "entities": [
+        "ActivityDefinition",
+        "Binding",
+        "Contract",
+        "Decision",
+        "Obligation"
+      ]
+    },
+    "CA11": {
+      "AF": [
+        "AF01",
+        "AF03",
+        "AF04"
+      ],
+      "entities": [
+        "ChangeProposal",
+        "Constraint",
+        "Decision",
+        "Finding",
+        "SpecReview"
+      ]
+    },
+    "CA12": {
+      "AF": [
+        "AF01",
+        "AF02",
+        "AF05"
+      ],
+      "entities": [
+        "Acceptance",
+        "Allocation",
+        "Assessment",
+        "EvidenceRequirement",
+        "ReleaseDecision"
+      ]
+    }
+  },
+  "state_transitions": {
+    "A": [
+      {
+        "from": "INTAKE",
+        "to": "DEFINED",
+        "guard": "scoped applicable definition obligations resolved"
+      },
+      {
+        "from": "DEFINED",
+        "to": "REVIEWED",
+        "guard": "independent accepted SpecReview"
+      },
+      {
+        "from": "REVIEWED",
+        "to": "BASELINED",
+        "guard": "authorized snapshot publication"
+      }
+    ],
+    "B": [
+      {
+        "from": "BLOCKED",
+        "to": "AUTHORIZED",
+        "guard": "atomic eligible fresh lease"
+      },
+      {
+        "from": "STALE",
+        "to": "AUTHORIZED",
+        "guard": "atomic eligible fresh lease/new epoch"
+      },
+      {
+        "from": "AUTHORIZED",
+        "to": "IN_PROGRESS",
+        "guard": "valid current lease"
+      },
+      {
+        "from": "IN_PROGRESS",
+        "to": "PROVISIONAL",
+        "guard": "allowed provisional artifact registered"
+      },
+      {
+        "from": "IN_PROGRESS",
+        "to": "UNDER_REVIEW",
+        "guard": "submit and close write authority"
+      },
+      {
+        "from": "PROVISIONAL",
+        "to": "UNDER_REVIEW",
+        "guard": "submit and close write authority"
+      },
+      {
+        "from": "UNDER_REVIEW",
+        "to": "ACCEPTED",
+        "guard": "current independent required acceptance"
+      },
+      {
+        "from": "UNDER_REVIEW",
+        "to": "BLOCKED",
+        "guard": "rejection"
+      },
+      {
+        "from": "AUTHORIZED|IN_PROGRESS|PROVISIONAL",
+        "to": "STALE",
+        "guard": "expired/revoked/affected or uncertain read sets"
+      },
+      {
+        "from": "UNDER_REVIEW|ACCEPTED",
+        "to": "STALE",
+        "guard": "affected applicability in new context; prior history unchanged"
+      }
+    ],
+    "C": [
+      {
+        "from": "ABSENT",
+        "to": "IMMUTABLE_RECORD",
+        "guard": "authorized append with provenance"
+      },
+      {
+        "from": "IMMUTABLE_RECORD",
+        "to": "NEW_IMMUTABLE_RECORD",
+        "guard": "correction, revocation or supersession; original untouched"
+      }
+    ]
+  }
+}

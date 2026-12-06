@@ -1,0 +1,138 @@
+{
+  "authority": "NO_AUTHORITY_GRANTED",
+  "model": "qwen2.5-coder:3b",
+  "prompt_packet": {
+    "authority": "NO_AUTHORITY_GRANTED",
+    "constraints": [
+      "Do not alter normative product contracts.",
+      "Raise a CONTRACT_DEFECT when inputs conflict.",
+      "Output JSON only with requested keys.",
+      "Do not claim verification, RTL, or authorization."
+    ],
+    "contract_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+    "json_fields": [
+      "architecture",
+      "fifo_depth_beats",
+      "bypass",
+      "minimum_output_latency_cycles",
+      "ordering",
+      "rationale",
+      "assumptions",
+      "alternatives",
+      "evidence_plan"
+    ],
+    "normative": {
+      "clock_reset": {
+        "cdc": false,
+        "clocks": 1,
+        "during_reset": {
+          "counters_cleared": true,
+          "fifo_cleared": true,
+          "m_valid": 0,
+          "no_transfers": true,
+          "s_ready": 0
+        },
+        "edge": "posedge",
+        "first_cycle_after_release": "s_ready may assert if empty and enable=1",
+        "mid_packet_reset": "discards queued data; restart requires new complete packet",
+        "reset": "synchronous_active_low",
+        "reset_polarity": "active_low",
+        "reset_synchronism": "synchronous"
+      },
+      "csr": {
+        "observation_edge": "pre_edge",
+        "registers": [
+          {
+            "access": "RO",
+            "behavior": "static slice ID; writes -> error",
+            "name": "ID",
+            "offset": 0,
+            "reset": 1397489665,
+            "reset_encoding": "uint32",
+            "width": 32
+          },
+          {
+            "access": "RW",
+            "behavior": "bit0=enable ingress; reserved bits write->error; disable blocks new input, allows drain; takes effect next cycle",
+            "name": "CONTROL",
+            "offset": 4,
+            "reset": 0,
+            "reset_encoding": "uint32",
+            "width": 32
+          },
+          {
+            "access": "RO",
+            "behavior": "bits[5:0]=occupancy 0..32; bit8=full; bit9=empty; pre-edge snapshot; writes->error",
+            "name": "STATUS",
+            "offset": 8,
+            "reset": 0,
+            "reset_encoding": "uint32",
+            "width": 32
+          },
+          {
+            "access": "RO",
+            "behavior": "increment on s_valid&&s_ready; saturate 0xFFFFFFFF; no software clear",
+            "name": "RX_BEATS",
+            "offset": 12,
+            "reset": 0,
+            "reset_encoding": "uint32",
+            "width": 32
+          },
+          {
+            "access": "RO",
+            "behavior": "increment on m_valid&&m_ready&&m_last; saturate; no software clear",
+            "name": "TX_PACKETS",
+            "offset": 16,
+            "reset": 0,
+            "reset_encoding": "uint32",
+            "width": 32
+          }
+        ],
+        "response": "same_cycle",
+        "transport": "simple_single_cycle_not_axi",
+        "unmapped_or_misaligned": "csr_error=1, read 0, write no effect"
+      },
+      "fifo": {
+        "bypass": false,
+        "conservative_full": true,
+        "depth_beats": 32,
+        "entry_type": "beat",
+        "max_beats_in_per_cycle": 1,
+        "max_beats_out_per_cycle": 1,
+        "minimum_output_latency_cycles": 1,
+        "occupancy_max": 32,
+        "occupancy_min": 0,
+        "ordering": "FIFO",
+        "overflow": "BACKPRESSURE",
+        "packet_atomicity": false,
+        "simultaneous_push_pop": "allowed when not full and not empty; conservative_full blocks push even if pop same cycle",
+        "underflow": "m_valid=0 when empty"
+      },
+      "stream_rules": {
+        "data_width": 64,
+        "illegal_source": "assert_not_repair",
+        "keep_width": 8,
+        "last_keep_legal": [
+          1,
+          3,
+          7,
+          15,
+          31,
+          63,
+          127,
+          255
+        ],
+        "no_empty_packets": true,
+        "nonlast_keep": 255,
+        "stall_stability": true,
+        "transfer": "posedge_valid_and_ready"
+      }
+    },
+    "task": "Propose a bounded ingress FIFO microarchitecture with alternatives and an evidence plan."
+  },
+  "provider": "ollama_local",
+  "raw_model_text": "{\n  \"authority\": \"NO_AUTHORITY_GRANTED\",\n  \"constraints\": [\"Do not alter normative product contracts.\", \"Raise a CONTRACT_DEFECT when inputs conflict.\", \"Output JSON only with requested keys.\", \"Do not claim verification, RTL, or authorization.\"],\n  \"contract_digest\": \"0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4\",\n  \"json_fields\": [\"architecture\", \"fifo_depth_beats\", \"bypass\", \"minimum_output_latency_cycles\", \"ordering\", \"rationale\", \"assumptions\", \"alternatives\", \"evidence_plan\"],\n  \"normative\": {\n    \"clock_reset\": {\n      \"cdc\": false,\n      \"clocks\": 1,\n      \"during_reset\": {\n        \"counters_cleared\": true,\n        \"fifo_cleared\": true,\n        \"m_valid\": 0,\n        \"no_transfers\": true,\n        \"s_ready\": 0\n      },\n      \"edge\": \"posedge\",\n      \"first_cycle_after_release\": \"s_ready may assert if empty and enable=1\",\n      \"mid_packet_reset\": \"discards queued data; restart requires new complete packet\",\n      \"reset\": \"synchronous_active_low\",\n      \"reset_polarity\": \"active_low\",\n      \"reset_synchronism\": \"synchronous\"\n    },\n    \"csr\": {\n      \"observation_edge\": \"pre_edge\",\n      \"registers\": [\n        {\n          \"access\": \"RO\",\n          \"behavior\": \"static slice ID; writes -> error\",\n          \"name\": \"ID\",\n          \"offset\": 0,\n          \"reset\": 1397489665,\n          \"reset_encoding\": \"uint32\",\n          \"width\": 32\n        },\n        {\n          \"access\": \"RW\",\n          \"behavior\": \"bit0=enable ingress; reserved bits write->error; disable blocks new input, allows drain; takes effect next cycle\",\n          \"name\": \"CONTROL\",\n          \"offset\": 4,\n          \"reset\": 0,\n          \"reset_encoding\": \"uint32\",\n          \"width\": 32\n        },\n        {\n          \"access\": \"RO\",\n          \"behavior\": \"bits[5:0]=occupancy 0..32; bit8=full; bit9=empty; pre-edge snapshot; writes->error\",\n          \"name\": \"STATUS\",\n          \"offset\": 8,\n          \"reset\": 0,\n          \"reset_encoding\": \"uint32\",\n          \"width\": 32\n        },\n        {\n          \"access\": \"RO\",\n          \"behavior\": \"increment on s_valid&&s_ready; saturate 0xFFFFFFFF; no software clear\",\n          \"name\": \"RX_BEATS\",\n          \"offset\": 12,\n          \"reset\": 0,\n          \"reset_encoding\": \"uint32\",\n          \"width\": 32\n        },\n        {\n          \"access\": \"RO\",\n          \"behavior\": \"increment on m_valid&&m_ready&&m_last; saturate; no software clear\",\n          \"name\": \"TX_PACKETS\",\n          \"offset\": 16,\n          \"reset\": 0,\n          \"reset_encoding\": \"uint32\",\n          \"width\": 32\n        }\n      ],\n      \"response\": \"same_cycle\",\n      \"transport\": \"simple_single_cycle_not_axi\",\n      \"unmapped_or_misaligned\": \"csr_error=1, read 0, write no effect\"\n    },\n    \"fifo\": {\n      \"bypass\": false,\n      \"conservative_full\": true,\n      \"depth_beats\": 32,\n      \"entry_type\": \"beat\",\n      \"max_beats_in_per_cycle\": 1,\n      \"max_beats_out_per_cycle\": 1,\n      \"minimum_output_latency_cycles\": 1,\n      \"occupancy_max\": 32,\n      \"occupancy_min\": 0,\n      \"ordering\": \"FIFO\",\n      \"overflow\": \"BACKPRESSURE\",\n      \"packet_atomicity\": false,\n      \"simultaneous_push_pop\": \"allowed when not full and not empty; conservative_full blocks push even if pop same cycle\",\n      \"underflow\": \"m_valid=0 when empty\"\n    },\n    \"stream_rules\": {\n      \"data_width\": 64,\n      \"illegal_source\": \"assert_not_repair\",\n      \"keep_width\": 8,\n      \"last_keep_legal\": [1, 3, 7, 15, 31, 63, 127, 255],\n      \"no_empty_packets\": true,\n      \"nonlast_keep\": 255,\n      \"stall_stability\": true,\n      \"transfer\": \"posedge_valid_and_ready\"\n    }\n  },\n  \"task\": \"Propose a bounded ingress FIFO microarchitecture with alternatives and an evidence plan.\"\n}",
+  "source_parent_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+  "source_parent_file_sha256": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7",
+  "stage": "BUFFERING"
+}

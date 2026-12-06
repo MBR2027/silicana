@@ -1,0 +1,629 @@
+--- a/sds-core/src/governor_g1.py
++++ b/sds-core/src/governor_g1.py
+@@ -10,8 +10,9 @@
+ from __future__ import annotations
+ 
+ import copy
++import re
+ from dataclasses import dataclass, field
+-from typing import Any, Dict, Iterable, List, Tuple
++from typing import Any, Dict, Iterable, List, Optional, Tuple
+ 
+ from engineering import engineering_digest, scoped_dependency_fingerprint, DependencyClosureError, sha256_hex
+ from integration_closure import evaluate_change_impact
+@@ -22,11 +23,34 @@
+ 
+ STAGES = frozenset({'MICROARCHITECTURE', 'RTL', 'SYNTHESIS', 'PHYSICAL', 'INTEGRATION'})
+ STATES = frozenset({'BLOCKED', 'AUTHORIZED', 'IN_PROGRESS', 'PROVISIONAL', 'UNDER_REVIEW', 'ACCEPTED', 'STALE'})
++FULL_SHA256 = re.compile(r'^sha256:[0-9a-f]{64}$')
+ 
+ class GovernorError(ValueError):
+     pass
+ 
+ @dataclass(frozen=True)
++class UnitActivityKey:
++    """Runtime identity; its revision is NOT the canonical SDS revision."""
++    unit_id: str
++    activity: str
++    revision: str
++
++    def __post_init__(self):
++        if not isinstance(self.unit_id, str) or not self.unit_id.strip():
++            raise GovernorError('Unit ID required')
++        if self.activity not in STAGES:
++            raise GovernorError('Unknown unit activity')
++        if not isinstance(self.revision, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', self.revision):
++            raise GovernorError('Unit activity revision must be a nonempty opaque ID')
++
++@dataclass(frozen=True)
++class ProvisionalLease:
++    """Exact upstream runtime output pin and explicit downstream assumption."""
++    upstream: UnitActivityKey
++    artifact_digest: str
++    assumption_id: str
++
++@dataclass(frozen=True)
+ class StagePolicy:
+     """Non-authoritative test policy; never grants real dispatch rights."""
+     activity: str
+@@ -57,6 +81,10 @@
+     exit_evidence: Dict[str, str] = field(default_factory=dict)
+     blockers: List[str] = field(default_factory=list)
+     governed_contract: Dict[str,Any] = field(default_factory=dict)
++    unit_key: Optional[UnitActivityKey] = None
++    artifact_digest: str = ''
++    provisional_leases: List[ProvisionalLease] = field(default_factory=list)
++    stale_reasons: List[str] = field(default_factory=list)
+ 
+ class GovernorG1:
+     """In-memory controlled lifecycle simulator; no external actions, no dispatch.
+@@ -71,6 +99,8 @@
+         self._revision = sds.get('revision')
+         self._digest = engineering_digest(sds)
+         self.activities: Dict[str, Activity] = {}
++        self.unit_activity_index: Dict[UnitActivityKey, str] = {}
++        self.unit_activity_successors: Dict[UnitActivityKey, UnitActivityKey] = {}
+         self.events: List[Dict[str, Any]] = []
+ 
+     def _emit(self, ident: str, name: str, **data):
+@@ -123,6 +153,181 @@
+                    contract_digest=contract['contract_digest'])
+         return self.snapshot(activity_id)
+ 
++    def register_unit_activity(self, unit_id: str, activity: str, unit_revision: str, *,
++                               scope_node_ids: List[str], stage_contract_id: Optional[str] = None,
++                               simulation_policy: Optional[StagePolicy] = None,
++                               simulation_only_ack: bool = False,
++                               supersedes: Optional[UnitActivityKey] = None) -> Dict[str, Any]:
++        """Register an EU-scoped tuple on G1; never authorizes execution by itself.
++
++        Real governed registration requires a pinned SDS stage contract. The
++        simulation-policy path is explicitly opt-in and remains non-dispatching.
++        A new revision of an existing EU/stage must identify its predecessor.
++        """
++        key = UnitActivityKey(unit_id, activity, unit_revision)
++        by = {n['id']: n for n in self._sds.get('nodes', [])}
++        if by.get(unit_id, {}).get('kind') != 'ENGINEERING_UNIT':
++            raise GovernorError('Tuple unit must be a canonical SDS ENGINEERING_UNIT')
++        if not isinstance(scope_node_ids, list) or unit_id not in scope_node_ids:
++            raise GovernorError('EU tuple scope must include the canonical unit')
++        if key in self.unit_activity_index:
++            raise GovernorError('Duplicate unit/activity/revision tuple')
++        predecessors = [k for k in self.unit_activity_index
++                        if k.unit_id == unit_id and k.activity == activity and k != key]
++        if predecessors and (supersedes not in predecessors):
++            raise GovernorError('A new same-unit/stage revision requires an exact predecessor pin')
++        if not predecessors and supersedes is not None:
++            raise GovernorError('Unknown predecessor tuple')
++        if supersedes is not None and supersedes in self.unit_activity_successors:
++            raise GovernorError('Predecessor tuple already superseded; branch requires separate governance')
++        if (stage_contract_id is None) == (simulation_policy is None):
++            raise GovernorError('Specify exactly one governed contract or simulation policy')
++        if simulation_policy is not None:
++            if not simulation_only_ack or not isinstance(simulation_policy, StagePolicy):
++                raise GovernorError('Explicit non-dispatching simulation acknowledgement required')
++            if simulation_policy.activity != activity:
++                raise GovernorError('Tuple stage and policy mismatch')
++        ident = 'EU-TUPLE:' + sha256_hex([key.unit_id, key.activity, key.revision])
++        if stage_contract_id is not None:
++            self.register_governed(ident, scope_node_ids, stage_contract_id=stage_contract_id, activity=activity)
++        else:
++            self.register(ident, scope_node_ids, simulation_policy)
++        self.activities[ident].unit_key = key
++        self.unit_activity_index[key] = ident
++        if supersedes is not None:
++            self.unit_activity_successors[supersedes] = key
++        self._emit(ident, 'UNIT_TUPLE_REGISTERED', unit_id=unit_id, activity=activity,
++                   unit_revision=unit_revision, supersedes=repr(supersedes))
++        if supersedes is not None:
++            old_id = self.unit_activity_index[supersedes]
++            # A frozen accepted revision remains pinned and usable for old
++            # baselines. PROVISIONAL/in-progress output is not immutable.
++            if self.activities[old_id].state != 'ACCEPTED':
++                self._stale_with_dependents({old_id}, 'UPSTREAM_REVISION_ADVANCED')
++            else:
++                self._emit(old_id, 'ACCEPTED_REVISION_PRESERVED', new_tuple=ident)
++        return self.snapshot(ident)
++
++    def _require_unit(self, key: UnitActivityKey) -> Tuple[str, Activity]:
++        if not isinstance(key, UnitActivityKey) or key not in self.unit_activity_index:
++            raise GovernorError('Unknown pinned EU activity tuple')
++        ident = self.unit_activity_index[key]
++        return ident, self.activities[ident]
++
++    def publish_unit_output(self, key: UnitActivityKey, artifact_digest: str) -> Dict[str, Any]:
++        """Pin a model output by full content digest; revisions are write-once."""
++        ident, act = self._require_unit(key)
++        if act.state not in {'PROVISIONAL', 'ACCEPTED'}:
++            raise GovernorError('Output publication requires PROVISIONAL or ACCEPTED tuple')
++        self._check_required_upstreams(act)
++        self._check_leases(act)
++        if not isinstance(artifact_digest, str) or not FULL_SHA256.fullmatch(artifact_digest):
++            raise GovernorError('Full lowercase sha256 artifact digest required')
++        if act.artifact_digest and act.artifact_digest != artifact_digest:
++            raise GovernorError('Output changed within pinned activity revision')
++        if not act.artifact_digest:
++            act.artifact_digest = artifact_digest
++            self._emit(ident, 'UNIT_OUTPUT_PINNED', artifact_digest=artifact_digest)
++        return self.snapshot(ident)
++
++    def declare_provisional_lease(self, consumer: UnitActivityKey, upstream: UnitActivityKey,
++                                  assumption_id: str) -> Dict[str, Any]:
++        """Pin an upstream output/assumption; no implicit cross-EU authority."""
++        consumer_id, downstream = self._require_unit(consumer)
++        upstream_id, supplier = self._require_unit(upstream)
++        if consumer == upstream:
++            raise GovernorError('Self-dependency lease forbidden')
++        if downstream.state not in {'IN_PROGRESS', 'PROVISIONAL'} or not downstream.policy.allow_provisional:
++            raise GovernorError('Consumer must be executing under provisional policy')
++        if supplier.state not in {'PROVISIONAL', 'ACCEPTED'} or not supplier.artifact_digest:
++            raise GovernorError('Upstream must expose a pinned provisional/accepted output')
++        if not isinstance(assumption_id, str) or not assumption_id.strip():
++            raise GovernorError('Explicit assumption ID required')
++        if downstream.artifact_digest:
++            raise GovernorError('Cannot change assumptions after consumer output is pinned')
++        if any(x.assumption_id == assumption_id for x in downstream.provisional_leases):
++            raise GovernorError('Duplicate downstream assumption ID')
++        if consumer.unit_id != upstream.unit_id:
++            if not any(e.get('kind') == 'DEPENDS_ON' and e.get('src') == consumer.unit_id
++                       and e.get('dst') == upstream.unit_id for e in self._sds.get('edges', [])):
++                raise GovernorError('Cross-EU lease requires canonical consumer-to-supplier DEPENDS_ON')
++        elif consumer.activity == upstream.activity:
++            raise GovernorError('Same-EU same-stage lease requires separate revision activity contract')
++        # Reject a cycle through existing exact runtime lease pins.
++        pending = [upstream_id]
++        visited = set()
++        while pending:
++            cursor = pending.pop()
++            if cursor == consumer_id:
++                raise GovernorError('Provisional lease cycle')
++            if cursor in visited:
++                continue
++            visited.add(cursor)
++            pending.extend(self.unit_activity_index[l.upstream]
++                           for l in self.activities[cursor].provisional_leases)
++        lease = ProvisionalLease(upstream, supplier.artifact_digest, assumption_id)
++        downstream.provisional_leases.append(lease)
++        self._emit(consumer_id, 'PROVISIONAL_LEASE_PINNED', upstream=repr(upstream),
++                   upstream_artifact_digest=lease.artifact_digest, assumption_id=assumption_id)
++        return self.snapshot(consumer_id)
++
++    def _lease_impact(self, roots: set[str]) -> set[str]:
++        """Transitive dependent tuples only; independent stages stay untouched."""
++        affected = set(roots)
++        while True:
++            additions = {ident for ident, act in self.activities.items() if ident not in affected
++                         and any(self.unit_activity_index[lease.upstream] in affected
++                                 for lease in act.provisional_leases)}
++            if not additions:
++                return affected
++            affected.update(additions)
++
++    def _stale_with_dependents(self, roots: set[str], reason: str) -> set[str]:
++        affected = self._lease_impact(roots)
++        for ident in sorted(affected):
++            act = self.activities[ident]
++            cause = reason if ident in roots else 'UPSTREAM_LEASE_INVALIDATED'
++            if act.state != 'STALE':
++                act.state = 'STALE'
++                act.blockers = sorted(set(act.blockers + ['RECONCILIATION_REQUIRED']))
++                act.stale_reasons = sorted(set(act.stale_reasons + [cause]))
++                self._emit(ident, 'UNIT_ACTIVITY_STALE', reason=cause)
++        return affected
++
++    def invalidate_unit_activity(self, key: UnitActivityKey, *, reason: str) -> Dict[str, Any]:
++        """Explicit source invalidation; never mutate an SDS node or output bytes."""
++        ident, _ = self._require_unit(key)
++        if not isinstance(reason, str) or not reason.strip():
++            raise GovernorError('Recorded invalidation reason required')
++        changed = self._stale_with_dependents({ident}, reason)
++        return {'stale_activity_ids': sorted(changed), 'dispatch_authorized': False,
++                'sds_mutated': False}
++
++    def _check_leases(self, act: Activity, *, require_accepted: bool = False) -> None:
++        if not act.unit_key:
++            return
++        for lease in act.provisional_leases:
++            upstream_id, supplier = self._require_unit(lease.upstream)
++            if (supplier.state not in {'PROVISIONAL', 'ACCEPTED'}
++                    or supplier.artifact_digest != lease.artifact_digest):
++                self._stale_with_dependents({upstream_id}, 'UPSTREAM_PIN_INVALID')
++                raise GovernorError('Pinned upstream lease invalidated')
++            if require_accepted and supplier.state != 'ACCEPTED':
++                raise GovernorError('Upstream lease remains provisional; acceptance blocked')
++
++    def _check_required_upstreams(self, act: Activity) -> None:
++        """Prevent unleased provisional output on canonical EU dependencies."""
++        if not act.unit_key:
++            return
++        by = {n['id']: n for n in self._sds.get('nodes', [])}
++        required = {e['dst'] for e in self._sds.get('edges', [])
++                    if e.get('kind') == 'DEPENDS_ON' and e.get('src') == act.unit_key.unit_id
++                    and by.get(e.get('dst'), {}).get('kind') == 'ENGINEERING_UNIT'}
++        pinned = {lease.upstream.unit_id for lease in act.provisional_leases}
++        if not required.issubset(pinned):
++            raise GovernorError('Provisional EU output requires pinned leases for upstream EU dependencies: '
++                                + ', '.join(sorted(required - pinned)))
++
+     def _check_governed_pin(self,act:Activity)->Dict[str,Any]:
+         if not act.governed_contract:raise GovernorError('SDS stage contract not bound')
+         c=act.governed_contract['contract']
+@@ -184,6 +389,8 @@
+         act=self._get(activity_id)
+         if not act.governed_contract or act.state not in ('IN_PROGRESS','PROVISIONAL'):
+             raise GovernorError('SDS-governed review requires executing/provisional activity')
++        self._check_required_upstreams(act)
++        self._check_leases(act)
+         checked=self._validate_governed_evidence(act,evidence,'exit')
+         act.exit_evidence={k:sha256_hex(v) for k,v in checked.items()}
+         act.state='UNDER_REVIEW';self._emit(activity_id,'SDS_EXIT_EVIDENCE_SUBMITTED',
+@@ -194,6 +401,8 @@
+         act=self._get(activity_id)
+         if not act.governed_contract or act.state!='UNDER_REVIEW':
+             raise GovernorError('SDS-governed acceptance requires UNDER_REVIEW')
++        self._check_required_upstreams(act)
++        self._check_leases(act, require_accepted=True)
+         current=self._check_governed_pin(act)
+         if not isinstance(review,dict):raise GovernorError('Reviewer record required')
+         required={'review_id','reviewer_role','decision','sds_revision','sds_engineering_digest',
+@@ -243,6 +452,8 @@
+         act=self._get(activity_id)
+         if act.state!='IN_PROGRESS' or not act.policy.allow_provisional:
+             raise GovernorError('Provisional output requires IN_PROGRESS and permitted freedom')
++        self._check_required_upstreams(act)
++        self._check_leases(act)
+         act.state='PROVISIONAL'; self._emit(activity_id,'PROVISIONAL_OUTPUT')
+         return self.snapshot(activity_id)
+ 
+@@ -251,6 +462,8 @@
+         if act.governed_contract: raise GovernorError('SDS-governed activity requires submit_review_governed')
+         if act.state not in {'IN_PROGRESS','PROVISIONAL'}:
+             raise GovernorError('Review submission requires running/provisional activity')
++        self._check_required_upstreams(act)
++        self._check_leases(act)
+         required=set(act.policy.exit_evidence)
+         if set(evidence)!=required or any(not isinstance(v,str) or not v.strip() for v in evidence.values()):
+             raise GovernorError('Missing required exit evidence references')
+@@ -263,6 +476,8 @@
+         if act.governed_contract: raise GovernorError('SDS-governed activity requires accept_governed')
+         if act.state!='UNDER_REVIEW' or not independent_review_confirmed:
+             raise GovernorError('Acceptance requires UNDER_REVIEW and confirmed external review')
++        self._check_required_upstreams(act)
++        self._check_leases(act, require_accepted=True)
+         if self._package(act)['governance']['state']!='SPECIFICATION_ELIGIBLE':
+             act.state='STALE'; raise GovernorError('Source authorization invalid at acceptance')
+         # This is only a simulated acceptance; evidence provenance/custody not verified.
+@@ -290,13 +505,13 @@
+         if not dependency_mapping_complete:
+             # Incomplete graph means cannot assert any scope is unaffected.
+             affected=set(scopes)
+-        for ident in sorted(affected):
+-            act=self.activities[ident]
+-            act.state='STALE'
+-            act.blockers=sorted(set(act.blockers+['RECONCILIATION_REQUIRED']))
++        roots = set(affected)
++        affected = self._stale_with_dependents(roots, 'SDS_DEPENDENCY_CHANGE')
++        for ident in sorted(roots):
+             self._emit(ident,'CHANGE_HOLD',reason='INCOMPLETE_DEPENDENCY_MAPPING' if not dependency_mapping_complete else 'DEPENDENCY_CHANGE')
+         return {'affected_activity_ids':sorted(affected),
+                 'unaffected_activity_ids':sorted(set(scopes)-affected),
++                'lease_propagated_activity_ids':sorted(affected-roots),
+                 'impact_report':report,
+                 'change_approved':False,'sds_mutated':False,
+                 'dispatch_authorized':False}
+@@ -304,6 +519,15 @@
+     def snapshot(self, activity_id):
+         act=self._get(activity_id)
+         return {'activity_id':act.activity_id,'stage':act.policy.activity,
++                'unit_activity': ({'unit_id':act.unit_key.unit_id,'activity':act.unit_key.activity,
++                                   'revision':act.unit_key.revision} if act.unit_key else None),
++                'artifact_digest':act.artifact_digest or None,
++                'provisional_leases': [
++                    {'upstream': {'unit_id':l.upstream.unit_id, 'activity':l.upstream.activity,
++                                  'revision':l.upstream.revision},
++                     'artifact_digest':l.artifact_digest, 'assumption_id':l.assumption_id}
++                    for l in act.provisional_leases],
++                'stale_reasons': list(act.stale_reasons),
+                 'scope_node_ids':list(act.scope_node_ids),'state':act.state,
+                 'sds_revision':self._revision,'sds_engineering_digest':act.engineering_digest,
+                 'sds_scope_fingerprint':act.scope_fingerprint,'package_digest':act.package_digest,
+--- /dev/null
++++ b/sds-core/tests/test_slc0032_unit_activity_leases.py
+@@ -0,0 +1,297 @@
++"""SLC-003.2: adversarial in-memory EU tuple and lease behavior.
++
++Synthetic runtime fixtures exercise the Governor but are NOT hardware evidence,
++and mocked work-package eligibility does not prove SDS elaboration readiness.
++"""
++import copy
++import sys
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'src'))
++from governor_g1 import GovernorG1, GovernorError, ProvisionalLease, StagePolicy, UnitActivityKey
++
++
++def fixture(*, cycle=False):
++    names = ('EU:A', 'EU:B', 'EU:C', 'EU:D')
++    links = [('EU:A', 'EU:B'), ('EU:B', 'EU:C')]
++    if cycle:
++        links = [('EU:A', 'EU:B'), ('EU:B', 'EU:A')]
++    return {
++        'schema_version': 'silicana-sds-v0.5-unified-candidate',
++        'project_id': 'SLC0032_SYNTHETIC', 'revision': 1,
++        'nodes': [{'id': n, 'kind': 'ENGINEERING_UNIT', 'name': n} for n in names],
++        'edges': [{'id': f'DEP:{i}', 'kind': 'DEPENDS_ON', 'src': src, 'dst': dst}
++                  for i, (src, dst) in enumerate(links)],
++    }
++
++
++def governor(*, cycle=False):
++    g = GovernorG1(fixture(cycle=cycle))
++    # Limit these tests to tuple/lease runtime semantics. Real work-package
++    # and implementation-eligibility gates run separately in existing suites.
++    g._package = lambda _: {
++        'package_digest': 'SYNTHETIC_TEST_ONLY',
++        'governance': {'blockers': [], 'state': 'SPECIFICATION_ELIGIBLE'}}
++    return g
++
++
++def register(g, unit='EU:A', activity='MICROARCHITECTURE', rev='r1', *,
++             provisional=True, supersedes=None):
++    return g.register_unit_activity(
++        unit, activity, rev, scope_node_ids=[unit],
++        simulation_policy=StagePolicy(activity, ('ENTRY',), ('EXIT',), provisional),
++        simulation_only_ack=True, supersedes=supersedes)
++
++
++def key(unit='EU:A', activity='MICROARCHITECTURE', rev='r1'):
++    return UnitActivityKey(unit, activity, rev)
++
++
++def start(g, k):
++    ident = g.unit_activity_index[k]
++    g.qualify_entry(ident, {'ENTRY': 'SYNTHETIC_ENTRY'}, simulation_policy_ack=True)
++    g.start(ident)
++    return ident
++
++
++def publish(g, k, letter='a'):
++    ident = g.unit_activity_index[k]
++    g.provisional(ident)
++    digest = 'sha256:' + letter * 64
++    g.publish_unit_output(k, digest)
++    return ident
++
++
++class SLC0032Tests(unittest.TestCase):
++    def test_tuple_identity_preserves_project_revision_and_non_dispatch(self):
++        g = governor()
++        s = register(g)
++        self.assertEqual(s['unit_activity'], {'unit_id': 'EU:A', 'activity': 'MICROARCHITECTURE', 'revision': 'r1'})
++        self.assertEqual(s['sds_revision'], 1)
++        self.assertFalse(s['dispatch_authorized'])
++        self.assertFalse(s['production_acceptance'])
++
++    def test_overlapping_stages_are_independent(self):
++        g = governor()
++        a = register(g, 'EU:A', 'MICROARCHITECTURE')
++        b = register(g, 'EU:A', 'RTL')
++        c = register(g, 'EU:B', 'MICROARCHITECTURE')
++        start(g, key('EU:A', 'RTL'))
++        self.assertEqual(g.snapshot(b['activity_id'])['state'], 'IN_PROGRESS')
++        self.assertEqual(g.snapshot(a['activity_id'])['state'], 'BLOCKED')
++        self.assertEqual(g.snapshot(c['activity_id'])['state'], 'BLOCKED')
++
++    def test_duplicate_tuple_fails(self):
++        g = governor()
++        register(g)
++        with self.assertRaises(GovernorError):
++            register(g)
++
++    def test_non_eu_rejected(self):
++        g = governor()
++        with self.assertRaises(GovernorError):
++            register(g, 'BAD')
++
++    def test_explicit_non_dispatching_simulation_ack_required(self):
++        g = governor()
++        with self.assertRaises(GovernorError):
++            g.register_unit_activity('EU:A', 'RTL', 'r1', scope_node_ids=['EU:A'],
++                                     simulation_policy=StagePolicy('RTL', ('ENTRY',), ('EXIT',)))
++
++    def test_tuple_scope_must_include_eu(self):
++        g = governor()
++        with self.assertRaises(GovernorError):
++            g.register_unit_activity('EU:A', 'RTL', 'r1', scope_node_ids=['EU:B'],
++                                     simulation_policy=StagePolicy('RTL', ('ENTRY',), ('EXIT',)),
++                                     simulation_only_ack=True)
++
++    def test_lease_requires_canonical_cross_eu_dependency(self):
++        g = governor()
++        register(g, 'EU:C'); register(g, 'EU:D')
++        kc, kd = key('EU:C'), key('EU:D')
++        start(g, kc); publish(g, kc)
++        start(g, kd)
++        with self.assertRaisesRegex(GovernorError, 'DEPENDS_ON'):
++            g.declare_provisional_lease(kd, kc, 'ASM-1')
++
++    def test_lease_records_exact_digest_and_assumption(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        kb, kc = key('EU:B'), key('EU:C')
++        start(g, kc); publish(g, kc)
++        start(g, kb)
++        s = g.declare_provisional_lease(kb, kc, 'ASM-CLOCK')
++        self.assertEqual(s['provisional_leases'][0]['artifact_digest'], 'sha256:' + 'a' * 64)
++        self.assertEqual(s['provisional_leases'][0]['assumption_id'], 'ASM-CLOCK')
++
++    def test_duplicate_assumption_rejected(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        kb, kc = key('EU:B'), key('EU:C')
++        start(g, kc); publish(g, kc); start(g, kb)
++        g.declare_provisional_lease(kb, kc, 'ASM-X')
++        with self.assertRaises(GovernorError):
++            g.declare_provisional_lease(kb, kc, 'ASM-X')
++
++    def test_artifact_digest_is_write_once_and_full_length(self):
++        g = governor()
++        register(g, 'EU:C')
++        k = key('EU:C')
++        start(g, k); publish(g, k)
++        with self.assertRaises(GovernorError):
++            g.publish_unit_output(k, 'sha256:1234')
++        with self.assertRaisesRegex(GovernorError, 'changed'):
++            g.publish_unit_output(k, 'sha256:' + 'b' * 64)
++
++    def test_revision_advance_invalidates_provisional_chain_only(self):
++        g = governor()
++        for n in ('EU:A', 'EU:B', 'EU:C', 'EU:D'):
++            register(g, n)
++        ka, kb, kc, kd = (key(n) for n in ('EU:A', 'EU:B', 'EU:C', 'EU:D'))
++        start(g, kc); publish(g, kc)
++        start(g, kb); g.declare_provisional_lease(kb, kc, 'ASM-BC'); publish(g, kb, 'b')
++        start(g, ka); g.declare_provisional_lease(ka, kb, 'ASM-AB')
++        start(g, kd)
++        register(g, 'EU:C', rev='r2', supersedes=kc)
++        for k in (ka, kb, kc):
++            self.assertEqual(g.snapshot(g.unit_activity_index[k])['state'], 'STALE')
++        self.assertEqual(g.snapshot(g.unit_activity_index[kd])['state'], 'IN_PROGRESS')
++
++    def test_accepted_revision_remains_pinned_when_successor_starts(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        kb, kc = key('EU:B'), key('EU:C')
++        start(g, kc); publish(g, kc)
++        ic = g.unit_activity_index[kc]
++        g.submit_review(ic, {'EXIT': 'SYNTHETIC_EXIT'})
++        g.accept(ic, independent_review_confirmed=True)
++        start(g, kb)
++        g.declare_provisional_lease(kb, kc, 'ASM-BC')
++        register(g, 'EU:C', rev='r2', supersedes=kc)
++        self.assertEqual(g.snapshot(ic)['state'], 'ACCEPTED')
++        self.assertEqual(g.snapshot(g.unit_activity_index[kb])['state'], 'IN_PROGRESS')
++
++    def test_unknown_predecessor_rejected(self):
++        g = governor()
++        register(g)
++        with self.assertRaises(GovernorError):
++            register(g, rev='r2')
++
++    def test_explicit_invalidation_selective_to_tuple_and_leases(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        register(g, 'EU:C', activity='RTL')
++        kb, kc, kcr = key('EU:B'), key('EU:C'), key('EU:C', 'RTL')
++        start(g, kc); publish(g, kc)
++        start(g, kb); g.declare_provisional_lease(kb, kc, 'ASM-BC')
++        start(g, kcr)
++        result = g.invalidate_unit_activity(kc, reason='TEST_UPSTREAM_REWORK')
++        self.assertEqual(set(result['stale_activity_ids']), {g.unit_activity_index[kb], g.unit_activity_index[kc]})
++        self.assertEqual(g.snapshot(g.unit_activity_index[kcr])['state'], 'IN_PROGRESS')
++
++    def test_downstream_acceptance_waits_for_upstream_acceptance(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        kb, kc = key('EU:B'), key('EU:C')
++        start(g, kc); publish(g, kc)
++        start(g, kb); g.declare_provisional_lease(kb, kc, 'ASM-BC')
++        ib, ic = g.unit_activity_index[kb], g.unit_activity_index[kc]
++        g.submit_review(ib, {'EXIT': 'SYNTHETIC_EXIT'})
++        with self.assertRaisesRegex(GovernorError, 'remains provisional'):
++            g.accept(ib, independent_review_confirmed=True)
++        g.submit_review(ic, {'EXIT': 'SYNTHETIC_EXIT'})
++        g.accept(ic, independent_review_confirmed=True)
++        self.assertEqual(g.accept(ib, independent_review_confirmed=True)['state'], 'ACCEPTED')
++
++    def test_lease_cycle_blocked(self):
++        g = governor(cycle=True)
++        register(g, 'EU:A'); register(g, 'EU:B')
++        ka, kb = key('EU:A'), key('EU:B')
++        # Deliberately seed a malformed pre-existing reverse edge to exercise
++        # cycle detection; the public API already blocks this dependency loop.
++        act_b = g.activities[g.unit_activity_index[kb]]
++        act_b.state = 'PROVISIONAL'
++        act_b.artifact_digest = 'sha256:' + 'b' * 64
++        act_b.provisional_leases.append(ProvisionalLease(ka, 'sha256:' + 'a' * 64, 'ASM-BA'))
++        start(g, ka)
++        with self.assertRaisesRegex(GovernorError, 'cycle'):
++            g.declare_provisional_lease(ka, kb, 'ASM-AB')
++
++    def test_unleased_canonical_eu_dependency_blocks_provisional(self):
++        g = governor()
++        register(g, 'EU:B')
++        kb = key('EU:B')
++        start(g, kb)
++        with self.assertRaisesRegex(GovernorError, 'upstream EU dependencies'):
++            g.provisional(g.unit_activity_index[kb])
++
++    def test_unleased_canonical_eu_dependency_blocks_acceptance(self):
++        g = governor()
++        register(g, 'EU:B')
++        kb = key('EU:B')
++        start(g, kb)
++        with self.assertRaisesRegex(GovernorError, 'upstream EU dependencies'):
++            g.submit_review(g.unit_activity_index[kb], {'EXIT': 'SYNTHETIC_EXIT'})
++
++    def test_lease_cannot_be_added_after_consumer_output_pinned(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C')
++        kb, kc = key('EU:B'), key('EU:C')
++        start(g, kc); publish(g, kc)
++        start(g, kb); g.declare_provisional_lease(kb, kc, 'ASM-BC')
++        publish(g, kb, 'b')
++        with self.assertRaisesRegex(GovernorError, 'after consumer output'):
++            g.declare_provisional_lease(kb, kc, 'ASM-NEW')
++
++    def test_one_successor_per_revision_to_avoid_silent_branches(self):
++        g = governor()
++        register(g)
++        ka = key()
++        register(g, rev='r2', supersedes=ka)
++        with self.assertRaisesRegex(GovernorError, 'already superseded'):
++            register(g, rev='r3', supersedes=ka)
++
++    def test_scope_change_propagates_to_leased_dependents(self):
++        g = governor()
++        register(g, 'EU:B'); register(g, 'EU:C'); register(g, 'EU:D')
++        kb, kc, kd = key('EU:B'), key('EU:C'), key('EU:D')
++        start(g, kc); publish(g, kc)
++        start(g, kb); g.declare_provisional_lease(kb, kc, 'ASM-BC')
++        start(g, kd)
++        new_sds = copy.deepcopy(g._sds)
++        new_sds['revision'] = 2
++        report = {'affected_scope_names': [g.unit_activity_index[kc]], 'scope_results': []}
++        with patch('governor_g1.evaluate_change_impact', return_value=report):
++            result = g.propose_change(new_sds, dependency_mapping_complete=True)
++        self.assertEqual(result['lease_propagated_activity_ids'], [g.unit_activity_index[kb]])
++        self.assertEqual(g.snapshot(g.unit_activity_index[kd])['state'], 'IN_PROGRESS')
++        self.assertFalse(result['sds_mutated'])
++
++    def test_old_accepted_revision_must_be_explicitly_invalidated(self):
++        g = governor()
++        register(g, 'EU:C')
++        kc = key('EU:C')
++        start(g, kc); publish(g, kc)
++        ic = g.unit_activity_index[kc]
++        g.submit_review(ic, {'EXIT': 'SYNTHETIC_EXIT'})
++        g.accept(ic, independent_review_confirmed=True)
++        g.invalidate_unit_activity(kc, reason='SOURCE_REVOKED')
++        self.assertEqual(g.snapshot(ic)['state'], 'STALE')
++        self.assertIn('SOURCE_REVOKED', g.snapshot(ic)['stale_reasons'])
++
++    def test_invalidation_is_idempotent(self):
++        g = governor()
++        register(g)
++        k = key()
++        before = g.invalidate_unit_activity(k, reason='FIRST')
++        events = len(g.events)
++        after = g.invalidate_unit_activity(k, reason='FIRST')
++        self.assertEqual(before, after)
++        self.assertEqual(events, len(g.events))
++
++
++if __name__ == '__main__':
++    unittest.main()

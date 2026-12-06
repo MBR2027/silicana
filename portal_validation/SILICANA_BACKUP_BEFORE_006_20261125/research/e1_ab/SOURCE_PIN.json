@@ -1,0 +1,15 @@
+{
+  "artifact_type": "E1_AB_RESEARCH_CANDIDATE",
+  "authority": "NO_AUTHORITY_GRANTED",
+  "file_sha256": {
+    "FINAL_GATE_MATRIX.json": "9e082ab710b26b238b9bfd9c436e532e82bd7f8c45edc4b80c3b532f302bedeb",
+    "contract/CONTRACT_DEFECTS.md": "3e7f0a004b1888b11364a456d69771411315e4dc0c0e3f7baa490a002219f60c",
+    "contract/slice_contract.json": "03361bb54a1a826e7c4f30a0c0503f167dd56f337b67660ad78046fb915b2565",
+    "microarch/alternatives.json": "fde0d3e9084f83226394487af4a77262e9a5504901b90a9cad1f651ccbb97f57",
+    "microarch/compliance_matrix.json": "f3eeb6794308ee6963c9d67a67190b1252a11c89ff723816e420b072f560a610",
+    "microarch/design_rationale.md": "d0ed919fdc70043efe80589f439922b61c1e2fd86540121c0bc8676801c08676",
+    "microarch/selected_proposal.json": "24e1e1970175599cec611518df0ff02c3956d317392265a279dcd08fb4663384"
+  },
+  "source_filename": "E1_AB_FINAL_CORRECTION_2026-11-14.tar.gz",
+  "source_sha256": "39117ab963bc4ad57ae5a76d59fa7419810bcbfe3d51379b29aa8e4ba8824d6e"
+}

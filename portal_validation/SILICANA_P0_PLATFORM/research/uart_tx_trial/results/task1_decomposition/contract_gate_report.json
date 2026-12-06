@@ -1,0 +1,10 @@
+{
+  "accepted": false,
+  "decision": "FAIL",
+  "engineering_qualified": false,
+  "failure_type": "JSONDecodeError",
+  "gate_version": "UART_TX_TASK1_CONTRACT_GATE_v0.1",
+  "http_status": null,
+  "model_response_preserved_if_received": true,
+  "note": "No retries or JSON repair. No production authority or engineering acceptance."
+}

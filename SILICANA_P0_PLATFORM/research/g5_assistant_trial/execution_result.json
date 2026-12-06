@@ -1,0 +1,20 @@
+{
+  "result": "TWO_CONNECTED_ASSISTANT_AUTHORED_CANDIDATES_STRUCTURALLY_ACCEPTED",
+  "mode": "SUPERVISED_CHAT_AI_AUTHORING_IMPORT_NOT_LOCAL_AUTONOMOUS_INFERENCE",
+  "provider_traces": "NONE",
+  "model_claim": "GPT-6 conversation assistant authored candidate documents; not authenticated model API output",
+  "session_id": "69b2133e-3e43-4eaf-8aef-0fa004ef8f4e",
+  "source_contract_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+  "parent_engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+  "parent_file_sha256": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7",
+  "stage1_sha256": "4192e9e74ffd850b46054235f85f3d5d15351b0ec4eb585dabbd8a03bbd7f69e",
+  "stage2_sha256": "d98b20a913ccc75a324793aee5e923e5d8be500b1a17dc3671666e8f44fae27c",
+  "upstream_dependency_verified": true,
+  "sds_unchanged": true,
+  "local_model_executed": false,
+  "cloud_api_calls": 0,
+  "model_learning_demonstrated": false,
+  "independent_semantic_qa": "NOT_PERFORMED",
+  "founder_approval": false,
+  "writeback_authorized": false
+}

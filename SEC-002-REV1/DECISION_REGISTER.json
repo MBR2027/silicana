@@ -1,0 +1,258 @@
+{
+  "register_revision": 4,
+  "source_register_sha256": "b7a95550d0f054369261a42cd7fa20918850adfc5b8c29582468a8af03bc20c5",
+  "source_baseline": "SEC-002 Revision 0",
+  "implementation_authorized": false,
+  "decisions": [
+    {
+      "id": "CA01",
+      "title": "Universal contract",
+      "constructs": [
+        "Contract",
+        "Obligation",
+        "Requirement",
+        "Constraint",
+        "Decision"
+      ],
+      "af": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "proposal": "Contract guarantees are scoped predicates; every obligation has source, owner and acceptance requirement.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Common contract envelope with strictly versioned, typed extensions, explicit semantics, validation rules, and traceable authority. Unsupported mandatory semantics must hard-block affected activities.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA02",
+      "title": "Hierarchy and composition",
+      "constructs": [
+        "Scope",
+        "Allocation",
+        "Contract"
+      ],
+      "af": [
+        "AF01",
+        "AF05"
+      ],
+      "proposal": "Containment is acyclic; composition is explicit allocation, not child status aggregation.",
+      "status": "APPROVED_WITH_CLARIFICATION",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Explicit parent-level allocation and composition evidence (no naive child status rollup), strictly separating acyclic structural containment from potentially cyclic cross-domain engineering dependencies.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA03",
+      "title": "Cross-cutting applicability",
+      "constructs": [
+        "Scope",
+        "Obligation",
+        "Binding"
+      ],
+      "af": [
+        "AF03"
+      ],
+      "proposal": "Evaluate on instance/mode/realization context; UNKNOWN blocks only dependent scope.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Instance/mode/realization evaluation using three-valued logic (TRUE, FALSE with traceable justification, UNKNOWN blocking closure), with mandatory re-evaluation whenever supporting engineering facts change.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA04",
+      "title": "Technology binding",
+      "constructs": [
+        "Binding",
+        "Constraint",
+        "Interface"
+      ],
+      "af": [
+        "AF01",
+        "AF03",
+        "AF05"
+      ],
+      "proposal": "Bind authorized versioned source and units; no fabricated PDK limits.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Versioned, provenance-backed technology bindings capturing revision, qualification status, operating conditions, units, and scope\u2014strictly prohibiting AI-generated numerical substitutes and escalating conflicts rather than auto-resolving them.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA05",
+      "title": "Responsibility",
+      "constructs": [
+        "RoleAssignment",
+        "Contract",
+        "Interface"
+      ],
+      "af": [
+        "AF02",
+        "AF05"
+      ],
+      "proposal": "Producer/consumer contract and accountable owner; authority is separately delegated.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Single accountable owner per obligation with explicit, scoped, revocable delegation, strict separation between execution, evidence production, acceptance, and release authorities, and hard blocks against agent self-authorization.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA06",
+      "title": "Maturity",
+      "constructs": [
+        "SpecSnapshot",
+        "SpecReview",
+        "Decision"
+      ],
+      "af": [
+        "AF02",
+        "AF04"
+      ],
+      "proposal": "Maturity scoped to record/revision; no implicit implementation authorization.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Scoped maturity states (`INTAKE`, `DEFINED`, `REVIEWED`, `BASELINED`) completely decoupled from execution/verification status, permitting activity-level concurrent execution under explicit recorded assumptions while blocking provisional satisfaction of mandatory safety, legal, or semantic obligations.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA07",
+      "title": "Authorization",
+      "constructs": [
+        "ActivityDefinition",
+        "Lease",
+        "ExecutionEvent"
+      ],
+      "af": [
+        "AF04",
+        "AF05"
+      ],
+      "proposal": "Lease restricted by scope, inputs, time, fencing epoch and effect policy.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Atomic lease authorization and output registration governed by scope, dependency sets, TTL, and fencing epochs\u2014requiring dependency-aware invalidation, quarantine of superseded outputs, hard bans on irreversible/release actions under provisional leases, and mandatory provisional provenance tagging on outputs so downstream activities cannot consume them implicitly.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA08",
+      "title": "Evidence/acceptance",
+      "constructs": [
+        "Artifact",
+        "Evidence",
+        "Acceptance",
+        "ReleaseDecision"
+      ],
+      "af": [
+        "AF02",
+        "AF05"
+      ],
+      "proposal": "Evidence append-only; independent acceptance dimension and authority.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Append-only, version-bound artifact, evidence, assessment, and acceptance records with strict separation of authority; multi-dimensional acceptance criteria; explicit provenance (blocking authoritative closure on undischarged provisional dependencies); historical preservation with new supersession records when applicability changes; and tightly governed, scope-bound waivers prohibited for legal, non-waivable foundry, or mandatory safety obligations.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA09",
+      "title": "Change impact",
+      "constructs": [
+        "ChangeProposal",
+        "Dependency",
+        "ImpactAssessment",
+        "Disposition"
+      ],
+      "af": [
+        "AF01",
+        "AF02",
+        "AF04"
+      ],
+      "proposal": "Field-level propagation and reassessment; preserve old records.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Semantic field-level change detection across specifications, bindings, methodologies, and artifacts; reviewed read-dependency sets where missing dependencies are treated conservatively; deterministic cycle-safe impact propagation distinguishing graph termination from engineering convergence; atomic coordination with CA07 lease invalidation; explicit authorization before reusing existing evidence under a new revision; and conservative requalification defaults whenever an external library, model, or tool fingerprint changes without certified equivalence.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA10",
+      "title": "Realization",
+      "constructs": [
+        "Contract",
+        "Binding",
+        "ActivityDefinition"
+      ],
+      "af": [
+        "AF03",
+        "AF05"
+      ],
+      "proposal": "Different paths carry different obligations; vendor qualification not new RTL development.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Explicit, versioned realization decisions at the appropriate engineering scope.\nSeparate normative product requirements from realization-specific engineering methodologies.\nDerive obligations from approved realization profiles, technology bindings and applicability conditions.\nPermit composite realization strategies within a subsystem.\nRequire qualification of procured, reused, customer-provided and externally developed IP.\nRequire applicable integration acceptance regardless of realization path.\nPrevent vendor evidence from automatically establishing product-level acceptance.\nInclude licensing, commercial usage rights and authorized delivery constraints.\nTreat realization changes as governed specification changes subject to CA09 requalification.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval of recommended refinements)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA11",
+      "title": "Contradictions",
+      "constructs": [
+        "Constraint",
+        "Decision",
+        "SpecReview"
+      ],
+      "af": [
+        "AF01",
+        "AF03",
+        "AF04"
+      ],
+      "proposal": "FAIL for proved contradiction, BLOCKED for unknown; authorized change only.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Distinguish proven contradictions, missing information, unresolved applicability and unsupported semantics.\nRequire reproducible, source-traceable findings for deterministic FAIL results.\nPreserve suspected contradictions for engineering review when qualified evaluation is unavailable.\nBlock affected mandatory obligations rather than invent values or default to acceptance.\nDetect incompatible assumptions, unsatisfiable contracts and unsupported circular reasoning.\nPermit AI-generated resolution proposals without granting autonomous normative change authority.\nRequire authorized resolution through versioned specification changes and CA09 requalification.\nPreserve original requirements, contradictory source statements and resolution history.\nPrevent waivers or provisional assumptions from silently converting unresolved contradictions into successful closure.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval of recommended refinements)",
+      "implementation_authorized": false
+    },
+    {
+      "id": "CA12",
+      "title": "End-to-end closure",
+      "constructs": [
+        "Allocation",
+        "EvidenceRequirement",
+        "ReleaseDecision"
+      ],
+      "af": [
+        "AF01",
+        "AF02",
+        "AF05"
+      ],
+      "proposal": "Composition checks plus residual closure, not leaf PASS alone.",
+      "status": "APPROVED_WITH_REFINEMENT",
+      "alternative": "defer or revise proposal; no implicit approval",
+      "founder_disposition": "Explicit allocation of every mandatory product requirement to engineering obligations or owned residual obligations.\nQualified, domain-specific composition rules rather than generic child-status aggregation.\nExplicit compatibility and discharge of cross-component assumptions.\nIndependent end-to-end integration and system acceptance.\nNo product closure while applicable residual obligations remain unresolved.\nDistinguish budget allocation from demonstrated engineering performance.\nRequire all applicable acceptance dimensions, current evidence dispositions and discharged provisional dependencies.\nBind final release authorization to the exact approved specification snapshot and qualified artifact manifest.\nRequire independent, scope-bound release authority.\nProhibit claims of post-silicon performance or manufacturing qualification based solely on pre-silicon evidence.\nApply CA09 requalification whenever a release-relevant dependency changes.",
+      "decision_date": "2026-12-05",
+      "authority": "Founder (explicit conversation approval of recommended refinements)",
+      "implementation_authorized": false
+    }
+  ],
+  "previous_register_sha256": "019c2c0ca0f886002e4c5704c84ad4a0a17fe1001567ec21792ed8a333f6b99c",
+  "architecture_decisions_enacted": true
+}

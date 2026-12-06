@@ -1,0 +1,26 @@
+{
+  "architecture": "32-beat circular FIFO with registered-read output, occupancy count, conservative-full input gating",
+  "fifo_depth_beats": 32,
+  "bypass": false,
+  "minimum_output_latency_cycles": 1,
+  "ordering": "FIFO",
+  "rationale": "Use a 32-entry circular storage, separate read/write pointers and 0..32 occupancy. On each rising edge, enqueue only for s_valid && s_ready; dequeue only for m_valid && m_ready. When full, s_ready stays low even if a dequeue is also occurring (conservative full). Without bypass, a beat accepted into an empty queue cannot emerge in the same cycle. The registered output path must hold valid/data/keep/last stable when m_ready is low. Maintain the original stream tuple without packet reconstruction. These are candidate details; cycle-by-cycle occupancy and output scheduling remain to be independently checked.",
+  "assumptions": [
+    "Research scope uses single rising-edge clock and synchronous active-low reset as in pinned SLC-001 contract",
+    "CONTROL.enable gates new ingress only; existing queued beats must drain while disabled",
+    "No packet atomicity and no path that sends a source beat directly to output",
+    "A register-read implementation must demonstrate full one-beat-per-cycle sustained throughput after filling under favorable timing"
+  ],
+  "alternatives": [
+    "FWFT with no direct empty bypass: first stored word may become visible combinationally after enqueue, but requires independent latency/stall and critical-path proof",
+    "Synchronous RAM plus output skid register could improve timing but may require prefetched-data occupancy accounting and extra control complexity",
+    "Combinational input-to-output bypass is rejected by contract"
+  ],
+  "evidence_plan": [
+    "Cycle-exact scoreboard checking data, keep, last ordering at empty/full boundaries and random stalls",
+    "Assert no same-cycle empty bypass and minimum one-cycle output latency",
+    "Reset during partially accumulated packet must discard queued beats and clear counters",
+    "Check conservative full push rejection while pop is simultaneously allowed",
+    "Check one-beat-per-cycle steady-state throughput and no duplicate or lost beats"
+  ]
+}

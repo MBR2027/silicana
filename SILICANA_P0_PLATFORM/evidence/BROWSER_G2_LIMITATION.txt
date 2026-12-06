@@ -1,0 +1,4 @@
+Chromium executable /usr/bin/chromium starts successfully via Playwright.
+However, page.goto(local loopback URL) failed with:
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR
+Therefore no browser workflow PASS is claimed. API and persistence tests are separate.

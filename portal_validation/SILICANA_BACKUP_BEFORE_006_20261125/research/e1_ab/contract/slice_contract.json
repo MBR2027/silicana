@@ -1,0 +1,513 @@
+{
+  "NO_AUTHORITY_GRANTED": true,
+  "authority": "CANDIDATE_RESEARCH",
+  "candidate_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+  "choices": {
+    "SL-001": {
+      "decision": "1 posedge clk; sync active-low rst_n; no CDC",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-002": {
+      "decision": "64-bit data, 8-bit keep, valid/ready/last",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-003": {
+      "decision": "contiguous keep; nonlast=0xFF; no empty packets",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-004": {
+      "decision": "fixed one-to-one route; not L2/MAC",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-005": {
+      "decision": "32-beat FIFO; no bypass; min latency 1; conservative full",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-006": {
+      "decision": "RX_BEATS and TX_PACKETS saturating; no sw clear",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-007": {
+      "decision": "simple single-cycle CSR not AXI-Lite; 5 regs as specified",
+      "rationale": "SLC-001 draft"
+    }
+  },
+  "clock_reset": {
+    "cdc": false,
+    "clocks": 1,
+    "during_reset": {
+      "counters_cleared": true,
+      "fifo_cleared": true,
+      "m_valid": 0,
+      "no_transfers": true,
+      "s_ready": 0
+    },
+    "edge": "posedge",
+    "first_cycle_after_release": "s_ready may assert if empty and enable=1",
+    "mid_packet_reset": "discards queued data; restart requires new complete packet",
+    "reset": "synchronous_active_low",
+    "reset_polarity": "active_low",
+    "reset_synchronism": "synchronous"
+  },
+  "contract_kind": "SLICE_CANDIDATE",
+  "csr": {
+    "observation_edge": "pre_edge",
+    "registers": [
+      {
+        "access": "RO",
+        "behavior": "static slice ID; writes -> error",
+        "name": "ID",
+        "offset": 0,
+        "reset": 1397489665,
+        "reset_encoding": "uint32",
+        "width": 32
+      },
+      {
+        "access": "RW",
+        "behavior": "bit0=enable ingress; reserved bits write->error; disable blocks new input, allows drain; takes effect next cycle",
+        "name": "CONTROL",
+        "offset": 4,
+        "reset": 0,
+        "reset_encoding": "uint32",
+        "width": 32
+      },
+      {
+        "access": "RO",
+        "behavior": "bits[5:0]=occupancy 0..32; bit8=full; bit9=empty; pre-edge snapshot; writes->error",
+        "name": "STATUS",
+        "offset": 8,
+        "reset": 0,
+        "reset_encoding": "uint32",
+        "width": 32
+      },
+      {
+        "access": "RO",
+        "behavior": "increment on s_valid&&s_ready; saturate 0xFFFFFFFF; no software clear",
+        "name": "RX_BEATS",
+        "offset": 12,
+        "reset": 0,
+        "reset_encoding": "uint32",
+        "width": 32
+      },
+      {
+        "access": "RO",
+        "behavior": "increment on m_valid&&m_ready&&m_last; saturate; no software clear",
+        "name": "TX_PACKETS",
+        "offset": 16,
+        "reset": 0,
+        "reset_encoding": "uint32",
+        "width": 32
+      }
+    ],
+    "response": "same_cycle",
+    "transport": "simple_single_cycle_not_axi",
+    "unmapped_or_misaligned": "csr_error=1, read 0, write no effect"
+  },
+  "decision_details": {
+    "clocking": {
+      "cdc": false,
+      "clocks": 1,
+      "edge": "posedge",
+      "reset": "sync_active_low"
+    },
+    "counters": {
+      "rx_beats": "sat_inc_on_accept",
+      "software_clear": false,
+      "tx_packets": "sat_inc_on_last_deliver"
+    },
+    "csr_transport": {
+      "preedge_observation": true,
+      "response": "same_cycle",
+      "transport": "simple_single_cycle_not_axi"
+    },
+    "fifo": {
+      "allow_conservative_full": true,
+      "bypass": false,
+      "depth_beats": 32,
+      "minimum_output_latency_cycles": 1,
+      "ordering": "FIFO",
+      "overflow_behavior": "BACKPRESSURE"
+    },
+    "packet_rules": {
+      "illegal_source": "assert_not_repair",
+      "last_keep_legal": [
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "no_empty_packets": true,
+      "nonlast_keep": 255
+    },
+    "routing": {
+      "arbitration": "not_applicable",
+      "type": "fixed_one_input_to_one_output"
+    },
+    "stream": {
+      "data_width": 64,
+      "keep_width": 8,
+      "max_input_beats_per_cycle": 1,
+      "max_output_beats_per_cycle": 1,
+      "stall_stability": true,
+      "transfer": "rising_edge_valid_and_ready"
+    }
+  },
+  "digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+  "fifo": {
+    "bypass": false,
+    "conservative_full": true,
+    "depth_beats": 32,
+    "entry_type": "beat",
+    "max_beats_in_per_cycle": 1,
+    "max_beats_out_per_cycle": 1,
+    "minimum_output_latency_cycles": 1,
+    "occupancy_max": 32,
+    "occupancy_min": 0,
+    "ordering": "FIFO",
+    "overflow": "BACKPRESSURE",
+    "packet_atomicity": false,
+    "simultaneous_push_pop": "allowed when not full and not empty; conservative_full blocks push even if pop same cycle",
+    "underflow": "m_valid=0 when empty"
+  },
+  "format": "silicana-slice-contract-v0.1",
+  "frozen": false,
+  "implementation_freedom": {
+    "allowed": [
+      "pointer encoding (count vs wrap bits)",
+      "memory primitive (flops vs SRAM model)",
+      "registered-read vs FWFT with registered control, provided min latency >=1 and no s->m combinational bypass",
+      "conservative vs aggressive full only if contract conservative_full remains true for selected proposal"
+    ],
+    "prohibited": [
+      "combinational bypass",
+      "depth other than 32",
+      "changing CSR map/semantics",
+      "adding AXI-Lite or multi-clock",
+      "claiming L2/MAC/PHY functionality",
+      "granting implementation or RTL authority"
+    ]
+  },
+  "open_defects": [],
+  "pins": [
+    {
+      "clock": true,
+      "direction": "input",
+      "name": "clk",
+      "reset": false,
+      "semantics": "positive-edge synchronous clock; sole clock in slice",
+      "width": 1
+    },
+    {
+      "clock": false,
+      "direction": "input",
+      "name": "rst_n",
+      "reset": true,
+      "semantics": "synchronous active-low reset; sampled on posedge clk",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "s_valid",
+      "semantics": "ingress valid; stable with data/keep/last while valid=1 and s_ready=0",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "s_ready",
+      "semantics": "ingress ready; 0 in reset, when CONTROL.enable=0, or when FIFO full (conservative)",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "s_data",
+      "semantics": "ingress beat data; stable while stalled",
+      "width": 64
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "s_keep",
+      "semantics": "byte keep; non-last must be 0xFF; last contiguous low-byte mask",
+      "width": 8
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "s_last",
+      "semantics": "packet end marker; exactly one last per packet; no zero-length packets",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "m_valid",
+      "semantics": "egress valid; 0 in reset; stable with data while m_ready=0",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "m_ready",
+      "semantics": "egress ready",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "m_data",
+      "semantics": "egress data; FIFO-ordered; stable while stalled",
+      "width": 64
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "m_keep",
+      "semantics": "egress keep; preserved from ingress",
+      "width": 8
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "m_last",
+      "semantics": "egress last; preserved",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "csr_valid",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "csr_ready",
+      "semantics": "1 outside reset; same-cycle response",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "csr_write",
+      "width": 1
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "csr_addr",
+      "width": 8
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "input",
+      "name": "csr_wdata",
+      "width": 32
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "csr_rdata",
+      "width": 32
+    },
+    {
+      "clock_domain": "clk",
+      "direction": "output",
+      "name": "csr_error",
+      "width": 1
+    }
+  ],
+  "provenance": {
+    "parent_pin": {
+      "engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+      "engineering_digest_verified": true,
+      "project_id": "SILICANA-SW1-SINGLE-DIE",
+      "revision": 0,
+      "verification_method": "engineering.engineering_digest() from SLC-002 SDS_Core matches stored field"
+    },
+    "parent_sds_file": "integration/parent_research_sds.json",
+    "parent_sds_file_sha256": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7",
+    "source_draft": "SOURCE_BASELINE/SLC001_DRAFT_UNAPPROVED.md"
+  },
+  "routing": {
+    "arbitration": "not_applicable",
+    "not_l2_forwarding": true,
+    "type": "fixed_one_input_to_one_output"
+  },
+  "scope": {
+    "description": "Single-port 64-bit valid/ready/last stream path with 32-beat FIFO and 5-register CSR bank under one clock",
+    "explicitly_not": [
+      "Ethernet L2 forwarding",
+      "MAC/PCS",
+      "25GbE PHY/SerDes",
+      "multi-port fabric",
+      "PFC/ECN",
+      "full SW-1 product implementation"
+    ],
+    "scope_node_ids": [
+      "SUBSYS:INGRESS",
+      "SUBSYS:EGRESS",
+      "SUBSYS:MGMT"
+    ],
+    "slice_id": "SLC-001-STREAM-FIFO-CSR"
+  },
+  "semantic_model": {
+    "informational_paths": [
+      "status_note",
+      "scope.description",
+      "limitations",
+      "open_defects"
+    ],
+    "normative_paths": [
+      "format",
+      "authority",
+      "frozen",
+      "scope.scope_node_ids",
+      "pins",
+      "clock_reset",
+      "fifo",
+      "routing",
+      "stream_rules",
+      "csr.registers",
+      "choices",
+      "decision_details",
+      "verification",
+      "implementation_freedom",
+      "provenance.parent_pin"
+    ],
+    "rules": {
+      "choices_decision_must_agree_with_structured_fields": true,
+      "csr_reset_must_be_scalar": true,
+      "narrative_not_authoritative": true,
+      "ordering_must_be_FIFO_when_fifo.ordering_says_FIFO": true,
+      "reset_polarity_must_match_clock_reset": true,
+      "verification_assertion_must_be_machine_checkable_class": true
+    },
+    "version": "silicana-slice-semantics-v0.1"
+  },
+  "semantic_qualification": {
+    "executable_model_present": false,
+    "executable_model_required_for_full_qualification": true,
+    "note": "Property classes validated for presence/consistency; cycle-exact semantics remain unverified without executable model",
+    "status": "STRUCTURAL_ONLY_CANDIDATE",
+    "structural_pass_required": true
+  },
+  "status_note": "CANDIDATE for trial elaboration only. NOT founder-approved, NOT production-frozen, NOT independently reviewed, NOT RTL-authorized.",
+  "stream_rules": {
+    "data_width": 64,
+    "illegal_source": "assert_not_repair",
+    "keep_width": 8,
+    "last_keep_legal": [
+      1,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255
+    ],
+    "no_empty_packets": true,
+    "nonlast_keep": 255,
+    "stall_stability": true,
+    "transfer": "posedge_valid_and_ready"
+  },
+  "verification": [
+    {
+      "assertion": "reset clears fifo/counters; m_valid=0; s_ready=0; mid-packet discard",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V01",
+      "property_class": "reset_clears_state",
+      "req": "reset_behavior"
+    },
+    {
+      "assertion": "single and multi-beat exact data/keep/last order",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V02",
+      "property_class": "data_order_preservation",
+      "req": "data_preservation"
+    },
+    {
+      "assertion": "after 32 stored with output stalled, no overflow; s_ready=0",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V03",
+      "property_class": "backpressure_on_full",
+      "req": "full_backpressure"
+    },
+    {
+      "assertion": "count and order conservation on simultaneous push/pop",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V04",
+      "property_class": "simultaneous_inout_conservation",
+      "req": "simultaneous_inout"
+    },
+    {
+      "assertion": "m_valid/data stable across m_ready pauses",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V05",
+      "property_class": "stall_stability",
+      "req": "stall_stability"
+    },
+    {
+      "assertion": "enable=0 blocks ingress; existing contents drain",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V06",
+      "property_class": "disable_blocks_ingress_allows_drain",
+      "req": "disable_drain"
+    },
+    {
+      "assertion": "legal/illegal addr, alignment, reserved, RO writes",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V07",
+      "property_class": "csr_access_policy",
+      "req": "csr_access"
+    },
+    {
+      "assertion": "pre-edge observation during simultaneous xfer; saturation",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V08",
+      "property_class": "csr_preedge_observation",
+      "req": "csr_preedge"
+    },
+    {
+      "assertion": "seeded scoreboard ordered tuples + last",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V09",
+      "property_class": "scoreboard_stream",
+      "req": "random_stream"
+    },
+    {
+      "assertion": "illegal source asserted; no silent accept",
+      "assertion_role": "informational_description",
+      "check_level": "structural_intent",
+      "executable_model": false,
+      "id": "V10",
+      "property_class": "protocol_violation_assert",
+      "req": "protocol_violation"
+    }
+  ]
+}

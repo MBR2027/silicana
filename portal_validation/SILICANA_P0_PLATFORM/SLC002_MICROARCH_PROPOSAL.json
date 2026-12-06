@@ -1,0 +1,171 @@
+{
+  "artifact_id": "SLC002-SW1-PORT-SLICE-RESEARCH",
+  "authority": "PROPOSAL_ONLY",
+  "choice_owner": {
+    "SL-001": "SUBSYS:INGRESS",
+    "SL-002": "SUBSYS:INGRESS",
+    "SL-003": "SUBSYS:INGRESS",
+    "SL-004": "SUBSYS:EGRESS",
+    "SL-005": "SUBSYS:INGRESS",
+    "SL-006": "SUBSYS:MGMT",
+    "SL-007": "SUBSYS:MGMT"
+  },
+  "choices": {
+    "SL-001": {
+      "decision": "one synchronous clock",
+      "rationale": "Avoid CDC in bounded datapath experiment"
+    },
+    "SL-002": {
+      "decision": "64-bit ready-valid-last keep stream",
+      "rationale": "Precisely define the physical digital boundary"
+    },
+    "SL-003": {
+      "decision": "contiguous byte masks",
+      "rationale": "Define legal packet termination"
+    },
+    "SL-004": {
+      "decision": "single fixed route",
+      "rationale": "Constrain initial slice independently of fabric arbitration"
+    },
+    "SL-005": {
+      "decision": "32-beat non-bypass FIFO",
+      "rationale": "Bound buffering and backpressure semantics"
+    },
+    "SL-006": {
+      "decision": "saturating beat and packet counters",
+      "rationale": "Deterministic observable side effects"
+    },
+    "SL-007": {
+      "decision": "simple single-cycle CSR port",
+      "rationale": "Keep the experiment independent of external bus IP"
+    }
+  },
+  "decision_details": {
+    "clocking": {
+      "domains": 1,
+      "reset": "synchronous_active_low",
+      "reset_counter_clears": true,
+      "reset_queue_clears": true
+    },
+    "counters": {
+      "rx_increment": "s_valid_and_s_ready",
+      "saturation": 4294967295,
+      "tx_packet_increment": "m_valid_and_m_ready_and_m_last",
+      "width": 32
+    },
+    "csr_transport": {
+      "address_width": 8,
+      "data_width": 32,
+      "error_on_bad_address": true,
+      "error_on_ro_write": true,
+      "registers": [
+        {
+          "access": "RO",
+          "behavior": "constant identifier, RO write error",
+          "name": "ID",
+          "offset": 0,
+          "reset": 1397489665,
+          "width": 32
+        },
+        {
+          "access": "RW",
+          "behavior": "bit0 ingress enable, other bits reserved; disable drains",
+          "name": "CONTROL",
+          "offset": 4,
+          "reset": 0,
+          "width": 32
+        },
+        {
+          "access": "RO",
+          "behavior": "bits5:0 occupancy; bit8 full; bit9 empty, preedge",
+          "name": "STATUS",
+          "offset": 8,
+          "reset": 0,
+          "width": 32
+        },
+        {
+          "access": "RO",
+          "behavior": "saturating counter increments on accepted ingress beat",
+          "name": "RX_BEATS",
+          "offset": 12,
+          "reset": 0,
+          "width": 32
+        },
+        {
+          "access": "RO",
+          "behavior": "saturating counter increments on delivered last beat",
+          "name": "TX_PACKETS",
+          "offset": 16,
+          "reset": 0,
+          "width": 32
+        }
+      ],
+      "response": "same_cycle",
+      "transport": "simple_single_cycle_not_axi"
+    },
+    "fifo": {
+      "allow_conservative_full": true,
+      "bypass": false,
+      "depth_beats": 32,
+      "minimum_output_latency_cycles": 1,
+      "ordering": "FIFO",
+      "overflow_behavior": "BACKPRESSURE"
+    },
+    "packet_rules": {
+      "last_keep_legal": [
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "no_empty_packets": true,
+      "nonlast_keep": 255
+    },
+    "routing": {
+      "arbitration": "not_applicable",
+      "type": "fixed_one_input_to_one_output"
+    },
+    "stream": {
+      "data_width": 64,
+      "keep_width": 8,
+      "max_input_beats_per_cycle": 1,
+      "max_output_beats_per_cycle": 1,
+      "stall_stability": true,
+      "transfer": "rising_edge_valid_and_ready"
+    }
+  },
+  "format": "silicana-microarch-proposal-v0.1",
+  "limitations": [
+    "This is not an 8x25GbE switch",
+    "SLC-001 natural language contains further protocol details not yet machine encoded",
+    "No RTL or DFT qualification",
+    "No implementation authority"
+  ],
+  "parent_pin": {
+    "engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+    "project_id": "SILICANA-SW1-SINGLE-DIE",
+    "revision": 0
+  },
+  "scope_node_ids": [
+    "SUBSYS:INGRESS",
+    "SUBSYS:EGRESS",
+    "SUBSYS:MGMT"
+  ],
+  "semantic_qualification": "REQUIRES_INDEPENDENT_REVIEW",
+  "verification_ids": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "milestone": "G6.1",
+  "status": "REFERENCE_ORACLE_TESTED_NOT_RTL_QUALIFIED",
+  "imported_archive_sha256": "694e02c5142349030555344596d58dd9fc21a4c87d1ef2707a41ecb02847d0ca",
+  "canonical_sds_source_unchanged": true,
+  "canonical_sds_source_file_count": 22,
+  "research_contract_sha256": "03361bb54a1a826e7c4f30a0c0503f167dd56f337b67660ad78046fb915b2565",
+  "tests": {
+    "sds": "311/311 PASS",
+    "api": "29/29 PASS",
+    "g6_oracle": "7/7 PASS"
+  },
+  "vector_count": 1400,
+  "ai_generation": "NOT_PERFORMED",
+  "rtl_simulation": "NOT_PERFORMED",
+  "cloud_spend_usd": 0,
+  "authority": "NO_AUTHORITY_GRANTED",
+  "notes": [
+    "Existing SQLite fixture restored byte-for-byte after regression",
+    "No changes to canonical SDS Python sources",
+    "Original G5 field trial evidence in archive retained; later user-run local G5.1/G5.2 results are NOT present in this upload"
+  ]
+}

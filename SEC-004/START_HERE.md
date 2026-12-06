@@ -1,0 +1,4 @@
+# SEC-004 Architectural Reconciliation — Rev0
+
+Founder authorized research only; MP01–MP08 enacted. 27/27 requirement mappings, 12/12 migration risks, six workstreams, standalone CP01, 477 test methods statically inventoried, 13 explicit directly identified target behavior deltas. Historical tests remain unchanged. All acceptance tests proposed, none executed. Read TARGET_ARCHITECTURE.md, WORKSTREAM_PLAN.md, MIGRATION_POLICY.md, REQUIREMENT_MIGRATION_MATRIX.md, LEGACY_TEST_POLICY.md and FOUNDER_MIGRATION_DECISIONS.md. JSON inventories carry exact source/test references and assertions. This is a bounded design, not proof of implementation feasibility or exhaustive future test impact. Actual test changes require explicit old/new assertion and CA authorization at each gate. No taxonomy expansion, no A01, no implementation, no test execution. SEC-005 not started.
+

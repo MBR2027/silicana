@@ -1,0 +1,206 @@
+{
+  "assumptions": [
+    "Baud-bit tick is derived from an external baud generator and presented as a synchronous enable signal to the serializer.",
+    "The TX pin defaults to idle-high state when the transmitter is disabled or FIFO is empty."
+  ],
+  "authority": "PROPOSAL_ONLY",
+  "design_blocks": [
+    {
+      "id": "BLOCK:TX_FIFO",
+      "purpose": "Transmit byte FIFO logical function. Explained: stores bytes for sequential transmission. Out-of-scope: FIFO-full write policy, exact bus protocol for enqueue."
+    },
+    {
+      "id": "BLOCK:TX_SERIALIZER",
+      "purpose": "Start/data/optional parity/stop serializer logical function. Explained: outputs one bit per baud tick. Out-of-scope: NCO frequency calculation, baud generator implementation."
+    },
+    {
+      "id": "CON:TX_BIT_TIMING",
+      "purpose": "Serial bit timing boundary constraint. Explained: serializer advances one bit per baud period on timing boundaries. Out-of-scope: NCO generation and clock source derivation."
+    },
+    {
+      "id": "CON:TX_FIFO_DEPTH",
+      "purpose": "Transmit queue capacity constraint. Explained: fixed at 32 bytes. Out-of-scope: dynamic depth adjustment or watermark threshold configuration granularity."
+    }
+  ],
+  "format": "silicana-microarch-proposal-research-v0.1",
+  "frame_vectors": [
+    {
+      "bits": "0110010111",
+      "byte": 165,
+      "parity": "none"
+    },
+    {
+      "bits": "0111111101",
+      "byte": 0,
+      "parity": "odd"
+    },
+    {
+      "bits": "0111111110",
+      "byte": 255,
+      "parity": "even"
+    },
+    {
+      "bits": "0110101101",
+      "byte": 53,
+      "parity": "odd"
+    },
+    {
+      "bits": "011111110",
+      "byte": 127,
+      "parivery": "even"
+    }
+  ],
+  "fsm": {
+    "states": [
+      {
+        "description": "TX enabled, FIFO empty, serializer idle, pin high.",
+        "id": "S_IDLE"
+      },
+      {
+        "description": "Start bit (0) being serialized.",
+        "id": "S_START"
+      },
+      {
+        "description": "8 LSB-first data bits being serialized.",
+        "id": "S_DATA"
+      },
+      {
+        "description": "Optional parity bit (odd/even) being serialized, inserted after data.",
+        "id": "S_PARITY"
+      },
+      {
+        "description": "Stop bit (1) being serialized.",
+        "id": "S_STOP"
+      },
+      {
+        "description": "TX disabled, FIFO holds data, pin idles high.",
+        "id": "S_DISABLED"
+      }
+    ],
+    "transitions": [
+      {
+        "action": "dequeue byte; load byte into shift register; start bit generation",
+        "from": "S_IDLE",
+        "guard": "TX_ENABLE == 1 & FIFO_NOT_EMPTY",
+        "to": "S_START"
+      },
+      {
+        "action": "shift out start bit 0",
+        "from": "S_START",
+        "guard": "baud_tick",
+        "to": "S_DATA"
+      },
+      {
+        "action": "shift out next LSB-first data bit",
+        "from": "S_DATA",
+        "guard": "baud_tick & data_bit_counter < 8",
+        "to": "S_DATA"
+      },
+      {
+        "action": "calculate parity (odd/even); shift parity bit",
+        "from": "S_DATA",
+        "guard": "baud_tick & data_bit_counter == 8 & PARITY_ENABLE == 1",
+        "to": "S_PARITY"
+      },
+      {
+        "action": "transition to stop bit",
+        "from": "S_PARITY",
+        "guard": "baud_tick & parity_bit_shifted",
+        "to": "S_STOP"
+      },
+      {
+        "action": "finalize frame; assert tx_done if FIFO empty",
+        "from": "S_STOP",
+        "guard": "baud_tick",
+        "to": "S_IDLE"
+      },
+      {
+        "action": "pin idles high; FIFO retains enqueued bytes",
+        "from": "S_IDLE",
+        "guard": "TX_ENABLE == 0",
+        "to": "S_DISABLED"
+      }
+    ]
+  },
+  "open_questions": [
+    "How should a write to the TX FIFO be handled when the FIFO is reported full? (excluded from scope, requires policy decision)",
+    "What is the exact behavior for configuration changes (parity enable/disable, watermark threshold) mid-frame? (not constrained by the canonical packet)",
+    "Does reset polarity affect the retention of enqueued bytes in the FIFO when TX is disabled? (unresolved if not explicitly constrained)"
+  ],
+  "requirement_trace": [
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_SERIALIZER",
+        "CON:TX_BIT_TIMING"
+      ],
+      "requirement_id": "REQ:TX_FRAME",
+      "verification_obligation": "Validate that for every 8-bit byte the generated pin sequence matches the bit-accurate golden frame oracle: start 0, 8 LSB-first data, optional parity, stop 1."
+    },
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_SERIALIZER",
+        "CON:TX_BIT_TIMING"
+      ],
+      "requirement_id": "REQ:TX_PARITY",
+      "verification_obligation": "Validate configurable parity behavior: absent when disabled; odd parity bit after data and before stop when enabled (odd count of 1s in byte+parity); even parity bit after data and before stop when enabled (even count of 1s in byte+parity)."
+    },
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_FIFO"
+      ],
+      "requirement_id": "REQ:TX_FIFO",
+      "verification_obligation": "Validate 32-byte FIFO capacity, enqueue order, and sequential byte transmission. Note: handling of a write while FIFO is full is excluded and must be called out as out-of-scope."
+    },
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_FIFO",
+        "BLOCK:TX_SERIALIZER"
+      ],
+      "requirement_id": "REQ:TX_DISABLE",
+      "verification_obligation": "Validate that while TX is disabled, enqueued bytes remain buffered and transmit in FIFO order once TX is re-enabled. Out-of-scope: configuration changes to parity mode while disabled."
+    },
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_SERIALIZER",
+        "CON:TX_BIT_TIMING"
+      ],
+      "requirement_id": "REQ:TX_DONE",
+      "verification_obligation": "Validate that tx_done is raised only after the last byte has fully completed transmission (final stop-bit completion). Out-of-scope: tx_done assertion timing relative to watermark events."
+    },
+    {
+      "implementation_blocks": [
+        "BLOCK:TX_FIFO",
+        "CON:TX_FIFO_DEPTH"
+      ],
+      "requirement_id": "REQ:TX_STATUS",
+      "verification_obligation": "Validate tx_watermark as a persistent level when FIFO depth is below configured threshold; tx_empty persists while FIFO is empty, independently of tx_done. Out-of-scope: mid-frame config changes affecting status outputs."
+    }
+  ],
+  "scope_node_id": "EU:UART_TX",
+  "verification_plan": [
+    {
+      "check": "For each frame vector, simulate transmission and capture pin levels; compare against the expected sequence: start edge, 8 LSB-first data bits, parity bit (if enabled), stop bit. Verify idle-high between frames.",
+      "requirement_id": "REQ:TX_FRAME"
+    },
+    {
+      "check": "Test all three parity configurations (disabled, odd, even) with representative bytes. Verify parity bit position is always after data bits and before the stop bit. Verify odd/even count correctness.",
+      "requirement_id": "REQ:TX_PARITY"
+    },
+    {
+      "check": "Drive writes to enqueue bytes; verify FIFO level increments up to 32; verify sequential transmission order; inject a write-while-full scenario and document the excluded policy.",
+      "requirement_id": "REQ:TX_FIFO"
+    },
+    {
+      "check": "Disable TX, enqueue multiple bytes, re-enable TX; verify bytes transmit in FIFO order with no serial frames output until after enable.",
+      "requirement_id": "REQ:TX_DISABLE"
+    },
+    {
+      "check": "Queue one byte; assert tx_done remains de-asserted until the final stop-bit completes. Queue two bytes; verify tx_done assertion timing differentiates from tx_empty.",
+      "requirement_id": "REQ:TX_DONE"
+    },
+    {
+      "check": "Vary FIFO depth across watermark and empty thresholds; verify tx_watermark reflects level below threshold and tx_empty reflects empty FIFO, independently of tx_done state during final byte serialization.",
+      "requirement_id": "REQ:TX_STATUS"
+    }
+  ]
+}

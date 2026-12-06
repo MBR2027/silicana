@@ -1,0 +1,12 @@
+{
+  "file_sha256": {
+    "independent_verification_report.json": "9ffd1a35b2b2394ea842d084983a1d608ccc74326faafc66af72b024590bf864",
+    "microarch_proposal_unreviewed.json": "c25d61bff13100932a7dc28a3d25b4134dc06ac6d94b6904b70137af76bfccb9",
+    "model_response.json": "cb39b6f45be7e4656cafc4d8ed49ad4006a747d66a52bd11bd6f5782fbade10b",
+    "preflight.json": "239e636ce3fbb349dbfa7254aa46c9d903bb7ff29d5e3433e6bff1002261ca24",
+    "request_receipt.json": "da3e07649a92621dc0dac0f85ecb2fa6e9b4e8b4d71c0b1ac05f4a4c4eb2db99",
+    "work_packet.json": "ac2974a027085135741769671638d2af275fe187b2358804072b0c6865f3250e"
+  },
+  "revision_1_disposition": "NO_GO_UNREVIEWED",
+  "revision_1_mechanical_pass": false
+}

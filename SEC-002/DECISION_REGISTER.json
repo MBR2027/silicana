@@ -1,0 +1,202 @@
+[
+  {
+    "id": "CA01",
+    "title": "Universal contract",
+    "constructs": [
+      "Contract",
+      "Obligation",
+      "Requirement",
+      "Constraint",
+      "Decision"
+    ],
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "proposal": "Contract guarantees are scoped predicates; every obligation has source, owner and acceptance requirement.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA02",
+    "title": "Hierarchy and composition",
+    "constructs": [
+      "Scope",
+      "Allocation",
+      "Contract"
+    ],
+    "af": [
+      "AF01",
+      "AF05"
+    ],
+    "proposal": "Containment is acyclic; composition is explicit allocation, not child status aggregation.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA03",
+    "title": "Cross-cutting applicability",
+    "constructs": [
+      "Scope",
+      "Obligation",
+      "Binding"
+    ],
+    "af": [
+      "AF03"
+    ],
+    "proposal": "Evaluate on instance/mode/realization context; UNKNOWN blocks only dependent scope.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA04",
+    "title": "Technology binding",
+    "constructs": [
+      "Binding",
+      "Constraint",
+      "Interface"
+    ],
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "proposal": "Bind authorized versioned source and units; no fabricated PDK limits.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA05",
+    "title": "Responsibility",
+    "constructs": [
+      "RoleAssignment",
+      "Contract",
+      "Interface"
+    ],
+    "af": [
+      "AF02",
+      "AF05"
+    ],
+    "proposal": "Producer/consumer contract and accountable owner; authority is separately delegated.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA06",
+    "title": "Maturity",
+    "constructs": [
+      "SpecSnapshot",
+      "SpecReview",
+      "Decision"
+    ],
+    "af": [
+      "AF02",
+      "AF04"
+    ],
+    "proposal": "Maturity scoped to record/revision; no implicit implementation authorization.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA07",
+    "title": "Authorization",
+    "constructs": [
+      "ActivityDefinition",
+      "Lease",
+      "ExecutionEvent"
+    ],
+    "af": [
+      "AF04",
+      "AF05"
+    ],
+    "proposal": "Lease restricted by scope, inputs, time, fencing epoch and effect policy.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA08",
+    "title": "Evidence/acceptance",
+    "constructs": [
+      "Artifact",
+      "Evidence",
+      "Acceptance",
+      "ReleaseDecision"
+    ],
+    "af": [
+      "AF02",
+      "AF05"
+    ],
+    "proposal": "Evidence append-only; independent acceptance dimension and authority.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA09",
+    "title": "Change impact",
+    "constructs": [
+      "ChangeProposal",
+      "Dependency",
+      "ImpactAssessment",
+      "Disposition"
+    ],
+    "af": [
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "proposal": "Field-level propagation and reassessment; preserve old records.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA10",
+    "title": "Realization",
+    "constructs": [
+      "Contract",
+      "Binding",
+      "ActivityDefinition"
+    ],
+    "af": [
+      "AF03",
+      "AF05"
+    ],
+    "proposal": "Different paths carry different obligations; vendor qualification not new RTL development.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA11",
+    "title": "Contradictions",
+    "constructs": [
+      "Constraint",
+      "Decision",
+      "SpecReview"
+    ],
+    "af": [
+      "AF01",
+      "AF03",
+      "AF04"
+    ],
+    "proposal": "FAIL for proved contradiction, BLOCKED for unknown; authorized change only.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  },
+  {
+    "id": "CA12",
+    "title": "End-to-end closure",
+    "constructs": [
+      "Allocation",
+      "EvidenceRequirement",
+      "ReleaseDecision"
+    ],
+    "af": [
+      "AF01",
+      "AF02",
+      "AF05"
+    ],
+    "proposal": "Composition checks plus residual closure, not leaf PASS alone.",
+    "status": "PENDING_FOUNDER",
+    "alternative": "defer or revise proposal; no implicit approval"
+  }
+]

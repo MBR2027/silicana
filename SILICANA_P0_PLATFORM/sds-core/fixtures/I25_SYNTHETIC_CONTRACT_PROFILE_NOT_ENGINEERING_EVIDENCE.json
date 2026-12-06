@@ -1,0 +1,717 @@
+{
+  "authorization_log": [
+    {
+      "actor": "r@x.com",
+      "actor_class": "AUTHENTICATED_REVIEWER",
+      "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+      "evidence_tx_refs": [],
+      "gate": "PRODUCT_INTENT",
+      "independent_scope_justification": null,
+      "independently_authorized_engineering_scope": false,
+      "kind": "GRANT_PRODUCT_INTENT",
+      "notes": "",
+      "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+      "scope_node_ids": [
+        "BLOCK:A",
+        "IP:1"
+      ],
+      "target_engineering_digest": "33c4d2addcc5d5bdec18a2090ae8cbe6c2f1b47622a01ae8045a47aa0a7d1ce7",
+      "target_engineering_revision": 0,
+      "timestamp": "2026-11-08T20:26:31Z",
+      "tx_digest": "f26c7e976a506bf5a8d21017bd4e4b69f21d727d0ea7d39d7ec94a33cef9b0d3",
+      "tx_id": "TX-AUTH-00001"
+    },
+    {
+      "actor": "r@x.com",
+      "actor_class": "AUTHENTICATED_REVIEWER",
+      "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+      "evidence_tx_refs": [],
+      "gate": "IMPLEMENTATION",
+      "independent_scope_justification": null,
+      "independently_authorized_engineering_scope": false,
+      "kind": "GRANT_IMPLEMENTATION",
+      "notes": "",
+      "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+      "scope_node_ids": [
+        "BLOCK:A",
+        "IP:1"
+      ],
+      "target_engineering_digest": "33c4d2addcc5d5bdec18a2090ae8cbe6c2f1b47622a01ae8045a47aa0a7d1ce7",
+      "target_engineering_revision": 0,
+      "timestamp": "2026-11-08T20:26:31Z",
+      "tx_digest": "8e81dc26155cd05b68c086055b738bd32413564aa883887a7edffa28d6e365d4",
+      "tx_id": "TX-AUTH-00002"
+    },
+    {
+      "actor": "r@x.com",
+      "actor_class": "AUTHENTICATED_REVIEWER",
+      "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+      "evidence_tx_refs": [],
+      "gate": "PRODUCT_INTENT",
+      "independent_scope_justification": null,
+      "independently_authorized_engineering_scope": false,
+      "kind": "GRANT_PRODUCT_INTENT",
+      "notes": "",
+      "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+      "scope_node_ids": [
+        "BLOCK:B",
+        "IP:2"
+      ],
+      "target_engineering_digest": "97fa36626bab5e1ea8cdb31ea83873d470e03f99d7a19ff2ea016810e837d335",
+      "target_engineering_revision": 0,
+      "timestamp": "2026-11-08T20:26:31Z",
+      "tx_digest": "9ed1ea3211342af6bff02d2e2b7a5fa2603075b0098500ef5a95e4e0286d5361",
+      "tx_id": "TX-AUTH-00003"
+    },
+    {
+      "actor": "r@x.com",
+      "actor_class": "AUTHENTICATED_REVIEWER",
+      "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+      "evidence_tx_refs": [],
+      "gate": "IMPLEMENTATION",
+      "independent_scope_justification": null,
+      "independently_authorized_engineering_scope": false,
+      "kind": "GRANT_IMPLEMENTATION",
+      "notes": "",
+      "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+      "scope_node_ids": [
+        "BLOCK:B",
+        "IP:2"
+      ],
+      "target_engineering_digest": "97fa36626bab5e1ea8cdb31ea83873d470e03f99d7a19ff2ea016810e837d335",
+      "target_engineering_revision": 0,
+      "timestamp": "2026-11-08T20:26:31Z",
+      "tx_digest": "e5c9a5a77f3d9cbcd50c9d1634c0a1c469b2e8700917fb49dbcf432f55da928a",
+      "tx_id": "TX-AUTH-00004"
+    }
+  ],
+  "authorizations": {
+    "customer_approved": false,
+    "dmc_dispatch": false,
+    "engineering_implementation": false,
+    "release_approved": false
+  },
+  "coverage": {
+    "address_map_complete": false,
+    "clock_reset_complete": false,
+    "csr_complete": false,
+    "ip_qualification_complete": false,
+    "pins_complete": false,
+    "scope": "BOUNDED_RESEARCH",
+    "topology_complete": false
+  },
+  "edges": [
+    {
+      "data": {},
+      "dst": "BLOCK:A",
+      "id": "E1",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [],
+      "src": "PRODUCT:ROOT"
+    },
+    {
+      "data": {},
+      "dst": "IP:1",
+      "id": "E2",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:A"
+    },
+    {
+      "data": {},
+      "dst": "CLK:0",
+      "id": "ECLK1",
+      "kind": "CLOCKED_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "IP:1"
+    },
+    {
+      "data": {},
+      "dst": "CLK:0",
+      "id": "ECLK2",
+      "kind": "CLOCKED_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:A"
+    },
+    {
+      "data": {},
+      "dst": "RST:0",
+      "id": "ERST1",
+      "kind": "RESET_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "IP:1"
+    },
+    {
+      "data": {},
+      "dst": "RST:0",
+      "id": "ERST2",
+      "kind": "RESET_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:A"
+    },
+    {
+      "data": {},
+      "dst": "IP:1",
+      "id": "ECON1",
+      "kind": "CONNECTS_TO",
+      "source_line": null,
+      "source_refs": [],
+      "src": "PORT:IP1"
+    },
+    {
+      "data": {},
+      "dst": "BLOCK:A",
+      "id": "ECON2",
+      "kind": "CONNECTS_TO",
+      "source_line": null,
+      "source_refs": [],
+      "src": "PORT:BLOCKA"
+    },
+    {
+      "data": {},
+      "dst": "BLOCK:B",
+      "id": "EB1",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [],
+      "src": "PRODUCT:ROOT"
+    },
+    {
+      "data": {},
+      "dst": "IP:2",
+      "id": "EB2",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:B"
+    },
+    {
+      "data": {},
+      "dst": "CLK:0",
+      "id": "EB3",
+      "kind": "CLOCKED_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:B"
+    },
+    {
+      "data": {},
+      "dst": "CLK:0",
+      "id": "EB4",
+      "kind": "CLOCKED_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "IP:2"
+    },
+    {
+      "data": {},
+      "dst": "RST:0",
+      "id": "EB5",
+      "kind": "RESET_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:B"
+    },
+    {
+      "data": {},
+      "dst": "RST:0",
+      "id": "EB6",
+      "kind": "RESET_BY",
+      "source_line": null,
+      "source_refs": [],
+      "src": "IP:2"
+    },
+    {
+      "data": {},
+      "dst": "PORT:B",
+      "id": "EB7",
+      "kind": "CONNECTS_TO",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:B"
+    },
+    {
+      "data": {},
+      "dst": "PORT:IP2",
+      "id": "EB8",
+      "kind": "CONNECTS_TO",
+      "source_line": null,
+      "source_refs": [],
+      "src": "IP:2"
+    },
+    {
+      "data": {},
+      "dst": "BLOCK:A",
+      "id": "EB9",
+      "kind": "DEPENDS_ON",
+      "source_line": null,
+      "source_refs": [],
+      "src": "BLOCK:B"
+    }
+  ],
+  "engineering_digest": "0135e4421337ec0b4748060d07ad39465d7c2cdb54aac2680d4fb49bb169b889",
+  "evidence_registry": {
+    "EV:A:D": {
+      "content_digest": "9266b74978f77c300880fba5b502690151559f05262671a78404ca674533d715",
+      "kind": "definition_complete",
+      "provenance": "VALIDATED_FIXTURE",
+      "registered_via": "attach_validated_evidence",
+      "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+      "supports": [
+        "BLOCK:A",
+        "IP:1"
+      ]
+    },
+    "EV:A:R": {
+      "content_digest": "f1968b74f4dc9a07991611ee0858daea79bdf5bba8fe9f3ad4278f3c2082ea37",
+      "kind": "review",
+      "provenance": "VALIDATED_FIXTURE",
+      "registered_via": "attach_validated_evidence",
+      "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+      "supports": [
+        "BLOCK:A",
+        "IP:1"
+      ]
+    },
+    "EV:B:D": {
+      "content_digest": "360af6b775e06f1bfe0b530f474d2b8264df25020b5c62de4a82d5d9337c8056",
+      "kind": "definition_complete",
+      "provenance": "VALIDATED_FIXTURE",
+      "registered_via": "attach_validated_evidence",
+      "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+      "supports": [
+        "BLOCK:B",
+        "IP:2"
+      ]
+    },
+    "EV:B:R": {
+      "content_digest": "77edc87c0446689b99c2989ce61ad955a17549cbbb66b439d5f995b192f897ca",
+      "kind": "review",
+      "provenance": "VALIDATED_FIXTURE",
+      "registered_via": "attach_validated_evidence",
+      "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+      "supports": [
+        "BLOCK:B",
+        "IP:2"
+      ]
+    }
+  },
+  "fixture_identity": {
+    "facts_sha256": "00",
+    "provenance": "SYNTHETIC_TEST_NOT_REAL_HARDWARE",
+    "source_snapshot_pinned": false
+  },
+  "intake": {
+    "approved": false,
+    "legacy_schema": "t",
+    "original_file_sha256": "a",
+    "record_set_revision": 0,
+    "records": [],
+    "records_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "maturity": "SOURCE_INTAKE",
+  "migration_note": {
+    "migrated_from": "silicana-sds-v0.4-unified-candidate"
+  },
+  "nodes": [
+    {
+      "data": {},
+      "id": "PRODUCT:ROOT",
+      "kind": "PRODUCT",
+      "name": "P",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract_profile": "digital_subsystem_v1",
+        "engineering_contracts": {
+          "cdc": {
+            "analysis_requirement_ref": "REQ:GENERAL",
+            "assessment": "NO_CROSSINGS"
+          },
+          "dft": {
+            "coverage_target_percent": 95,
+            "strategy": "scan proposed",
+            "verification_requirement_ref": "REQ:GENERAL"
+          },
+          "interconnect": {
+            "flows": [
+              {
+                "destination_ref": "IP:1",
+                "protocol": "example-only",
+                "source_ref": "BLOCK:A",
+                "verification_requirement_ref": "REQ:GENERAL",
+                "width_bits": 32
+              }
+            ],
+            "topology_ref": "REQ:GENERAL"
+          },
+          "interrupts": {
+            "applicability": "NO_INTERRUPTS",
+            "rationale": "Block has no interrupt outputs",
+            "review_requirement_ref": "REQ:GENERAL"
+          },
+          "performance": {
+            "measurements": [
+              {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "end_event": "response",
+                "limit": 250,
+                "metric": "latency",
+                "start_event": "request",
+                "statistic": "P99",
+                "unit": "ns",
+                "workload_ref": "REQ:GENERAL"
+              }
+            ]
+          },
+          "power": {
+            "domain_refs": [
+              "PWR:0"
+            ],
+            "isolation_policy_ref": "REQ:GENERAL",
+            "modes": [
+              {
+                "mode": "ACTIVE",
+                "state": "ON",
+                "voltage_v": 0.8
+              }
+            ]
+          },
+          "qa": {
+            "checks": {
+              "cdc_rdc": {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "evidence_type": "tool output pending",
+                "review_owner": "DV"
+              },
+              "functional": {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "evidence_type": "tool output pending",
+                "review_owner": "DV"
+              },
+              "lint": {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "evidence_type": "tool output pending",
+                "review_owner": "DV"
+              },
+              "pr_scorecard": {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "evidence_type": "tool output pending",
+                "review_owner": "DV"
+              },
+              "synthesis_timing": {
+                "acceptance_requirement_ref": "REQ:GENERAL",
+                "evidence_type": "tool output pending",
+                "review_owner": "DV"
+              }
+            }
+          },
+          "rdc": {
+            "analysis_requirement_ref": "REQ:GENERAL",
+            "assessment": "NO_CROSSINGS"
+          },
+          "security": {
+            "access_control_policy_ref": "REQ:GENERAL",
+            "threat_model_ref": "REQ:GENERAL",
+            "verification_requirement_ref": "REQ:GENERAL"
+          },
+          "timing": {
+            "clock_ref": "CLK:0",
+            "constraint_artifact_ref": "REQ:GENERAL",
+            "period_ns": 10,
+            "timing_check_requirement_ref": "REQ:GENERAL"
+          }
+        }
+      },
+      "id": "BLOCK:A",
+      "kind": "BLOCK",
+      "name": "A",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "binding_status": "BOUND",
+        "mandate": "MANDATED",
+        "vendor": "Acme",
+        "version": "1.0.0"
+      },
+      "id": "IP:1",
+      "kind": "IP_INSTANCE",
+      "name": "Core",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "CLK:0",
+      "kind": "CLOCK_DOMAIN",
+      "name": "clk",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "RST:0",
+      "kind": "RESET_DOMAIN",
+      "name": "rst",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "parent": "IP:1"
+      },
+      "id": "PORT:IP1",
+      "kind": "PORT",
+      "name": "p0",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "parent": "BLOCK:A"
+      },
+      "id": "PORT:BLOCKA",
+      "kind": "PORT",
+      "name": "pb",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "BLOCK:B",
+      "kind": "BLOCK",
+      "name": "BLOCK:B",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "binding_status": "BOUND",
+        "mandate": "MANDATED",
+        "vendor": "FICTIONAL",
+        "version": "TEST-1"
+      },
+      "id": "IP:2",
+      "kind": "IP_INSTANCE",
+      "name": "IP:2",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "parent": "BLOCK:B"
+      },
+      "id": "PORT:B",
+      "kind": "PORT",
+      "name": "PORT:B",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "parent": "IP:2"
+      },
+      "id": "PORT:IP2",
+      "kind": "PORT",
+      "name": "PORT:IP2",
+      "origin": "CUSTOMER_SOURCE",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "applicable_scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+        "kind": "review",
+        "provenance": "VALIDATED_FIXTURE",
+        "supports": [
+          "BLOCK:A",
+          "IP:1"
+        ],
+        "tool": "test"
+      },
+      "id": "EV:A:R",
+      "kind": "EVIDENCE",
+      "name": "EV:A:R",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "applicable_scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+        "kind": "definition_complete",
+        "provenance": "VALIDATED_FIXTURE",
+        "supports": [
+          "BLOCK:A",
+          "IP:1"
+        ],
+        "tool": "test"
+      },
+      "id": "EV:A:D",
+      "kind": "EVIDENCE",
+      "name": "EV:A:D",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "applicable_scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+        "kind": "review",
+        "provenance": "VALIDATED_FIXTURE",
+        "supports": [
+          "BLOCK:B",
+          "IP:2"
+        ],
+        "tool": "test"
+      },
+      "id": "EV:B:R",
+      "kind": "EVIDENCE",
+      "name": "EV:B:R",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "applicable_scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+        "kind": "definition_complete",
+        "provenance": "VALIDATED_FIXTURE",
+        "supports": [
+          "BLOCK:B",
+          "IP:2"
+        ],
+        "tool": "test"
+      },
+      "id": "EV:B:D",
+      "kind": "EVIDENCE",
+      "name": "EV:B:D",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "PWR:0",
+      "kind": "POWER_DOMAIN",
+      "name": "synthetic power",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "text": "NOT a qualified tool result"
+      },
+      "id": "REQ:GENERAL",
+      "kind": "REQUIREMENT",
+      "name": "synthetic qualification requirement",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [],
+      "status": "CANDIDATE"
+    }
+  ],
+  "parent_revision": 0,
+  "project_id": "I24-SYNTHETIC-TWO-PIPELINE-SUBSYSTEM",
+  "revision": 0,
+  "schema_version": "silicana-sds-v0.5",
+  "scope_authorizations": {
+    "e26492b3c21a9e09": {
+      "gates": {
+        "IMPLEMENTATION": {
+          "actor": "r@x.com",
+          "actor_class": "AUTHENTICATED_REVIEWER",
+          "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+          "engineering_digest": "33c4d2addcc5d5bdec18a2090ae8cbe6c2f1b47622a01ae8045a47aa0a7d1ce7",
+          "granted_at": "2026-11-08T20:26:31Z",
+          "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+          "tx_id": "TX-AUTH-00002"
+        },
+        "PRODUCT_INTENT": {
+          "actor": "r@x.com",
+          "actor_class": "AUTHENTICATED_REVIEWER",
+          "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+          "engineering_digest": "33c4d2addcc5d5bdec18a2090ae8cbe6c2f1b47622a01ae8045a47aa0a7d1ce7",
+          "granted_at": "2026-11-08T20:26:31Z",
+          "scope_fingerprint": "6ac689d94d79aa30ffae8cc0ed40d845c288767742757fba38fde6180c744256",
+          "tx_id": "TX-AUTH-00001"
+        }
+      },
+      "scope_node_ids": [
+        "BLOCK:A",
+        "IP:1"
+      ]
+    },
+    "efde9a1e3cc7df94": {
+      "gates": {
+        "IMPLEMENTATION": {
+          "actor": "r@x.com",
+          "actor_class": "AUTHENTICATED_REVIEWER",
+          "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+          "engineering_digest": "97fa36626bab5e1ea8cdb31ea83873d470e03f99d7a19ff2ea016810e837d335",
+          "granted_at": "2026-11-08T20:26:31Z",
+          "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+          "tx_id": "TX-AUTH-00004"
+        },
+        "PRODUCT_INTENT": {
+          "actor": "r@x.com",
+          "actor_class": "AUTHENTICATED_REVIEWER",
+          "auth_context": "SILICANA_TEST_AUTH_CONTEXT_V1",
+          "engineering_digest": "97fa36626bab5e1ea8cdb31ea83873d470e03f99d7a19ff2ea016810e837d335",
+          "granted_at": "2026-11-08T20:26:31Z",
+          "scope_fingerprint": "82c586215c20daa6c0564b53d7b7a7b3be14c1f5f5ccd452e1b35f97c1930b32",
+          "tx_id": "TX-AUTH-00003"
+        }
+      },
+      "scope_node_ids": [
+        "BLOCK:B",
+        "IP:2"
+      ]
+    }
+  },
+  "scope_boundary": [
+    "BLOCK:A",
+    "BLOCK:B",
+    "IP:1",
+    "IP:2"
+  ],
+  "source_catalog": [],
+  "work_package_definitions": []
+}

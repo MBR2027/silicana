@@ -1,0 +1,21 @@
+# SEC-003 — Migration risk and conflict register
+
+These are recommendations for SEC-004, not enacted design changes. Preserve legacy fixtures and original evidence; do not promote legacy approvals.
+
+| Risk | Severity | Existing construct and conflict | Proposed migration boundary | Acceptance test to design later |
+|---|---|---|---|---|
+| M01 | Critical | `maturity.py:16-75` global implementation/release maturity violates CA06 normative separation | Preserve legacy label as historical projection; introduce scoped specification maturity separately | Implementation success cannot advance normative maturity |
+| M02 | Critical | `unified_sds.schema.json:210-260,338-343` co-locates authority flags, evidence registry and EVIDENCE with normative graph; `authority.py:438-450` replaces evidence by ID | Split authoritative stores logically; legacy flags read-only derived projections; preserve prior bytes | Same evidence ID cannot overwrite history; no direct flag grants |
+| M03 | Critical | `contract_completeness.py:128-141` BOUND/vendor/version shortcut conflicts with CA04-R02 | Separate nominated/bound/qualified; only current acceptance qualifies | BOUND without qualification cannot pass |
+| M04 | Critical | `governor_g1.py:47-104,217-231,400-421` simulation pins not actual TTL/fencing/independent authority | Retain simulator as reference; introduce transactional runtime boundary | Expired worker cannot commit; producer cannot self-accept |
+| M05 | High | `contract_completeness.py:94-119` exclusion indexed by area after scope intersection; no non-waivable taxonomy | Distinguish non-applicability from waiver, evaluate exact scope and policy | Partial overlap does not exclude unrelated obligations |
+| M06 | High | `engineering.py:67-126` whole-node/edge graph fingerprint omits explicit reviewed field reads and external artifacts as first-class dependencies | Extend typed read graph, conservative unknown; migrate existing fingerprint as coarse fallback | Missing dependency blocks reuse; external digest change requalifies |
+| M07 | High | `engineering_units.py:342-371` dependency cycle is integration blocker; G1 exact runtime lease cycle forbidden (`governor_g1.py:256-267`) | Keep runtime causal cycles forbidden; allow engineering iterative cycles with explicit convergence | Cyclic design dependency permitted without circular proof |
+| M08 | High | `unified_sds.py:170-181` INTENDED_FLOW limited to IP_INSTANCE endpoints | Reconcile abstract intent vs physical connectivity without fake IP instances | Abstract source-linked flow represented without implementation claim |
+| M09 | Critical | `authority.py:192-227,278-297` gate evidence kinds and release projection insufficient for CA12 exact manifest/closure | Separate release decision and comprehensive release predicate | Clean component reports alone cannot release |
+| M10 | High | `canonical_semantics.py:310-326` opt-in semantics; `obligation_completeness.py:128-185` static node-specific inventory | Preserve checker functions; introduce governed applicability/extension registry and mandatory coverage | Deleted mandatory semantic declaration cannot bypass gate |
+| M11 | High | `authority.py:300-345` scope fingerprint permits historical grant validity across revisions; no explicit new-revision reuse assessment | Distinguish pinned execution from new snapshot acceptance | Unchanged work may finish but cannot imply new acceptance |
+| M12 | High | `exact_integration.py:63-94` supplier metadata structural checks not actual rights/qualification; realization profiles absent | Add realization profiles and independent qualification, reuse current structural validators | Vendor qualification cannot imply product integration acceptance |
+
+## Reuse recommendations
+Retain schema/source reference infrastructure, EU/CU containment and typed ownership checks, profile inventory validation, domain-neutral checker dispatch, scoped fingerprints as conservative compatibility inputs, metric evaluators and attestation as bounded evidence checks, and G1 as non-dispatching behavioral reference. Preserve 477 historical regression expectations; any deliberate behavior change needs explicit migration decision and targeted new tests in SEC-006. No implementation edits or tests are authorized by this audit.

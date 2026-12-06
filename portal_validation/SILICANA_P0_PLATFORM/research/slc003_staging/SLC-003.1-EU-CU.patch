@@ -1,0 +1,420 @@
+diff --git a/slc003_work/updated/sds-core/src/engineering_units.py b/slc003_work/updated/sds-core/src/engineering_units.py
+new file mode 100644
+index 0000000..9d2207c
+--- /dev/null
++++ b/slc003_work/updated/sds-core/src/engineering_units.py
+@@ -0,0 +1,134 @@
++"""SLC-003.1: canonical SDS Engineering Unit / Composition Unit checks.
++
++Only declarative intent lives on the SDS nodes. CONTAINS is the sole
++authoritative membership relation (CU -> EU/CU, optionally PRODUCT -> root
++CU); DEPENDS_ON records cross-unit dependency direction (consumer -> supplier).
++
++This validator proves structure and reference integrity only. It does not
++approve any decision, authorize execution, qualify microarchitecture, or
++interpret runtime/evidence state. Later SLC-003 stages own those controls.
++"""
++from __future__ import annotations
++
++from collections import defaultdict
++from typing import Any
++
++
++UNIT_KINDS = frozenset({'ENGINEERING_UNIT', 'COMPOSITION_UNIT'})
++REFERENCE_KINDS = {
++    'requirement_refs': frozenset({'REQUIREMENT'}),
++    'interface_refs': frozenset({'INTERFACE', 'PORT'}),
++    'constraint_refs': frozenset({'CONSTRAINT'}),
++    'approved_decision_refs': frozenset({'DECISION'}),
++}
++
++
++def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
++    """Return stable fail-closed issue records for EU/CU graph semantics.
++
++    Call only after the top-level JSON schema succeeds; all unit data shapes
++    are already checked there. Other SDS node and edge kinds are left intact.
++    """
++    nodes = sds['nodes']
++    edges = sds['edges']
++    units = [n for n in nodes if n['kind'] in UNIT_KINDS]
++    if not units:
++        return []
++
++    issues: list[dict[str, str]] = []
++
++    def flag(severity: str, code: str, where: str, detail: str) -> None:
++        issues.append({'severity': severity, 'code': code, 'where': where, 'detail': detail})
++
++    if sds['schema_version'] != 'silicana-sds-v0.5':
++        flag('ERROR', 'EU_CU_REQUIRES_V05', 'schema_version',
++             'Canonical Engineering/Composition Units require SDS v0.5')
++
++    by = {node['id']: node for node in nodes}
++    parents: dict[str, list[str]] = defaultdict(list)
++    children: dict[str, list[str]] = defaultdict(list)
++    membership_pairs: set[tuple[str, str]] = set()
++
++    for node in units:
++        for field, allowed in REFERENCE_KINDS.items():
++            for ref in node['data'][field]:
++                target = by.get(ref)
++                if target is None:
++                    flag('ERROR', 'EU_CU_DANGLING_REFERENCE', node['id'],
++                         f'{field} references missing node {ref}')
++                elif target['kind'] not in allowed:
++                    flag('ERROR', 'EU_CU_REFERENCE_KIND', node['id'],
++                         f'{field} references {ref} ({target["kind"]}), expected {sorted(allowed)}')
++
++    for edge in edges:
++        src = by.get(edge['src'])
++        dst = by.get(edge['dst'])
++        if not src or not dst:
++            continue  # The parent SDS validator reports dangling graph endpoints.
++        src_kind, dst_kind = src['kind'], dst['kind']
++
++        if edge['kind'] == 'CONTAINS' and (src_kind in UNIT_KINDS or dst_kind in UNIT_KINDS):
++            valid = (src_kind == 'COMPOSITION_UNIT' and dst_kind in UNIT_KINDS or
++                     src_kind == 'PRODUCT' and dst_kind == 'COMPOSITION_UNIT')
++            if not valid:
++                flag('ERROR', 'EU_CU_CONTAINMENT_KIND', edge['id'],
++                     f'Illegal unit containment: {src_kind} -> {dst_kind}')
++                continue
++            pair = (edge['src'], edge['dst'])
++            if pair in membership_pairs:
++                flag('ERROR', 'EU_CU_DUPLICATE_MEMBERSHIP', edge['id'],
++                     f'Already linked {edge["src"]} -> {edge["dst"]}')
++            membership_pairs.add(pair)
++            parents[edge['dst']].append(edge['src'])
++            children[edge['src']].append(edge['dst'])
++
++        if edge['kind'] == 'DEPENDS_ON' and src_kind in UNIT_KINDS and dst_kind in UNIT_KINDS:
++            if edge['src'] == edge['dst']:
++                flag('ERROR', 'EU_CU_SELF_DEPENDENCY', edge['id'],
++                     'A unit cannot depend on itself')
++
++    for node in units:
++        nid, kind = node['id'], node['kind']
++        direct_parents = parents[nid]
++        if kind == 'ENGINEERING_UNIT' and len(direct_parents) != 1:
++            flag('ERROR', 'EU_PARENT_CU_REQUIRED', nid,
++                 'Each EU must have exactly one CONTAINS parent CU')
++        elif kind == 'COMPOSITION_UNIT' and len(direct_parents) > 1:
++            flag('ERROR', 'CU_MULTIPLE_PARENTS', nid,
++                 'A CU may have at most one parent CU/PRODUCT')
++        if kind == 'COMPOSITION_UNIT' and not children[nid]:
++            flag('BLOCKER', 'CU_EMPTY', nid,
++                 'Composition unit has no member EU or child CU to integrate')
++
++    # Strict type/parent checks above complement the SDS's existing general
++    # CONTAINS cycle detector. Dependency cycles are unresolved engineering
++    # obligations, not automatic authorization to collapse unit boundaries.
++    dependency_children: dict[str, set[str]] = defaultdict(set)
++    for edge in edges:
++        if edge['kind'] == 'DEPENDS_ON' and edge['src'] in by and edge['dst'] in by:
++            if by[edge['src']]['kind'] in UNIT_KINDS and by[edge['dst']]['kind'] in UNIT_KINDS:
++                dependency_children[edge['src']].add(edge['dst'])
++
++    visiting: set[str] = set()
++    visited: set[str] = set()
++    reported: set[str] = set()
++
++    def walk_dependency(node_id: str) -> None:
++        if node_id in visited:
++            return
++        if node_id in visiting:
++            if node_id not in reported:
++                flag('BLOCKER', 'EU_CU_DEPENDENCY_CYCLE', node_id,
++                     'Cross-unit dependency cycle needs explicit CU contract resolution')
++                reported.add(node_id)
++            return
++        visiting.add(node_id)
++        for dep in sorted(dependency_children.get(node_id, ())):
++            walk_dependency(dep)
++        visiting.remove(node_id)
++        visited.add(node_id)
++
++    for unit in sorted(units, key=lambda n: n['id']):
++        walk_dependency(unit['id'])
++
++    return issues
+diff --git a/slc003_work/original/sds-core/src/unified_sds.py b/slc003_work/updated/sds-core/src/unified_sds.py
+index 5a9e6b7..1ae93a1 100644
+--- a/slc003_work/original/sds-core/src/unified_sds.py
++++ b/slc003_work/updated/sds-core/src/unified_sds.py
+@@ -198,6 +198,12 @@ def validate(sds):
+         for ch in children.get(n,[]):walk(ch)
+         active.remove(n);seen.add(n)
+     for n in by:walk(n)
++    # SLC-003.1: EU/CU are canonical intent nodes in this same SDS graph.
++    # Membership reuses CONTAINS; runtime state and architecture baselines
++    # remain outside this product definition. This performs no writeback.
++    if any(n['kind'] in ('ENGINEERING_UNIT', 'COMPOSITION_UNIT') for n in sds['nodes']):
++        from engineering_units import check_canonical_units
++        issues.extend(check_canonical_units(sds))
+     endpoints={k:n for k,n in by.items() if n['kind']=='FABRIC_ENDPOINT'}
+     routes=set()
+     for n in endpoints.values():
+diff --git a/slc003_work/original/sds-core/src/unified_sds.schema.json b/slc003_work/updated/sds-core/src/unified_sds.schema.json
+index c473de7..56a721a 100644
+--- a/slc003_work/original/sds-core/src/unified_sds.schema.json
++++ b/slc003_work/updated/sds-core/src/unified_sds.schema.json
+@@ -338,7 +338,9 @@
+             "EVIDENCE",
+             "TECHNOLOGY",
+             "IP_CONTRACT",
+-            "CONTRACT_EXCLUSION"
++            "CONTRACT_EXCLUSION",
++            "ENGINEERING_UNIT",
++            "COMPOSITION_UNIT"
+           ]
+         },
+         "name": {
+@@ -377,8 +379,71 @@
+         "data": {
+           "type": "object"
+         }
++      },
++      "allOf": [
++        {
++          "if": {
++            "properties": {"kind": {"const": "ENGINEERING_UNIT"}},
++            "required": ["kind"]
++          },
++          "then": {"properties": {"data": {"$ref": "#/$defs/unit_definition_data"}}}
++        },
++        {
++          "if": {
++            "properties": {"kind": {"const": "COMPOSITION_UNIT"}},
++            "required": ["kind"]
++          },
++          "then": {"properties": {"data": {"$ref": "#/$defs/unit_definition_data"}}}
++        }
++      ]
++    },
++    "unit_definition_data": {
++      "description": "SLC-003.1: declarative unit intent only. Hierarchy is represented exclusively by canonical CONTAINS edges, and cross-unit dependencies by DEPENDS_ON edges. No mutable execution, evidence, deliverable, or approval state is allowed here.",
++      "type": "object",
++      "additionalProperties": false,
++      "required": [
++        "scope",
++        "concerns",
++        "requirement_refs",
++        "interface_refs",
++        "constraint_refs",
++        "approved_decision_refs"
++      ],
++      "properties": {
++        "scope": {
++          "type": "object",
++          "additionalProperties": false,
++          "required": ["owns", "excludes"],
++          "properties": {
++            "owns": {"$ref": "#/$defs/nonempty_string_array"},
++            "excludes": {"$ref": "#/$defs/string_ref_array"}
++          }
++        },
++        "concerns": {
++          "type": "array",
++          "minItems": 1,
++          "uniqueItems": true,
++          "items": {
++            "enum": ["control", "data", "clock_reset", "power", "security", "dft", "physical", "analog"]
++          }
++        },
++        "requirement_refs": {"$ref": "#/$defs/string_ref_array"},
++        "interface_refs": {"$ref": "#/$defs/string_ref_array"},
++        "constraint_refs": {"$ref": "#/$defs/string_ref_array"},
++        "approved_decision_refs": {"$ref": "#/$defs/string_ref_array"}
+       }
+     },
++    "nonempty_string_array": {
++      "type": "array",
++      "minItems": 1,
++      "uniqueItems": true,
++      "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
++    },
++    "string_ref_array": {
++      "type": "array",
++      "uniqueItems": true,
++      "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
++    },
+     "edge": {
+       "type": "object",
+       "additionalProperties": false,
+diff --git a/slc003_work/updated/sds-core/tests/test_slc003_canonical_units.py b/slc003_work/updated/sds-core/tests/test_slc003_canonical_units.py
+new file mode 100644
+index 0000000..1f1effa
+--- /dev/null
++++ b/slc003_work/updated/sds-core/tests/test_slc003_canonical_units.py
+@@ -0,0 +1,170 @@
++"""SLC-003.1 adversarial tests: canonical EU/CU intent, not runtime proof."""
++from __future__ import annotations
++
++import copy
++from pathlib import Path
++import sys
++import unittest
++
++
++SRC = Path(__file__).resolve().parents[1] / 'src'
++sys.path.insert(0, str(SRC))
++import unified_sds as u
++
++
++def node(ident: str, kind: str, data: dict | None = None) -> dict:
++    return {
++        'id': ident, 'kind': kind, 'name': ident, 'status': 'CANDIDATE',
++        'origin': 'ENGINEERING_PROPOSAL', 'source_refs': [], 'source_line': None,
++        'data': {} if data is None else copy.deepcopy(data),
++    }
++
++
++def unit_data(owns: str) -> dict:
++    return {
++        'scope': {'owns': [owns], 'excludes': ['Other units\' implementation details']},
++        'concerns': ['control', 'data', 'clock_reset'],
++        'requirement_refs': ['REQ-001'],
++        'interface_refs': ['IF-001'],
++        'constraint_refs': ['CON-001'],
++        'approved_decision_refs': ['DEC-001'],
++    }
++
++
++def edge(ident: str, kind: str, src: str, dst: str) -> dict:
++    return {
++        'id': ident, 'kind': kind, 'src': src, 'dst': dst,
++        'source_refs': [], 'source_line': None, 'data': {},
++    }
++
++
++def fixture() -> dict:
++    legacy = {
++        'project_id': 'slc003-research-test', 'schema_version': 'legacy-test',
++        'record_set_revision': 0, 'records': [],
++    }
++    sds = u.make_intake_sds(legacy, '0' * 64)
++    sds['schema_version'] = 'silicana-sds-v0.5'
++    sds['nodes'] = [
++        node('PRODUCT-1', 'PRODUCT'),
++        node('REQ-001', 'REQUIREMENT'),
++        node('IF-001', 'INTERFACE'),
++        node('CON-001', 'CONSTRAINT'),
++        node('DEC-001', 'DECISION'),
++        node('CU-TOP', 'COMPOSITION_UNIT', unit_data('Top-level integration')),
++        node('EU-CSR', 'ENGINEERING_UNIT', unit_data('CSR control design')),
++        node('CU-FAB', 'COMPOSITION_UNIT', unit_data('Fabric composition')),
++        node('EU-DP', 'ENGINEERING_UNIT', unit_data('Stream datapath design')),
++    ]
++    sds['edges'] = [
++        edge('H-1', 'CONTAINS', 'PRODUCT-1', 'CU-TOP'),
++        edge('H-2', 'CONTAINS', 'CU-TOP', 'EU-CSR'),
++        edge('H-3', 'CONTAINS', 'CU-TOP', 'CU-FAB'),
++        edge('H-4', 'CONTAINS', 'CU-FAB', 'EU-DP'),
++        edge('D-1', 'DEPENDS_ON', 'EU-DP', 'EU-CSR'),
++    ]
++    return sds
++
++
++def codes(sds: dict, severity: str = 'ERROR') -> list[str]:
++    return [issue['code'] for issue in u.validate(sds) if issue['severity'] == severity]
++
++
++class CanonicalUnitValidation(unittest.TestCase):
++    def setUp(self) -> None:
++        self.sds = fixture()
++
++    def node(self, ident: str) -> dict:
++        return next(n for n in self.sds['nodes'] if n['id'] == ident)
++
++    def test_valid_nested_cu_with_two_separate_eus(self):
++        self.assertEqual(codes(self.sds), [])
++
++    def test_compatibility_no_eu_or_cu(self):
++        self.sds['nodes'] = [n for n in self.sds['nodes'] if n['kind'] not in ('ENGINEERING_UNIT', 'COMPOSITION_UNIT')]
++        self.sds['edges'] = []
++        self.sds['schema_version'] = 'silicana-sds-v0.4-unified-candidate'
++        self.assertEqual(codes(self.sds), [])
++
++    def test_canonical_units_require_v05(self):
++        self.sds['schema_version'] = 'silicana-sds-v0.4-unified-candidate'
++        self.assertIn('EU_CU_REQUIRES_V05', codes(self.sds))
++
++    def test_missing_requirement_reference_is_rejected(self):
++        self.node('EU-CSR')['data']['requirement_refs'] = ['REQ-NOT-FOUND']
++        self.assertIn('EU_CU_DANGLING_REFERENCE', codes(self.sds))
++
++    def test_wrong_kind_reference_is_rejected(self):
++        self.node('EU-CSR')['data']['interface_refs'] = ['CON-001']
++        self.assertIn('EU_CU_REFERENCE_KIND', codes(self.sds))
++
++    def test_duplicate_requirement_refs_rejected_by_schema(self):
++        self.node('EU-CSR')['data']['requirement_refs'] = ['REQ-001', 'REQ-001']
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_missing_bounded_ownership_rejected_by_schema(self):
++        self.node('EU-CSR')['data']['scope']['owns'] = []
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_missing_scope_exclusions_rejected_by_schema(self):
++        del self.node('EU-CSR')['data']['scope']['excludes']
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_runtime_state_is_not_canonical(self):
++        self.node('EU-CSR')['data']['execution_budget'] = {'iterations_used': 1}
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_mutable_activity_status_is_not_canonical(self):
++        self.node('EU-CSR')['status'] = 'IN_PROGRESS'
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_no_parallel_membership_list(self):
++        self.node('CU-TOP')['data']['member_eu_refs'] = ['EU-CSR']
++        self.assertIn('SCHEMA', codes(self.sds))
++
++    def test_eu_must_belong_to_one_cu(self):
++        self.sds['edges'] = [e for e in self.sds['edges'] if e['id'] != 'H-2']
++        self.assertIn('EU_PARENT_CU_REQUIRED', codes(self.sds))
++
++    def test_product_cannot_directly_own_eu(self):
++        next(e for e in self.sds['edges'] if e['id'] == 'H-2')['src'] = 'PRODUCT-1'
++        cs = codes(self.sds)
++        self.assertIn('EU_CU_CONTAINMENT_KIND', cs)
++        self.assertIn('EU_PARENT_CU_REQUIRED', cs)
++
++    def test_cu_cannot_contain_non_unit(self):
++        self.sds['edges'].append(edge('H-BAD', 'CONTAINS', 'CU-TOP', 'REQ-001'))
++        self.assertIn('EU_CU_CONTAINMENT_KIND', codes(self.sds))
++
++    def test_duplicate_membership_rejected(self):
++        self.sds['edges'].append(edge('H-DUP', 'CONTAINS', 'CU-TOP', 'EU-CSR'))
++        self.assertIn('EU_CU_DUPLICATE_MEMBERSHIP', codes(self.sds))
++
++    def test_multi_parent_cu_rejected(self):
++        self.sds['edges'].append(edge('H-MULTI', 'CONTAINS', 'PRODUCT-1', 'CU-FAB'))
++        self.assertIn('CU_MULTIPLE_PARENTS', codes(self.sds))
++
++    def test_containment_cycle_reuses_existing_guard(self):
++        self.sds['edges'].append(edge('H-CYCLE', 'CONTAINS', 'CU-FAB', 'CU-TOP'))
++        self.assertIn('CONTAINMENT_CYCLE', codes(self.sds))
++
++    def test_empty_cu_blocks_qualification_not_intent(self):
++        self.sds['edges'] = [e for e in self.sds['edges'] if e['id'] != 'H-4']
++        self.assertIn('CU_EMPTY', codes(self.sds, 'BLOCKER'))
++
++    def test_self_dependency_rejected(self):
++        self.sds['edges'].append(edge('D-SELF', 'DEPENDS_ON', 'EU-CSR', 'EU-CSR'))
++        self.assertIn('EU_CU_SELF_DEPENDENCY', codes(self.sds))
++
++    def test_unit_dependency_cycle_blocks_integration(self):
++        self.sds['edges'].append(edge('D-CYCLE', 'DEPENDS_ON', 'EU-CSR', 'EU-DP'))
++        self.assertIn('EU_CU_DEPENDENCY_CYCLE', codes(self.sds, 'BLOCKER'))
++
++    def test_no_approval_or_dispatch_created(self):
++        self.assertFalse(any(self.sds['authorizations'].values()))
++        self.assertNotIn('architecture_baseline', self.sds)
++        self.assertEqual(codes(self.sds), [])
++
++
++if __name__ == '__main__':
++    unittest.main()

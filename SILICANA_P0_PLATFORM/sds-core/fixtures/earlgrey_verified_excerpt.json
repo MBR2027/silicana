@@ -1,0 +1,40 @@
+{
+ "fixture_kind":"MANUALLY_TRANSCRIBED_UPSTREAM_EXCERPT_NOT_FULL_IMPORT",
+ "retrieved_utc_date":"2026-10-23",
+ "sources":[
+  {"id":"TOP","url":"https://raw.githubusercontent.com/lowRISC/opentitan/master/hw/top_earlgrey/data/top_earlgrey.hjson","identity":"BRANCH_MASTER_MUTABLE_UNPINNED","source_sha256":null},
+  {"id":"XBAR","url":"https://raw.githubusercontent.com/lowRISC/opentitan/master/hw/top_earlgrey/data/xbar_main.hjson","identity":"BRANCH_MASTER_MUTABLE_UNPINNED","source_sha256":null}
+ ],
+ "product":{"name":"OpenTitan Earl Grey 2","source":"TOP","line":5},
+ "power_domains":[{"name":"Aon","source":"TOP","line":14},{"name":"Main","source":"TOP","line":14}],
+ "clock_sources":[
+   {"name":"main","freq_hz":100000000,"source":"TOP","line":45},
+   {"name":"io","freq_hz":96000000,"source":"TOP","line":47},
+   {"name":"usb","freq_hz":48000000,"source":"TOP","line":49},
+   {"name":"aon","freq_hz":200000,"source":"TOP","line":51}
+ ],
+ "address_anchors":[
+   {"name":"uart0","address_space":"hart","base":"0x40000000","clock":"io_div4","reset":"lc_io_div4","source":"TOP","line":280},
+   {"name":"uart1","address_space":"hart","base":"0x40010000","clock":"io_div4","reset":"lc_io_div4","source":"TOP","line":296},
+   {"name":"uart2","address_space":"hart","base":"0x40020000","clock":"io_div4","reset":"lc_io_div4","source":"TOP","line":312},
+   {"name":"uart3","address_space":"hart","base":"0x40030000","clock":"io_div4","reset":"lc_io_div4","source":"TOP","line":328}
+ ],
+ "fabric":{"name":"xbar_main","source":"XBAR","line":3,
+   "endpoints":[
+    {"name":"rv_core_ibex.corei","role":"HOST","clock":"clk_main_i","reset":"rst_main_ni","source":"XBAR","line":25},
+    {"name":"rv_dm.sba","role":"HOST","clock":"clk_main_i","reset":"rst_main_ni","source":"XBAR","line":39},
+    {"name":"rom_ctrl.rom","role":"DEVICE","clock":"clk_main_i","reset":"rst_main_ni","source":"XBAR","line":61},
+    {"name":"rom_ctrl.regs","role":"DEVICE","clock":"clk_main_i","reset":"rst_main_ni","source":"XBAR","line":68},
+    {"name":"sram_ctrl_main.ram","role":"DEVICE","clock":"clk_main_i","reset":"rst_main_ni","source":"XBAR","line":230},
+    {"name":"peri","role":"DEVICE","clock":"clk_fixed_i","reset":"rst_fixed_ni","source":"XBAR","line":75}
+   ],
+   "selected_routes":[
+    {"host":"rv_core_ibex.corei","device":"rom_ctrl.rom","source":"XBAR","line":272},
+    {"host":"rv_core_ibex.corei","device":"sram_ctrl_main.ram","source":"XBAR","line":272},
+    {"host":"rv_dm.sba","device":"rom_ctrl.rom","source":"XBAR","line":288},
+    {"host":"rv_dm.sba","device":"rom_ctrl.regs","source":"XBAR","line":288},
+    {"host":"rv_dm.sba","device":"sram_ctrl_main.ram","source":"XBAR","line":288},
+    {"host":"rv_dm.sba","device":"peri","source":"XBAR","line":288}
+   ]
+ }
+}

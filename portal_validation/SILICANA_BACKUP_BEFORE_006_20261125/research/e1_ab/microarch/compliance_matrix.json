@@ -1,0 +1,20 @@
+{
+  "contract_digest": "see contract/slice_contract.json",
+  "selected": "OPT-A_REGISTERED_READ",
+  "rows": [
+    {"req": "fifo.depth_beats=32", "uarch": "OPT-A/B supported_depth_beats includes 32", "status": "SATISFIED"},
+    {"req": "fifo.bypass=false", "uarch": "combinational_s_to_m_path=false", "status": "SATISFIED"},
+    {"req": "fifo.ordering=FIFO", "uarch": "registered-read / FWFT preserve order", "status": "SATISFIED"},
+    {"req": "min_latency>=1", "uarch": "min_latency_empty_to_first_beat_cycles=1", "status": "SATISFIED"},
+    {"req": "stream 64/8 VRL", "uarch": "inherits decision_details.stream", "status": "SATISFIED"},
+    {"req": "sync active-low reset", "uarch": "reset clears; m_valid=0; s_ready=0", "status": "SATISFIED"},
+    {"req": "conservative_full", "uarch": "blocks push even with simultaneous pop", "status": "SATISFIED"},
+    {"req": "CSR map 5 regs pre-edge", "uarch": "same-cycle CSR; pre-edge observation", "status": "SATISFIED"},
+    {"req": "ID reset 0x534C0001", "uarch": "inherited from contract", "status": "SATISFIED"},
+    {"req": "V01-V10 property classes", "uarch": "verification_ids listed; test intents mapped", "status": "SATISFIED"},
+    {"req": "not L2/MAC/PHY", "uarch": "fixed one-to-one path only", "status": "SATISFIED"},
+    {"req": "implementation freedom", "uarch": "OPT-A vs OPT-B within allowed list", "status": "SATISFIED"}
+  ],
+  "OPT-B_tradeoffs": "FWFT may reduce steady-state bubbles; more complex m_data path; still min latency 1 and no bypass",
+  "generative_AI": "NOT_DEMONSTRATED — deterministic selection"
+}

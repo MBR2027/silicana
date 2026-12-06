@@ -1,0 +1,298 @@
+[
+  {
+    "test_id": "tests/test_v05_i1_3_adversarial.py::TestEvidenceRegistry::test_registered_evidence_accepted",
+    "source_lines": [
+      67,
+      76
+    ],
+    "old_assertions": [
+      "self.assertTrue(ok, reason)"
+    ],
+    "old_behavior": "Registered review evidence + legacy grant produces true scope authorization.",
+    "target_behavior": "Imported evidence/grant alone yields no current normative or execution authority; new independent review and delegated decision required.",
+    "mandating_decisions": [
+      "CA05",
+      "CA08"
+    ],
+    "workstreams": [
+      "W01"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i1.py::TestAuthorityGrants::test_grant_product_intent_with_review_evidence",
+    "source_lines": [
+      195,
+      208
+    ],
+    "old_assertions": [
+      "self.assertTrue(ok, reason)",
+      "self.assertTrue(out[\"authorizations\"][\"customer_approved\"])"
+    ],
+    "old_behavior": "Scope authorization true and customer_approved flag true.",
+    "target_behavior": "Legacy flag retained as historical projection only; no effective approval from caller claims or evidence registration; authorized independent spec review/publication required.",
+    "mandating_decisions": [
+      "CA05",
+      "CA06",
+      "CA08"
+    ],
+    "workstreams": [
+      "W01"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_1_schema.py::TestMaturityGating::test_advance_with_valid_authority",
+    "source_lines": [
+      83,
+      96
+    ],
+    "old_assertions": [
+      "self.assertEqual(out[\"maturity\"], \"PRODUCT_INTENT_BASELINE\")",
+      "self.assertEqual(issues, [])"
+    ],
+    "old_behavior": "Legacy grant and attached review permit PRODUCT_INTENT_BASELINE global maturity.",
+    "target_behavior": "Legacy label remains readable but cannot advance scoped maturity; separate valid review and publication decision required.",
+    "mandating_decisions": [
+      "CA06",
+      "CA08"
+    ],
+    "workstreams": [
+      "W01"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_1_schema.py::TestMaturityGating::test_advance_maturity_requires_gate",
+    "source_lines": [
+      74,
+      81
+    ],
+    "old_assertions": [
+      "self.assertEqual(out[\"maturity\"], \"INTEGRATION_CANDIDATE\")",
+      "self.assertRaises(AuthorityError)"
+    ],
+    "old_behavior": "EXPLORATION advances to INTEGRATION_CANDIDATE without gate; PRODUCT_INTENT_BASELINE raises.",
+    "target_behavior": "Legacy transition retained only in historical view; target scoped maturity transitions require defined scope and appropriate independent review/publication, not global labels.",
+    "mandating_decisions": [
+      "CA06"
+    ],
+    "workstreams": [
+      "W01"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_2_contracts.py::TestPositivePath::test_complete_scope_allows_implementation_grant",
+    "source_lines": [
+      193,
+      222
+    ],
+    "old_assertions": [
+      "self.assertTrue(ok, reason)"
+    ],
+    "old_behavior": "Legacy complete scope, evidence and CSR exclusion permit implementation grant (true).",
+    "target_behavior": "Same imported inputs insufficient for production grant: typed applicability, qualified IP, delegated authority and lease prerequisites required.",
+    "mandating_decisions": [
+      "CA03",
+      "CA04",
+      "CA05",
+      "CA07",
+      "CA08"
+    ],
+    "workstreams": [
+      "W02",
+      "W03",
+      "W04"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_2_2_integrated.py::TestIntegratedWaiverAndInterfaceGuards::test_authorized_ip_exclusion_does_not_require_magic_waived_string",
+    "source_lines": [
+      64,
+      83
+    ],
+    "old_assertions": [
+      "self.assertIn('ip_binding', [f.area for f in report.exclusions])"
+    ],
+    "old_behavior": "IP binding area appears in exclusions after intent grant and narrative justification.",
+    "target_behavior": "Narrative research waiver cannot exclude applicable IP qualification; exact FALSE applicability or separately valid waiver required; hard non-waivable requirements block.",
+    "mandating_decisions": [
+      "CA03",
+      "CA04",
+      "CA08"
+    ],
+    "workstreams": [
+      "W02",
+      "W03"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_slc003_canonical_units.py::CanonicalUnitValidation::test_unit_dependency_cycle_blocks_integration",
+    "source_lines": [
+      159,
+      161
+    ],
+    "old_assertions": [
+      "self.assertIn('EU_CU_DEPENDENCY_CYCLE', codes(self.sds, 'BLOCKER'))"
+    ],
+    "old_behavior": "EU_CU_DEPENDENCY_CYCLE blocker on engineering dependency cycle.",
+    "target_behavior": "Allow typed iterative engineering cycle structurally; unresolved convergence or assumption discharge blocks closure; containment and causal lease cycles remain forbidden.",
+    "mandating_decisions": [
+      "CA02",
+      "CA09",
+      "CA11"
+    ],
+    "workstreams": [
+      "W05",
+      "W06"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_3_1_dependency_integrity.py::TestDependencyIntegrity::test_unrelated_node_change_preserves_authorization",
+    "source_lines": [
+      46,
+      49
+    ],
+    "old_assertions": [
+      "self.assertTrue(is_scope_authorized(d, 'PRODUCT_INTENT', ['BLOCK:A'])[0])"
+    ],
+    "old_behavior": "Unrelated node change retains legacy PRODUCT_INTENT authorization true.",
+    "target_behavior": "Old pinned work may finish only on demonstrated independence and valid lease; no automatic acceptance for new effective revision.",
+    "mandating_decisions": [
+      "CA07",
+      "CA09"
+    ],
+    "workstreams": [
+      "W05"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_3_1_dependency_integrity.py::TestDependencyIntegrity::test_reverse_dependent_change_does_not_invalidate",
+    "source_lines": [
+      56,
+      63
+    ],
+    "old_assertions": [
+      "self.assertTrue(is_scope_authorized(d, 'PRODUCT_INTENT', ['BLOCK:A'])[0])"
+    ],
+    "old_behavior": "Reverse dependent change retains original scope authorization true.",
+    "target_behavior": "Retain historical grant; reviewed read sets must prove independence; new-revision acceptance requires explicit assessment.",
+    "mandating_decisions": [
+      "CA07",
+      "CA09"
+    ],
+    "workstreams": [
+      "W05"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_v05_i2_4_subsystem_proof.py::TestI24Subsystem::test_05_downstream_change_does_not_invalidate_upstream_authorization",
+    "source_lines": [
+      55,
+      60
+    ],
+    "old_assertions": [
+      "self.assertTrue(is_scope_authorized(d,'IMPLEMENTATION',SCOPES['A'])[0])",
+      "self.assertFalse(is_scope_authorized(d,'IMPLEMENTATION',SCOPES['B'])[0])",
+      "self.assertEqual(p['summary']['blocked_specification_scopes'],['B'])"
+    ],
+    "old_behavior": "A retains implementation authorization, B loses it, B is blocked.",
+    "target_behavior": "Preserve selective behavior for valid pinned leases, not historical grants as production authority; explicit current revision acceptance required.",
+    "mandating_decisions": [
+      "CA07",
+      "CA09"
+    ],
+    "workstreams": [
+      "W05"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_slc0032_unit_activity_leases.py::SLC0032Tests::test_downstream_acceptance_waits_for_upstream_acceptance",
+    "source_lines": [
+      195,
+      207
+    ],
+    "old_assertions": [
+      "self.assertEqual(g.accept(ib, independent_review_confirmed=True)['state'], 'ACCEPTED')",
+      "self.assertRaisesRegex(GovernorError, 'remains provisional')"
+    ],
+    "old_behavior": "After upstream simulated acceptance downstream accept with independent_review_confirmed=True gives ACCEPTED.",
+    "target_behavior": "Simulation unchanged; authoritative downstream acceptance requires independent principal, current dimension criteria and evidence-backed discharge of all provisional origins; boolean alone denied.",
+    "mandating_decisions": [
+      "CA07",
+      "CA08"
+    ],
+    "workstreams": [
+      "W04",
+      "W05"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_g1_governor_kernel.py::TestG1::test_provisional_then_review_then_simulated_acceptance",
+    "source_lines": [
+      37,
+      40
+    ],
+    "old_assertions": [
+      "self.assertEqual(g.accept('A',independent_review_confirmed=True)['state'],'ACCEPTED')",
+      "self.assertFalse(g.snapshot('A')['production_acceptance'])"
+    ],
+    "old_behavior": "Simulator boolean independent_review_confirmed gives ACCEPTED; production_acceptance false.",
+    "target_behavior": "Simulator unchanged; production equivalent denies boolean-only acceptance; requires independent immutable decision.",
+    "mandating_decisions": [
+      "CA05",
+      "CA08"
+    ],
+    "workstreams": [
+      "W04"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  },
+  {
+    "test_id": "tests/test_g11_sds_stage_contracts.py::G11Tests::test_governed_valid_lifecycle_simulation_only",
+    "source_lines": [
+      68,
+      79
+    ],
+    "old_assertions": [
+      "self.assertEqual(s['state'],'AUTHORIZED')",
+      "self.assertFalse(s['dispatch_authorized'])",
+      "self.assertEqual(g.accept_governed('A',review)['state'],'ACCEPTED')",
+      "self.assertFalse(g.snapshot('A')['production_acceptance'])",
+      "self.assertRaises(GovernorError)",
+      "self.assertRaises(GovernorError)"
+    ],
+    "old_behavior": "Governed simulator accepts review; production_acceptance remains false.",
+    "target_behavior": "Preserve simulation; production port requires transactional lease and independent actual authority, no implicit promotion.",
+    "mandating_decisions": [
+      "CA05",
+      "CA07",
+      "CA08"
+    ],
+    "workstreams": [
+      "W04"
+    ],
+    "historical_test": "UNCHANGED",
+    "target_test": "NEW_OR_ADAPTED_ONLY_AFTER_APPROVAL"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "assumptions_recorded": true,
+    "blocks_defined": true,
+    "format": true,
+    "fsm_described": true,
+    "golden_frame_vectors_match": false,
+    "open_questions_recorded": true,
+    "proposal_only": true,
+    "scope": true,
+    "traceability_complete": true,
+    "verification_plan_complete": true
+  },
+  "decision": "PENDING_INDEPENDENT_ENGINEERING_REVIEW",
+  "engineering_qualified": false,
+  "generated_design_simulated": false,
+  "mechanical_pass": false,
+  "note": "Frame vectors check declarative output against independent UART oracle, NOT the behavior of an executable proposed FSM/RTL. No behavioral simulation/formal proof or RTL comparison has run.",
+  "reference_rtl_compared": false
+}

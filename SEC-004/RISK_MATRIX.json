@@ -1,0 +1,188 @@
+[
+  {
+    "id": "M01",
+    "severity": "Critical",
+    "source_conflict": "`maturity.py:16-75` global implementation/release maturity violates CA06 normative separation",
+    "boundary": "Preserve legacy label as historical projection; introduce scoped specification maturity separately",
+    "legacy_acceptance_spec": "Implementation success cannot advance normative maturity",
+    "owner": "W01",
+    "checkpoint": "CP01",
+    "acceptance_refs": [
+      "AT-CA06-R01",
+      "AT-CA06-R02",
+      "AT-CA08-R01",
+      "AT-CA08-R02",
+      "AT-CA08-R03"
+    ]
+  },
+  {
+    "id": "M02",
+    "severity": "Critical",
+    "source_conflict": "`unified_sds.schema.json:210-260,338-343` co-locates authority flags, evidence registry and EVIDENCE with normative graph; `authority.py:438-450` replaces evidence by ID",
+    "boundary": "Split authoritative stores logically; legacy flags read-only derived projections; preserve prior bytes",
+    "legacy_acceptance_spec": "Same evidence ID cannot overwrite history; no direct flag grants",
+    "owner": "W01",
+    "checkpoint": "CP01",
+    "acceptance_refs": [
+      "AT-CA06-R01",
+      "AT-CA06-R02",
+      "AT-CA08-R01",
+      "AT-CA08-R02",
+      "AT-CA08-R03"
+    ]
+  },
+  {
+    "id": "M03",
+    "severity": "Critical",
+    "source_conflict": "`contract_completeness.py:128-141` BOUND/vendor/version shortcut conflicts with CA04-R02",
+    "boundary": "Separate nominated/bound/qualified; only current acceptance qualifies",
+    "legacy_acceptance_spec": "BOUND without qualification cannot pass",
+    "owner": "W03",
+    "checkpoint": "W03",
+    "acceptance_refs": [
+      "AT-CA04-R01",
+      "AT-CA04-R02",
+      "AT-CA10-R01",
+      "AT-CA10-R02"
+    ]
+  },
+  {
+    "id": "M04",
+    "severity": "Critical",
+    "source_conflict": "`governor_g1.py:47-104,217-231,400-421` simulation pins not actual TTL/fencing/independent authority",
+    "boundary": "Retain simulator as reference; introduce transactional runtime boundary",
+    "legacy_acceptance_spec": "Expired worker cannot commit; producer cannot self-accept",
+    "owner": "W04",
+    "checkpoint": "W04",
+    "acceptance_refs": [
+      "AT-CA05-R01",
+      "AT-CA05-R02",
+      "AT-CA07-R01",
+      "AT-CA07-R02",
+      "AT-CA07-R03"
+    ]
+  },
+  {
+    "id": "M05",
+    "severity": "High",
+    "source_conflict": "`contract_completeness.py:94-119` exclusion indexed by area after scope intersection; no non-waivable taxonomy",
+    "boundary": "Distinguish non-applicability from waiver, evaluate exact scope and policy",
+    "legacy_acceptance_spec": "Partial overlap does not exclude unrelated obligations",
+    "owner": "W02",
+    "checkpoint": "W02",
+    "acceptance_refs": [
+      "AT-CA01-R01",
+      "AT-CA01-R02",
+      "AT-CA03-R01",
+      "AT-CA11-R01",
+      "AT-CA11-R02"
+    ]
+  },
+  {
+    "id": "M06",
+    "severity": "High",
+    "source_conflict": "`engineering.py:67-126` whole-node/edge graph fingerprint omits explicit reviewed field reads and external artifacts as first-class dependencies",
+    "boundary": "Extend typed read graph, conservative unknown; migrate existing fingerprint as coarse fallback",
+    "legacy_acceptance_spec": "Missing dependency blocks reuse; external digest change requalifies",
+    "owner": "W05",
+    "checkpoint": "W05",
+    "acceptance_refs": [
+      "AT-CA09-R01",
+      "AT-CA09-R02",
+      "AT-CA09-R03",
+      "AT-CA09-R04"
+    ]
+  },
+  {
+    "id": "M07",
+    "severity": "High",
+    "source_conflict": "`engineering_units.py:342-371` dependency cycle is integration blocker; G1 exact runtime lease cycle forbidden (`governor_g1.py:256-267`)",
+    "boundary": "Keep runtime causal cycles forbidden; allow engineering iterative cycles with explicit convergence",
+    "legacy_acceptance_spec": "Cyclic design dependency permitted without circular proof",
+    "owner": "W05",
+    "checkpoint": "W05",
+    "acceptance_refs": [
+      "AT-CA09-R01",
+      "AT-CA09-R02",
+      "AT-CA09-R03",
+      "AT-CA09-R04"
+    ]
+  },
+  {
+    "id": "M08",
+    "severity": "High",
+    "source_conflict": "`unified_sds.py:170-181` INTENDED_FLOW limited to IP_INSTANCE endpoints",
+    "boundary": "Reconcile abstract intent vs physical connectivity without fake IP instances",
+    "legacy_acceptance_spec": "Abstract source-linked flow represented without implementation claim",
+    "owner": "W02",
+    "checkpoint": "W02",
+    "acceptance_refs": [
+      "AT-CA01-R01",
+      "AT-CA01-R02",
+      "AT-CA03-R01",
+      "AT-CA11-R01",
+      "AT-CA11-R02"
+    ]
+  },
+  {
+    "id": "M09",
+    "severity": "Critical",
+    "source_conflict": "`authority.py:192-227,278-297` gate evidence kinds and release projection insufficient for CA12 exact manifest/closure",
+    "boundary": "Separate release decision and comprehensive release predicate",
+    "legacy_acceptance_spec": "Clean component reports alone cannot release",
+    "owner": "W06",
+    "checkpoint": "W06",
+    "acceptance_refs": [
+      "AT-CA02-R01",
+      "AT-CA12-R01",
+      "AT-CA12-R02",
+      "AT-CA12-R03"
+    ]
+  },
+  {
+    "id": "M10",
+    "severity": "High",
+    "source_conflict": "`canonical_semantics.py:310-326` opt-in semantics; `obligation_completeness.py:128-185` static node-specific inventory",
+    "boundary": "Preserve checker functions; introduce governed applicability/extension registry and mandatory coverage",
+    "legacy_acceptance_spec": "Deleted mandatory semantic declaration cannot bypass gate",
+    "owner": "W02",
+    "checkpoint": "W02",
+    "acceptance_refs": [
+      "AT-CA01-R01",
+      "AT-CA01-R02",
+      "AT-CA03-R01",
+      "AT-CA11-R01",
+      "AT-CA11-R02"
+    ]
+  },
+  {
+    "id": "M11",
+    "severity": "High",
+    "source_conflict": "`authority.py:300-345` scope fingerprint permits historical grant validity across revisions; no explicit new-revision reuse assessment",
+    "boundary": "Distinguish pinned execution from new snapshot acceptance",
+    "legacy_acceptance_spec": "Unchanged work may finish but cannot imply new acceptance",
+    "owner": "W05",
+    "checkpoint": "W05",
+    "acceptance_refs": [
+      "AT-CA09-R01",
+      "AT-CA09-R02",
+      "AT-CA09-R03",
+      "AT-CA09-R04"
+    ]
+  },
+  {
+    "id": "M12",
+    "severity": "High",
+    "source_conflict": "`exact_integration.py:63-94` supplier metadata structural checks not actual rights/qualification; realization profiles absent",
+    "boundary": "Add realization profiles and independent qualification, reuse current structural validators",
+    "legacy_acceptance_spec": "Vendor qualification cannot imply product integration acceptance",
+    "owner": "W03",
+    "checkpoint": "W03",
+    "acceptance_refs": [
+      "AT-CA04-R01",
+      "AT-CA04-R02",
+      "AT-CA10-R01",
+      "AT-CA10-R02"
+    ]
+  }
+]

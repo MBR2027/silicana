@@ -1,0 +1,631 @@
+[
+  {
+    "id": "P01-IF-01",
+    "pilot": "P01",
+    "producer_roles": [
+      "D04"
+    ],
+    "consumer_roles": [
+      "D05"
+    ],
+    "type": "RequestIdentity",
+    "fields": {
+      "requester": "ID",
+      "address": "Address",
+      "attributes": "EnumSet"
+    },
+    "precondition_description": "identity authenticated; address view bound",
+    "guarantee_description": "translation input interpretable",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P01-IF-02",
+    "pilot": "P01",
+    "producer_roles": [
+      "D05"
+    ],
+    "consumer_roles": [
+      "D11"
+    ],
+    "type": "PermissionQuery",
+    "fields": {
+      "resolved_address": "Address",
+      "operation": "Enum",
+      "identity": "ID"
+    },
+    "precondition_description": "translation valid",
+    "guarantee_description": "authorization result defined",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P01-IF-03",
+    "pilot": "P01",
+    "producer_roles": [
+      "D11"
+    ],
+    "consumer_roles": [
+      "D05"
+    ],
+    "type": "PermissionResult",
+    "fields": {
+      "allowed": "Bool",
+      "fault": "Enum|null"
+    },
+    "precondition_description": "policy revision bound",
+    "guarantee_description": "denied write cannot modify protected data",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P01-IF-04",
+    "pilot": "P01",
+    "producer_roles": [
+      "D05"
+    ],
+    "consumer_roles": [
+      "D04"
+    ],
+    "type": "CoherentTransaction",
+    "fields": {
+      "line": "Address",
+      "order_tag": "ID",
+      "operation": "Enum"
+    },
+    "precondition_description": "permission true; coherence profile bound",
+    "guarantee_description": "response conforms to selected memory model",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P01-IF-05",
+    "pilot": "P01",
+    "producer_roles": [
+      "D05"
+    ],
+    "consumer_roles": [
+      "D25"
+    ],
+    "type": "Completion",
+    "fields": {
+      "status": "Enum",
+      "ordering_class": "Enum"
+    },
+    "precondition_description": "response contract bound",
+    "guarantee_description": "HSI observes defined fault/completion",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-01",
+    "pilot": "P02",
+    "producer_roles": [
+      "D15"
+    ],
+    "consumer_roles": [
+      "D10"
+    ],
+    "type": "OperatingEnvelope",
+    "fields": {
+      "voltage": "Quantity<V>",
+      "frequency": "Quantity<Hz>",
+      "corner": "ID"
+    },
+    "precondition_description": "qualified models available",
+    "guarantee_description": "approved V/f pairs only",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-02",
+    "pilot": "P02",
+    "producer_roles": [
+      "D10"
+    ],
+    "consumer_roles": [
+      "D08"
+    ],
+    "type": "RailReady",
+    "fields": {
+      "point": "ID",
+      "voltage_status": "Enum",
+      "epoch": "ID"
+    },
+    "precondition_description": "rail qualified at requested point",
+    "guarantee_description": "clock switch only after current rail status",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-03",
+    "pilot": "P02",
+    "producer_roles": [
+      "D07"
+    ],
+    "consumer_roles": [
+      "D08"
+    ],
+    "type": "PLLStatus",
+    "fields": {
+      "lock": "Bool",
+      "output_frequency": "Quantity<Hz>",
+      "mode": "ID"
+    },
+    "precondition_description": "reference/supply within vendor bounds",
+    "guarantee_description": "qualified lock semantics",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-04",
+    "pilot": "P02",
+    "producer_roles": [
+      "D08"
+    ],
+    "consumer_roles": [
+      "D09"
+    ],
+    "type": "ClockValid",
+    "fields": {
+      "valid": "Bool",
+      "point": "ID",
+      "epoch": "ID"
+    },
+    "precondition_description": "clock output qualified",
+    "guarantee_description": "release only when mode prerequisites met",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-05",
+    "pilot": "P02",
+    "producer_roles": [
+      "D09"
+    ],
+    "consumer_roles": [
+      "D10"
+    ],
+    "type": "ReleaseStatus",
+    "fields": {
+      "hold": "Bool",
+      "isolation": "Enum",
+      "epoch": "ID"
+    },
+    "precondition_description": "reset/isolation policy bound",
+    "guarantee_description": "state retained as required",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-06",
+    "pilot": "P02",
+    "producer_roles": [
+      "D10",
+      "D08"
+    ],
+    "consumer_roles": [
+      "D21"
+    ],
+    "type": "ModeConstraint",
+    "fields": {
+      "point": "ID",
+      "rail": "Quantity<V>",
+      "clock": "Quantity<Hz>",
+      "corner": "ID"
+    },
+    "precondition_description": "correlated mode and library views",
+    "guarantee_description": "timing/rail assessment scoped",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P02-IF-07",
+    "pilot": "P02",
+    "producer_roles": [
+      "D21"
+    ],
+    "consumer_roles": [
+      "D10"
+    ],
+    "type": "Feasibility",
+    "fields": {
+      "mode": "ID",
+      "verdict": "Enum",
+      "evidence": "Ref"
+    },
+    "precondition_description": "analysis inputs version matched",
+    "guarantee_description": "no operating point approval without accepted bounds",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P03-IF-01",
+    "pilot": "P03",
+    "producer_roles": [
+      "D04"
+    ],
+    "consumer_roles": [
+      "D12"
+    ],
+    "type": "RepairGeometry",
+    "fields": {
+      "macro_revision": "ID",
+      "spare_geometry": "TypeRef",
+      "encoding": "TypeRef"
+    },
+    "precondition_description": "vendor repair model qualified",
+    "guarantee_description": "allocation respects geometry",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P03-IF-02",
+    "pilot": "P03",
+    "producer_roles": [
+      "D12"
+    ],
+    "consumer_roles": [
+      "D11"
+    ],
+    "type": "RepairMap",
+    "fields": {
+      "macro": "ID",
+      "repair_bits": "BitVector",
+      "region": "ID"
+    },
+    "precondition_description": "allocation valid and region bound",
+    "guarantee_description": "no out-of-scope programming",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P03-IF-03",
+    "pilot": "P03",
+    "producer_roles": [
+      "D11"
+    ],
+    "consumer_roles": [
+      "D12"
+    ],
+    "type": "ProgrammingStatus",
+    "fields": {
+      "region": "ID",
+      "authorization": "Ref",
+      "readback": "BitVector"
+    },
+    "precondition_description": "manufacturing authority; lifecycle policy",
+    "guarantee_description": "readback matches authorized data",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P03-IF-04",
+    "pilot": "P03",
+    "producer_roles": [
+      "D12"
+    ],
+    "consumer_roles": [
+      "D04"
+    ],
+    "type": "RepairLoad",
+    "fields": {
+      "macro": "ID",
+      "encoding": "TypeRef",
+      "repair_bits": "BitVector"
+    },
+    "precondition_description": "boot/load protocol bound",
+    "guarantee_description": "remap matches accepted allocation",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P03-IF-05",
+    "pilot": "P03",
+    "producer_roles": [
+      "D12"
+    ],
+    "consumer_roles": [
+      "D22"
+    ],
+    "type": "ResidualFaultEvidence",
+    "fields": {
+      "fault_model": "ID",
+      "coverage": "Quantity<ratio>",
+      "residual": "TypeRef"
+    },
+    "precondition_description": "fault scope and method bound",
+    "guarantee_description": "residual risk independently assessed",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-01",
+    "pilot": "P04",
+    "producer_roles": [
+      "D15"
+    ],
+    "consumer_roles": [
+      "D14"
+    ],
+    "type": "ProcessEligibility",
+    "fields": {
+      "process": "ID",
+      "view_manifest": "Digest",
+      "corners": "IDSet"
+    },
+    "precondition_description": "authorized PDK and license",
+    "guarantee_description": "matching eligible views",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-02",
+    "pilot": "P04",
+    "producer_roles": [
+      "D14"
+    ],
+    "consumer_roles": [
+      "D07",
+      "D06"
+    ],
+    "type": "IPViews",
+    "fields": {
+      "ip_revision": "ID",
+      "model_manifest": "Digest",
+      "boundary_type": "TypeRef"
+    },
+    "precondition_description": "rights and vendor integration requirements bound",
+    "guarantee_description": "qualified PHY/controller contract",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-03",
+    "pilot": "P04",
+    "producer_roles": [
+      "D07"
+    ],
+    "consumer_roles": [
+      "D13"
+    ],
+    "type": "LaneBoundary",
+    "fields": {
+      "lane": "ID",
+      "electrical_plane": "ID",
+      "clock_profile": "ID"
+    },
+    "precondition_description": "PHY model and limits bound",
+    "guarantee_description": "pad compatibility",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-04",
+    "pilot": "P04",
+    "producer_roles": [
+      "D13"
+    ],
+    "consumer_roles": [
+      "D16"
+    ],
+    "type": "BumpMapping",
+    "fields": {
+      "lane": "ID",
+      "bump": "ID",
+      "polarity": "Enum",
+      "plane": "ID"
+    },
+    "precondition_description": "pad/bump view consistency",
+    "guarantee_description": "logical/physical mapping preserved",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-05",
+    "pilot": "P04",
+    "producer_roles": [
+      "D16"
+    ],
+    "consumer_roles": [
+      "D21"
+    ],
+    "type": "ChannelModel",
+    "fields": {
+      "model_digest": "Digest",
+      "planes": "IDPair",
+      "mode": "ID"
+    },
+    "precondition_description": "package/board boundary bound",
+    "guarantee_description": "channel analysis uses correct planes",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-06",
+    "pilot": "P04",
+    "producer_roles": [
+      "D21"
+    ],
+    "consumer_roles": [
+      "D07",
+      "D06"
+    ],
+    "type": "MarginAssessment",
+    "fields": {
+      "mode": "ID",
+      "metric": "Quantity",
+      "limit_ref": "Ref",
+      "verdict": "Enum"
+    },
+    "precondition_description": "authorized budget and model",
+    "guarantee_description": "margin within bound criterion",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  },
+  {
+    "id": "P04-IF-07",
+    "pilot": "P04",
+    "producer_roles": [
+      "D13",
+      "D16"
+    ],
+    "consumer_roles": [
+      "D22"
+    ],
+    "type": "ProtectionEvidence",
+    "fields": {
+      "scope": "ID",
+      "stress_model": "Digest",
+      "evidence": "Ref"
+    },
+    "precondition_description": "protection assumptions bound",
+    "guarantee_description": "independent reliability disposition",
+    "predicate_binding": "UNBOUND",
+    "status": "PROPOSED",
+    "source": "SEC-001A/PILOTS.md",
+    "af": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ]
+  }
+]

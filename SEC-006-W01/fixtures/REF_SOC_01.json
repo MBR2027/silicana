@@ -1,0 +1,5796 @@
+{
+  "fixture_id": "REF-SOC-01",
+  "revision": 0,
+  "format": "SEC005_FIXTURE_INTERCHANGE_REV0",
+  "classification": "SYNTHETIC_NORMATIVE_CANDIDATE_NOT_APPROVED",
+  "notes": [
+    "Abstract metamodel-aligned interchange subset; unresolved references use explicit UNBOUND placeholders, not qualified registry entries.",
+    "No executable schema conformance or full contract satisfiability claim.",
+    "All scope maturity projections INTAKE; no effective snapshot or authority."
+  ],
+  "baseline": {
+    "metamodel_sha256": "8c0236ff711910149a105ded9c32f9379298a26655d96268f77c2b1366b573b4",
+    "requirements_sha256": "23289d77dd446859d667bf6211e9373a1a9642c80e850fe9fa735339c5a39a10",
+    "workstream_plan_sha256": "435ef072ad9e6fbf9b8908d8731a1376afa1712a745fad8f16bf1e03b9acdf5a",
+    "founder_migration_decisions": "MD01\u2013MD08, S01\u2013S03 approved in conversation"
+  },
+  "plane_a": {
+    "scopes": [
+      {
+        "id": "SOC",
+        "revision": 1,
+        "parent": null,
+        "kind": "PRODUCT",
+        "domain_ids": [
+          "D01",
+          "D02"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "A",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "SUBSYSTEM",
+        "domain_ids": [
+          "D03",
+          "D04",
+          "D05",
+          "D11"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "B",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "SUBSYSTEM",
+        "domain_ids": [
+          "D08",
+          "D09",
+          "D10"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "C",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "SUBSYSTEM",
+        "domain_ids": [
+          "D06",
+          "D14",
+          "D16"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "CPU",
+        "revision": 1,
+        "parent": {
+          "id": "A",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D03"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "FAB",
+        "revision": 1,
+        "parent": {
+          "id": "A",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D05"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "SRAM",
+        "revision": 1,
+        "parent": {
+          "id": "A",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D04"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "EFUSE",
+        "revision": 1,
+        "parent": {
+          "id": "A",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D11"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "SEC",
+        "revision": 1,
+        "parent": {
+          "id": "A",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D11"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "PLL",
+        "revision": 1,
+        "parent": {
+          "id": "B",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D08"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "PWR",
+        "revision": 1,
+        "parent": {
+          "id": "B",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D10"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "CELLS",
+        "revision": 1,
+        "parent": {
+          "id": "B",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D15"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "PCIE",
+        "revision": 1,
+        "parent": {
+          "id": "C",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "HBM",
+        "revision": 1,
+        "parent": {
+          "id": "C",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D04"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "STACK",
+        "revision": 1,
+        "parent": {
+          "id": "C",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D16"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "PKG",
+        "revision": 1,
+        "parent": {
+          "id": "C",
+          "revision": 1
+        },
+        "kind": "EU",
+        "domain_ids": [
+          "D16"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-01",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-02",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-03",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-04",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-05",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-06",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-07",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-08",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-09",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-10",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-11",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-12",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-13",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-14",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-15",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-16",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      },
+      {
+        "id": "S-IF-17",
+        "revision": 1,
+        "parent": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "kind": "INTERFACE",
+        "domain_ids": [
+          "D06"
+        ],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "membership": []
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-CPU",
+        "revision": 1,
+        "scope": {
+          "id": "CPU",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Two coherent compute agents with private caches shall participate in a shared coherence domain.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-CPU",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-compute",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-FAB",
+        "revision": 1,
+        "scope": {
+          "id": "FAB",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Preserve coherent memory semantics for the two agents and shared memory; bridge noncoherent IO through a controlled boundary.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-FAB",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-interconnect",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-SRAM",
+        "revision": 1,
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Shared SRAM subsystem shall support ECC, MBIST and repair; macro qualification is separate.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SRAM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-memory",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-EFUSE",
+        "revision": 1,
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Fuse controller shall restrict programming and readback and provide repair and boot data under authorized modes.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-EFUSE",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-security",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-SEC",
+        "revision": 1,
+        "scope": {
+          "id": "SEC",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Root of trust shall gate boot and protected register access; key material shall not be exposed to ordinary IO.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SEC",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-security",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-PLL",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "PLL shall provide qualified clocks and lock indication to clock/reset control.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PLL",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-clock",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-PWR",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Power controller shall sequence isolation, clock changes, voltage changes and reset for DVFS.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PWR",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-power",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-CELLS",
+        "revision": 1,
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Foundation cells shall provide qualified level shifting, isolation and retention where applicable.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-CELLS",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-technology",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-PCIE",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "PCIe hard IP including SerDes shall connect host transactions to a noncoherent controlled fabric port.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PCIE",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-io",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-HBM",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "HBM controller and PHY shall expose shared external memory to the fabric and interface with one memory stack.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-HBM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-memory",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-STACK",
+        "revision": 1,
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "One HBM stack shall meet qualified controller/PHY and package interface conditions.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-STACK",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-memory",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-PKG",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "External package/interposer design shall integrate logic die and HBM stack with qualified electrical and thermal constraints.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PKG",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "owner-package",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      },
+      {
+        "id": "REQ-SOC",
+        "revision": 1,
+        "scope": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "source": {
+          "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+          "revision": "REV0",
+          "authority": "FIXTURE_INTENT_ONLY",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "intent": "Demonstrate coherent shared-memory operation, protected boot, safe power transitions and integrated PCIe/HBM operation under qualified conditions.",
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SYSTEM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "owner": "system-integrator",
+        "priority": "MANDATORY",
+        "acceptance_method": null,
+        "evaluation": "BLOCKED"
+      }
+    ],
+    "contracts": [
+      {
+        "id": "CT-CPU",
+        "revision": 1,
+        "scope": {
+          "id": "CPU",
+          "revision": 1
+        },
+        "parties": [
+          "owner-compute",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-CPU",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-CPU",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-01",
+            "revision": 1
+          },
+          {
+            "id": "IF-12",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-CPU",
+            "revision": 1
+          }
+        ],
+        "realization": "REUSE",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-CPU",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-REUSE",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-FAB",
+        "revision": 1,
+        "scope": {
+          "id": "FAB",
+          "revision": 1
+        },
+        "parties": [
+          "owner-interconnect",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-FAB",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-FAB",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-01",
+            "revision": 1
+          },
+          {
+            "id": "IF-02",
+            "revision": 1
+          },
+          {
+            "id": "IF-03",
+            "revision": 1
+          },
+          {
+            "id": "IF-07",
+            "revision": 1
+          },
+          {
+            "id": "IF-08",
+            "revision": 1
+          },
+          {
+            "id": "IF-13",
+            "revision": 1
+          },
+          {
+            "id": "IF-15",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-FAB",
+            "revision": 1
+          }
+        ],
+        "realization": "NEW",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-FAB",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-NEW",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-SRAM",
+        "revision": 1,
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "parties": [
+          "owner-memory",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-SRAM",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-SRAM",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-02",
+            "revision": 1
+          },
+          {
+            "id": "IF-10",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-SRAM",
+            "revision": 1
+          }
+        ],
+        "realization": "REUSE",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-SRAM",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-REUSE",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-EFUSE",
+        "revision": 1,
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "parties": [
+          "owner-security",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-EFUSE",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-EFUSE",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-09",
+            "revision": 1
+          },
+          {
+            "id": "IF-10",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-EFUSE",
+            "revision": 1
+          }
+        ],
+        "realization": "NEW",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-EFUSE",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-NEW",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-SEC",
+        "revision": 1,
+        "scope": {
+          "id": "SEC",
+          "revision": 1
+        },
+        "parties": [
+          "owner-security",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-SEC",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-SEC",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-08",
+            "revision": 1
+          },
+          {
+            "id": "IF-09",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-SEC",
+            "revision": 1
+          }
+        ],
+        "realization": "NEW",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-SEC",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-NEW",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-PLL",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "parties": [
+          "owner-clock",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-PLL",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-PLL",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-11",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-PLL",
+            "revision": 1
+          }
+        ],
+        "realization": "VENDOR",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-PLL",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-VENDOR",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-PWR",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "parties": [
+          "owner-power",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-PWR",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-PWR",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-11",
+            "revision": 1
+          },
+          {
+            "id": "IF-12",
+            "revision": 1
+          },
+          {
+            "id": "IF-13",
+            "revision": 1
+          },
+          {
+            "id": "IF-14",
+            "revision": 1
+          },
+          {
+            "id": "IF-16",
+            "revision": 1
+          },
+          {
+            "id": "IF-17",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-PWR",
+            "revision": 1
+          }
+        ],
+        "realization": "NEW",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-PWR",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-NEW",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-CELLS",
+        "revision": 1,
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "parties": [
+          "owner-technology",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-CELLS",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-CELLS",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-14",
+            "revision": 1
+          },
+          {
+            "id": "IF-15",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-CELLS",
+            "revision": 1
+          }
+        ],
+        "realization": "FOUNDRY",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-CELLS",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-FOUNDRY",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-PCIE",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "parties": [
+          "owner-io",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-PCIE",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-PCIE",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-07",
+            "revision": 1
+          },
+          {
+            "id": "IF-17",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-PCIE",
+            "revision": 1
+          }
+        ],
+        "realization": "VENDOR",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-PCIE",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-VENDOR",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-HBM",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "parties": [
+          "owner-memory",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-HBM",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-HBM",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-03",
+            "revision": 1
+          },
+          {
+            "id": "IF-04",
+            "revision": 1
+          },
+          {
+            "id": "IF-05",
+            "revision": 1
+          },
+          {
+            "id": "IF-16",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-HBM",
+            "revision": 1
+          }
+        ],
+        "realization": "VENDOR",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-HBM",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-VENDOR",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-STACK",
+        "revision": 1,
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "parties": [
+          "owner-memory",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-STACK",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-STACK",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-04",
+            "revision": 1
+          },
+          {
+            "id": "IF-06",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-STACK",
+            "revision": 1
+          }
+        ],
+        "realization": "VENDOR",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-STACK",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-VENDOR",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-PKG",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "parties": [
+          "owner-package",
+          "system-integrator"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-PKG",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-PKG",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [
+          {
+            "id": "IF-05",
+            "revision": 1
+          },
+          {
+            "id": "IF-06",
+            "revision": 1
+          }
+        ],
+        "obligations": [
+          {
+            "id": "OB-PKG",
+            "revision": 1
+          }
+        ],
+        "realization": "EXTERNAL",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-PKG",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-EXTERNAL",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "CT-SOC",
+        "revision": 1,
+        "scope": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "parties": [
+          "system-integrator",
+          "product-owner"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-SOC",
+            "revision": 1
+          }
+        ],
+        "assumptions": [],
+        "guarantees": [
+          {
+            "kind": "registered_rule",
+            "rule": {
+              "id": "RULE-SYSTEM",
+              "version": "UNBOUND",
+              "qualification": "UNQUALIFIED"
+            },
+            "operands": []
+          }
+        ],
+        "ports": [],
+        "obligations": [
+          {
+            "id": "OB-SOC",
+            "revision": 1
+          }
+        ],
+        "realization": "NEW",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "extensions": [],
+        "realization_decision": {
+          "id": "DEC-SOC",
+          "revision": 1
+        },
+        "realization_profile": {
+          "id": "PROFILE-NEW",
+          "version": "UNBOUND"
+        },
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-CPU",
+        "revision": 1,
+        "contract": {
+          "id": "CT-CPU",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-CPU",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-compute",
+        "acceptor": "independent-compute",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "CPU",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-FAB",
+        "revision": 1,
+        "contract": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-FAB",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-interconnect",
+        "acceptor": "independent-interconnect",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "FAB",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-SRAM",
+        "revision": 1,
+        "contract": {
+          "id": "CT-SRAM",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SRAM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-memory",
+        "acceptor": "independent-memory",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-EFUSE",
+        "revision": 1,
+        "contract": {
+          "id": "CT-EFUSE",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-EFUSE",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-security",
+        "acceptor": "independent-security",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-SEC",
+        "revision": 1,
+        "contract": {
+          "id": "CT-SEC",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SEC",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-security",
+        "acceptor": "independent-security",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "SEC",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-PLL",
+        "revision": 1,
+        "contract": {
+          "id": "CT-PLL",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PLL",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-clock",
+        "acceptor": "independent-clock",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-PWR",
+        "revision": 1,
+        "contract": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PWR",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-power",
+        "acceptor": "independent-power",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-CELLS",
+        "revision": 1,
+        "contract": {
+          "id": "CT-CELLS",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-CELLS",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-technology",
+        "acceptor": "independent-technology",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-PCIE",
+        "revision": 1,
+        "contract": {
+          "id": "CT-PCIE",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PCIE",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-io",
+        "acceptor": "independent-io",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-HBM",
+        "revision": 1,
+        "contract": {
+          "id": "CT-HBM",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-HBM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-memory",
+        "acceptor": "independent-memory",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-STACK",
+        "revision": 1,
+        "contract": {
+          "id": "CT-STACK",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-STACK",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-memory",
+        "acceptor": "independent-memory",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-PKG",
+        "revision": 1,
+        "contract": {
+          "id": "CT-PKG",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-PKG",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "owner-package",
+        "acceptor": "independent-package",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "OB-SOC",
+        "revision": 1,
+        "contract": {
+          "id": "CT-SOC",
+          "revision": 1
+        },
+        "predicate": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SYSTEM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "responsible": "system-integrator",
+        "acceptor": "independent-system",
+        "evidence_requirements": [],
+        "activity_refs": [],
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "scope": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "priority": "MANDATORY",
+        "waivability": "UNKNOWN",
+        "contributors": [],
+        "acceptance_criterion_status": "UNBOUND",
+        "status": "BLOCKED"
+      }
+    ],
+    "decisions": [
+      {
+        "id": "DEC-CPU",
+        "revision": 1,
+        "scope": {
+          "id": "CPU",
+          "revision": 1
+        },
+        "selected": "REUSE",
+        "alternatives": [
+          "REUSE"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-CPU",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-FAB",
+        "revision": 1,
+        "scope": {
+          "id": "FAB",
+          "revision": 1
+        },
+        "selected": "NEW",
+        "alternatives": [
+          "NEW"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-FAB",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-SRAM",
+        "revision": 1,
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "selected": "REUSE",
+        "alternatives": [
+          "REUSE"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-SRAM",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-EFUSE",
+        "revision": 1,
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "selected": "NEW",
+        "alternatives": [
+          "NEW"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-EFUSE",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-SEC",
+        "revision": 1,
+        "scope": {
+          "id": "SEC",
+          "revision": 1
+        },
+        "selected": "NEW",
+        "alternatives": [
+          "NEW"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-SEC",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-PLL",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "selected": "VENDOR",
+        "alternatives": [
+          "VENDOR"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-PLL",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-PWR",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "selected": "NEW",
+        "alternatives": [
+          "NEW"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-PWR",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-CELLS",
+        "revision": 1,
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "selected": "FOUNDRY",
+        "alternatives": [
+          "FOUNDRY"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-CELLS",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-PCIE",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "selected": "VENDOR",
+        "alternatives": [
+          "VENDOR"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-PCIE",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-HBM",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "selected": "VENDOR",
+        "alternatives": [
+          "VENDOR"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-HBM",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-STACK",
+        "revision": 1,
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "selected": "VENDOR",
+        "alternatives": [
+          "VENDOR"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-STACK",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-PKG",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "selected": "EXTERNAL",
+        "alternatives": [
+          "EXTERNAL"
+        ],
+        "rationale": "Single fixture realization allocation; no supplier selection or qualification.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-PKG",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      },
+      {
+        "id": "DEC-SOC",
+        "revision": 1,
+        "scope": {
+          "id": "SOC",
+          "revision": 1
+        },
+        "selected": "NEW",
+        "alternatives": [
+          "NEW"
+        ],
+        "rationale": "New product integration using child realization allocations.",
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "authority": "fixture-design-only",
+        "affected_fields": [
+          {
+            "record": {
+              "id": "CT-SOC",
+              "revision": 1
+            },
+            "path": "/realization",
+            "type": "Realization"
+          }
+        ],
+        "waiver_terms": null
+      }
+    ],
+    "interfaces": [
+      {
+        "id": "IF-01",
+        "revision": 1,
+        "producer": {
+          "id": "CT-CPU",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "intent": "coherent request/response",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-01",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-01",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-01",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-01",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-01",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-02",
+        "revision": 1,
+        "producer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-SRAM",
+          "revision": 1
+        },
+        "intent": "memory request/response",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-02",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-02",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-02",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-02",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-02",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-03",
+        "revision": 1,
+        "producer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-HBM",
+          "revision": 1
+        },
+        "intent": "memory request/response",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-03",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-03",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-03",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-03",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-03",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-04",
+        "revision": 1,
+        "producer": {
+          "id": "CT-HBM",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-STACK",
+          "revision": 1
+        },
+        "intent": "HBM electrical interface via package",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-04",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-04",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-04",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-04",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-04",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-05",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PKG",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-HBM",
+          "revision": 1
+        },
+        "intent": "PHY package constraints",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-05",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-05",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-05",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-05",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-05",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-06",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PKG",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-STACK",
+          "revision": 1
+        },
+        "intent": "stack package constraints",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-06",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-06",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-06",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-06",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-06",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-07",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PCIE",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "intent": "noncoherent host transactions",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-07",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-07",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-07",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-07",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-07",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-08",
+        "revision": 1,
+        "producer": {
+          "id": "CT-SEC",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "intent": "access policy",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-08",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-08",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-08",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-08",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-08",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-09",
+        "revision": 1,
+        "producer": {
+          "id": "CT-EFUSE",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-SEC",
+          "revision": 1
+        },
+        "intent": "boot configuration",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-09",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-09",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-09",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-09",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-09",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-10",
+        "revision": 1,
+        "producer": {
+          "id": "CT-EFUSE",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-SRAM",
+          "revision": 1
+        },
+        "intent": "repair data",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-10",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-10",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-10",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-10",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-10",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-11",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PLL",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "intent": "clock and lock",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-11",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-11",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-11",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-11",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-11",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-12",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-CPU",
+          "revision": 1
+        },
+        "intent": "clock/reset/power state",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-12",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-12",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-12",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-12",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-12",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-13",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "intent": "clock/reset/power state",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-13",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-13",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-13",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-13",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-13",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-14",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-CELLS",
+          "revision": 1
+        },
+        "intent": "isolation/retention controls",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-14",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-14",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-14",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-14",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-14",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-15",
+        "revision": 1,
+        "producer": {
+          "id": "CT-CELLS",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-FAB",
+          "revision": 1
+        },
+        "intent": "domain crossing constraints",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-15",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-15",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-15",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-15",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-15",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-16",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-HBM",
+          "revision": 1
+        },
+        "intent": "power/reset sequencing",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-16",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-16",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-16",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-16",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-16",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "IF-17",
+        "revision": 1,
+        "producer": {
+          "id": "CT-PWR",
+          "revision": 1
+        },
+        "consumer": {
+          "id": "CT-PCIE",
+          "revision": 1
+        },
+        "intent": "power/reset sequencing",
+        "payload_schema": {
+          "id": "PAYLOAD-IF-17",
+          "version": "UNBOUND"
+        },
+        "units": {},
+        "precondition": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "PRE-IF-17",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "guarantee": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "GUAR-IF-17",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "protocol": null,
+        "scope": {
+          "id": "S-IF-17",
+          "revision": 1
+        },
+        "applicability": {
+          "kind": "literal",
+          "value": true
+        },
+        "source_refs": [
+          {
+            "locator": "SEC-005 founder directive and REF-SOC-01 fixture design",
+            "revision": "REV0",
+            "authority": "FIXTURE_INTENT_ONLY",
+            "qualification": "NOT_QUALIFIED"
+          }
+        ],
+        "temporal_semantics": {
+          "id": "TIMING-IF-17",
+          "version": "UNBOUND"
+        },
+        "reference_plane": null,
+        "context": "ALL_APPLICABLE_MODES",
+        "status": "BLOCKED"
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "DEP-01",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-CPU",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-01",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-02",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-FAB",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-02",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-03",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-FAB",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-03",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-04",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-HBM",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-04",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-05",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PKG",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-05",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-06",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PKG",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-06",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-07",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PCIE",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-07",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-08",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-SEC",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-08",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-09",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-EFUSE",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-09",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-10",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-EFUSE",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-10",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-11",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PLL",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-11",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-12",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PWR",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-12",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-13",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PWR",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-13",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-14",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PWR",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-14",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-15",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-CELLS",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-15",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-16",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PWR",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-16",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "DEP-17",
+        "revision": 1,
+        "producer": {
+          "record": {
+            "id": "CT-PWR",
+            "revision": 1
+          },
+          "path": "/guarantees",
+          "type": "Set<Predicate>"
+        },
+        "consumer": {
+          "record": {
+            "id": "IF-17",
+            "revision": 1
+          },
+          "path": "/precondition",
+          "type": "Predicate"
+        },
+        "kind": "INTERFACE",
+        "condition": {
+          "kind": "literal",
+          "value": true
+        },
+        "required_maturity": "BASELINED",
+        "invalidation": {
+          "id": "RULE-IMPACT",
+          "version": "UNBOUND"
+        },
+        "owner": "system-integrator",
+        "context": "ALL_APPLICABLE_MODES",
+        "read_set_review": null,
+        "status": "UNKNOWN"
+      }
+    ],
+    "bindings": [
+      {
+        "id": "BIND-CPU-cache_coherence_profile",
+        "revision": 1,
+        "scope": {
+          "id": "CPU",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "CPU",
+            "revision": 1
+          },
+          "name": "cache_coherence_profile",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for cache_coherence_profile",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-CPU",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-SRAM-macro_geometry",
+        "revision": 1,
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "SRAM",
+            "revision": 1
+          },
+          "name": "macro_geometry",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for macro_geometry",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-SRAM",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "bit",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-SRAM-ecc_repair_limits",
+        "revision": 1,
+        "scope": {
+          "id": "SRAM",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "SRAM",
+            "revision": 1
+          },
+          "name": "ecc_repair_limits",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for ecc_repair_limits",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-SRAM",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-EFUSE-program_voltage",
+        "revision": 1,
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "EFUSE",
+            "revision": 1
+          },
+          "name": "program_voltage",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for program_voltage",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-EFUSE",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "V",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-EFUSE-program_cycles",
+        "revision": 1,
+        "scope": {
+          "id": "EFUSE",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "EFUSE",
+            "revision": 1
+          },
+          "name": "program_cycles",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for program_cycles",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-EFUSE",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "count",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PLL-reference_frequency",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PLL",
+            "revision": 1
+          },
+          "name": "reference_frequency",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for reference_frequency",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PLL",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "Hz",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PLL-jitter_limit",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PLL",
+            "revision": 1
+          },
+          "name": "jitter_limit",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for jitter_limit",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PLL",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PLL-lock_time",
+        "revision": 1,
+        "scope": {
+          "id": "PLL",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PLL",
+            "revision": 1
+          },
+          "name": "lock_time",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for lock_time",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PLL",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PWR-core_voltage",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PWR",
+            "revision": 1
+          },
+          "name": "core_voltage",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for core_voltage",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PWR",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "V",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PWR-io_voltage",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PWR",
+            "revision": 1
+          },
+          "name": "io_voltage",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for io_voltage",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PWR",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "V",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PWR-dvfs_operating_points",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PWR",
+            "revision": 1
+          },
+          "name": "dvfs_operating_points",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for dvfs_operating_points",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PWR",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PWR-transition_timing",
+        "revision": 1,
+        "scope": {
+          "id": "PWR",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PWR",
+            "revision": 1
+          },
+          "name": "transition_timing",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for transition_timing",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PWR",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-CELLS-pdk_revision",
+        "revision": 1,
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "CELLS",
+            "revision": 1
+          },
+          "name": "pdk_revision",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for pdk_revision",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-CELLS",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-CELLS-crossing_voltage_limits",
+        "revision": 1,
+        "scope": {
+          "id": "CELLS",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "CELLS",
+            "revision": 1
+          },
+          "name": "crossing_voltage_limits",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for crossing_voltage_limits",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-CELLS",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "V",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PCIE-generation_lane_configuration",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PCIE",
+            "revision": 1
+          },
+          "name": "generation_lane_configuration",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for generation_lane_configuration",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PCIE",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PCIE-serdes_rate",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PCIE",
+            "revision": 1
+          },
+          "name": "serdes_rate",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for serdes_rate",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PCIE",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "bit/s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PCIE-channel_loss_limit",
+        "revision": 1,
+        "scope": {
+          "id": "PCIE",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PCIE",
+            "revision": 1
+          },
+          "name": "channel_loss_limit",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for channel_loss_limit",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PCIE",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "dB",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-HBM-generation_channel_configuration",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "HBM",
+            "revision": 1
+          },
+          "name": "generation_channel_configuration",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for generation_channel_configuration",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-HBM",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-HBM-phy_timing",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "HBM",
+            "revision": 1
+          },
+          "name": "phy_timing",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for phy_timing",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-HBM",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-HBM-bandwidth",
+        "revision": 1,
+        "scope": {
+          "id": "HBM",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "HBM",
+            "revision": 1
+          },
+          "name": "bandwidth",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for bandwidth",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-HBM",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "bit/s",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-STACK-capacity",
+        "revision": 1,
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "STACK",
+            "revision": 1
+          },
+          "name": "capacity",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for capacity",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-STACK",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "byte",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-STACK-thermal_limit",
+        "revision": 1,
+        "scope": {
+          "id": "STACK",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "STACK",
+            "revision": 1
+          },
+          "name": "thermal_limit",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for thermal_limit",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-STACK",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "degC",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PKG-interposer_design_rules",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PKG",
+            "revision": 1
+          },
+          "name": "interposer_design_rules",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for interposer_design_rules",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PKG",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PKG-channel_constraints",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PKG",
+            "revision": 1
+          },
+          "name": "channel_constraints",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for channel_constraints",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PKG",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": null,
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      },
+      {
+        "id": "BIND-PKG-thermal_budget",
+        "revision": 1,
+        "scope": {
+          "id": "PKG",
+          "revision": 1
+        },
+        "parameter": {
+          "scope": {
+            "id": "PKG",
+            "revision": 1
+          },
+          "name": "thermal_budget",
+          "field_ref_status": "UNBOUND"
+        },
+        "value": "UNBOUND",
+        "source": {
+          "locator": "Required qualified supplier/foundry/package or product source for thermal_budget",
+          "revision": "UNBOUND",
+          "content_digest": "UNBOUND",
+          "authority": "UNBOUND",
+          "access_rights": "UNKNOWN"
+        },
+        "conditions": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "CONDITIONS-PKG",
+            "version": "UNBOUND"
+          },
+          "operands": []
+        },
+        "qualification": null,
+        "unit": "W",
+        "source_revision": "UNBOUND",
+        "qualification_acceptance": null,
+        "qualification_status": "UNBOUND",
+        "context": "ALL_APPLICABLE_MODES",
+        "applicability": "UNKNOWN",
+        "status": "BLOCKED"
+      }
+    ],
+    "allocations": [
+      {
+        "id": "ALLOC-SOC",
+        "revision": 1,
+        "parent": {
+          "id": "REQ-SOC",
+          "revision": 1
+        },
+        "children": [
+          {
+            "id": "OB-CPU",
+            "revision": 1
+          },
+          {
+            "id": "OB-FAB",
+            "revision": 1
+          },
+          {
+            "id": "OB-SRAM",
+            "revision": 1
+          },
+          {
+            "id": "OB-EFUSE",
+            "revision": 1
+          },
+          {
+            "id": "OB-SEC",
+            "revision": 1
+          },
+          {
+            "id": "OB-PLL",
+            "revision": 1
+          },
+          {
+            "id": "OB-PWR",
+            "revision": 1
+          },
+          {
+            "id": "OB-CELLS",
+            "revision": 1
+          },
+          {
+            "id": "OB-PCIE",
+            "revision": 1
+          },
+          {
+            "id": "OB-HBM",
+            "revision": 1
+          },
+          {
+            "id": "OB-STACK",
+            "revision": 1
+          },
+          {
+            "id": "OB-PKG",
+            "revision": 1
+          }
+        ],
+        "composition": "ASSUME_GUARANTEE",
+        "rule": {
+          "id": "RULE-SYSTEM",
+          "version": "UNBOUND"
+        },
+        "residual": {
+          "kind": "registered_rule",
+          "rule": {
+            "id": "RULE-SYSTEM",
+            "version": "UNBOUND",
+            "qualification": "UNQUALIFIED"
+          },
+          "operands": []
+        },
+        "owner": "system-integrator",
+        "residual_obligations": [
+          {
+            "id": "OB-SOC",
+            "revision": 1
+          }
+        ],
+        "composition_evidence": [],
+        "assumption_discharge": [],
+        "status": "BLOCKED"
+      }
+    ],
+    "modes": [
+      "RESET_BOOT",
+      "RUN",
+      "DVFS_TRANSITION",
+      "TEST_REPAIR"
+    ],
+    "power_domains": [
+      {
+        "id": "CORE",
+        "members": [
+          "CPU",
+          "FAB",
+          "SRAM"
+        ],
+        "voltage": "UNBOUND"
+      },
+      {
+        "id": "AON",
+        "members": [
+          "PWR",
+          "SEC",
+          "EFUSE"
+        ],
+        "voltage": "UNBOUND"
+      },
+      {
+        "id": "IO",
+        "members": [
+          "PCIE",
+          "HBM",
+          "PLL"
+        ],
+        "voltage": "UNBOUND"
+      }
+    ],
+    "physical_context": {
+      "logic_die": [
+        "CPU",
+        "FAB",
+        "SRAM",
+        "EFUSE",
+        "SEC",
+        "PLL",
+        "PWR",
+        "CELLS",
+        "PCIE",
+        "HBM"
+      ],
+      "external_memory": [
+        "STACK"
+      ],
+      "package": "PKG"
+    },
+    "maturity_projection": {
+      "SOC": "INTAKE",
+      "A": "INTAKE",
+      "B": "INTAKE",
+      "C": "INTAKE",
+      "CPU": "INTAKE",
+      "FAB": "INTAKE",
+      "SRAM": "INTAKE",
+      "EFUSE": "INTAKE",
+      "SEC": "INTAKE",
+      "PLL": "INTAKE",
+      "PWR": "INTAKE",
+      "CELLS": "INTAKE",
+      "PCIE": "INTAKE",
+      "HBM": "INTAKE",
+      "STACK": "INTAKE",
+      "PKG": "INTAKE",
+      "S-IF-01": "INTAKE",
+      "S-IF-02": "INTAKE",
+      "S-IF-03": "INTAKE",
+      "S-IF-04": "INTAKE",
+      "S-IF-05": "INTAKE",
+      "S-IF-06": "INTAKE",
+      "S-IF-07": "INTAKE",
+      "S-IF-08": "INTAKE",
+      "S-IF-09": "INTAKE",
+      "S-IF-10": "INTAKE",
+      "S-IF-11": "INTAKE",
+      "S-IF-12": "INTAKE",
+      "S-IF-13": "INTAKE",
+      "S-IF-14": "INTAKE",
+      "S-IF-15": "INTAKE",
+      "S-IF-16": "INTAKE",
+      "S-IF-17": "INTAKE"
+    },
+    "effective_snapshot": null,
+    "role_assignments": []
+  },
+  "plane_b": {
+    "leases": [],
+    "execution_events": [],
+    "dispatch_enabled": false
+  },
+  "plane_c": {
+    "artifacts": [],
+    "evidence": [],
+    "assessments": [],
+    "acceptances": [],
+    "release_decisions": [],
+    "release_enabled": false
+  },
+  "cp01_test_inputs": {
+    "scope_x": "A",
+    "scope_y": "C",
+    "test_principals": {
+      "proposer": "test-proposer",
+      "reviewer": "test-reviewer",
+      "publisher": "test-publisher",
+      "producer": "test-producer",
+      "acceptor": "test-acceptor"
+    },
+    "test_authority": "NOT_GRANTED; bootstrap only in SEC-006 isolated harness",
+    "scope_x_review_projection": "W01 structural definition only; never qualifies mandatory hardware obligations",
+    "historical_base": {
+      "archive": "SILICANA_CORE_V1_A01_STAGE1_BLIND_BENCHMARK_2026-11-30(1).zip",
+      "member": "sds_v1_work/sds-core/fixtures/I25_SYNTHETIC_CONTRACT_PROFILE_NOT_ENGINEERING_EVIDENCE.json",
+      "sha256": "7085652fe30d683bb42b59a9034e9902628f562fd0539dbd3334c3ebf57c5401"
+    },
+    "legacy_negative_case": "Create isolated copy of historical base and set positive legacy approval flags and RELEASE_CANDIDATE for adversarial import; preserve original archive; not historical fact."
+  }
+}

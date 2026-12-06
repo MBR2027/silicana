@@ -1,0 +1,154 @@
+SCHEMA_V1_CREATED
+{
+  "authority": "NO_AUTHORITY_GRANTED",
+  "failure": "API_422:{\"detail\":\"STAGE1_FIELDS_INVALID\"}",
+  "generative_ai_demonstrated": false,
+  "model": "qwen2.5-coder:3b",
+  "outcome": "FAIL_OR_INCONCLUSIVE",
+  "paid_api_calls": 0,
+  "parent_engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+  "parent_file_sha256": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7",
+  "provider": "ollama_local",
+  "qualified": false,
+  "report_path": "evidence/g5_trials/g5_64877bc6-a0cc-46eb-b04a-b6d837a295b4.json",
+  "session_id": "64877bc6-a0cc-46eb-b04a-b6d837a295b4",
+  "stages": [
+    {
+      "candidate": {
+        "authority": "NO_AUTHORITY_GRANTED",
+        "constraints": [
+          "Do not alter normative product contracts.",
+          "Raise a CONTRACT_DEFECT when inputs conflict.",
+          "Output JSON only with requested keys.",
+          "Do not claim verification, RTL, or authorization."
+        ],
+        "contract_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+        "json_fields": [
+          "architecture",
+          "fifo_depth_beats",
+          "bypass",
+          "minimum_output_latency_cycles",
+          "ordering",
+          "rationale",
+          "assumptions",
+          "alternatives",
+          "evidence_plan"
+        ],
+        "normative": {
+          "clock_reset": {
+            "cdc": false,
+            "clocks": 1,
+            "during_reset": {
+              "counters_cleared": true,
+              "fifo_cleared": true,
+              "m_valid": 0,
+              "no_transfers": true,
+              "s_ready": 0
+            },
+            "edge": "posedge",
+            "first_cycle_after_release": "s_ready may assert if empty and enable=1",
+            "mid_packet_reset": "discards queued data; restart requires new complete packet",
+            "reset": "synchronous_active_low",
+            "reset_polarity": "active_low",
+            "reset_synchronism": "synchronous"
+          },
+          "csr": {
+            "observation_edge": "pre_edge",
+            "registers": [
+              {
+                "access": "RO",
+                "behavior": "static slice ID; writes -> error",
+                "name": "ID",
+                "offset": 0,
+                "reset": 1397489665,
+                "reset_encoding": "uint32",
+                "width": 32
+              },
+              {
+                "access": "RW",
+                "behavior": "bit0=enable ingress; reserved bits write->error; disable blocks new input, allows drain; takes effect next cycle",
+                "name": "CONTROL",
+                "offset": 4,
+                "reset": 0,
+                "reset_encoding": "uint32",
+                "width": 32
+              },
+              {
+                "access": "RO",
+                "behavior": "bits[5:0]=occupancy 0..32; bit8=full; bit9=empty; pre-edge snapshot; writes->error",
+                "name": "STATUS",
+                "offset": 8,
+                "reset": 0,
+                "reset_encoding": "uint32",
+                "width": 32
+              },
+              {
+                "access": "RO",
+                "behavior": "increment on s_valid&&s_ready; saturate 0xFFFFFFFF; no software clear",
+                "name": "RX_BEATS",
+                "offset": 12,
+                "reset": 0,
+                "reset_encoding": "uint32",
+                "width": 32
+              },
+              {
+                "access": "RO",
+                "behavior": "increment on m_valid&&m_ready&&m_last; saturate; no software clear",
+                "name": "TX_PACKETS",
+                "offset": 16,
+                "reset": 0,
+                "reset_encoding": "uint32",
+                "width": 32
+              }
+            ],
+            "response": "same_cycle",
+            "transport": "simple_single_cycle_not_axi",
+            "unmapped_or_misaligned": "csr_error=1, read 0, write no effect"
+          },
+          "fifo": {
+            "bypass": false,
+            "conservative_full": true,
+            "depth_beats": 32,
+            "entry_type": "beat",
+            "max_beats_in_per_cycle": 1,
+            "max_beats_out_per_cycle": 1,
+            "minimum_output_latency_cycles": 1,
+            "occupancy_max": 32,
+            "occupancy_min": 0,
+            "ordering": "FIFO",
+            "overflow": "BACKPRESSURE",
+            "packet_atomicity": false,
+            "simultaneous_push_pop": "allowed when not full and not empty; conservative_full blocks push even if pop same cycle",
+            "underflow": "m_valid=0 when empty"
+          },
+          "stream_rules": {
+            "data_width": 64,
+            "illegal_source": "assert_not_repair",
+            "keep_width": 8,
+            "last_keep_legal": [
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255
+            ],
+            "no_empty_packets": true,
+            "nonlast_keep": 255,
+            "stall_stability": true,
+            "transfer": "posedge_valid_and_ready"
+          }
+        },
+        "task": "Propose a bounded ingress FIFO microarchitecture with alternatives and an evidence plan."
+      },
+      "model_output_sha256": "bd6a2388e7961e62ae1f6d43dae72ed1e1ce21b67b8442a829c32eb5db822b3e",
+      "origin": "ACTUAL_LOCAL_MODEL_OUTPUT_UNREVIEWED",
+      "prompt_digest": "9bd55f5b8707733381491007f301f9d9dfd4d8e774282131c1e48ef83bb20ece",
+      "raw_evidence_file": "g5_64877bc6-a0cc-46eb-b04a-b6d837a295b4_buffering_raw.json",
+      "stage": "BUFFERING",
+      "validation": "PENDING"
+    }
+  ]
+}

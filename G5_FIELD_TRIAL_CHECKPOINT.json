@@ -1,0 +1,12 @@
+{
+  "gate": "G5 field execution readiness",
+  "date": "2026-11-14",
+  "canonical_sds_tests": "311/311 PASS",
+  "studio_api_tests": "29/29 PASS",
+  "local_model_probe": "BLOCKED_NO_LOCAL_MODEL",
+  "fail_closed_launcher": "PASS",
+  "actual_inference": "NOT_EXECUTED",
+  "model_learning": "NOT_DEMONSTRATED",
+  "authority": "NO_AUTHORITY_GRANTED",
+  "reference_parent_sha256": "6304789a0263af04118153f9ea8cc3d09eb0948b83e7ff4a8ca22ccaeedc40f7"
+}

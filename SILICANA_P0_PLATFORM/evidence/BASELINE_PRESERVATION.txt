@@ -1,0 +1,1 @@
+PASS: sds-core/src, tests, fixtures and SW1_PARENT.json byte-for-byte unchanged vs G0 working foundation.

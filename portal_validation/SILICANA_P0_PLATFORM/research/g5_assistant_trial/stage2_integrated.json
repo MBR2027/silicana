@@ -1,0 +1,33 @@
+{
+  "upstream_candidate_sha256": "4192e9e74ffd850b46054235f85f3d5d15351b0ec4eb585dabbd8a03bbd7f69e",
+  "status_occupancy_source": "fifo_occupancy_pre_edge",
+  "rx_beats_event": "s_valid_and_s_ready",
+  "tx_packets_event": "m_valid_and_m_ready_and_m_last",
+  "reset_behavior": "sync_active_low_clear",
+  "interaction_rationale": "Expose STATUS as a pre-rising-edge snapshot of the FIFO occupancy of stage1, with full = (occupancy==32) and empty = (occupancy==0). Count an input beat only on accepted source handshake; count an output packet only when the transmitted beat also asserts last. Saturate counters at 0xFFFFFFFF. CONTROL.enable changes on a valid CSR write become effective for input admission starting the following cycle. Reuse stage1 conservation and reset rules; do not infer register-read internal cycles from CSR semantics.",
+  "dependencies": [
+    "FIFO_OCCUPANCY",
+    "FIFO_RESET",
+    "FIFO_CONSERVATIVE_FULL",
+    "STREAM_TRANSFER_HANDSHAKE",
+    "REGISTERED_READ_OUTPUT_VALID"
+  ],
+  "conflicts": [
+    "Potential ambiguity: pre-edge CSR observation means status read and occupancy update at one rising edge use old occupancy; check against single-cycle CSR timing",
+    "Potential implementation hazard: registered output staging could diverge from storage occupancy unless an explicit queue state invariant covers output register",
+    "Pending: independent semantics for invalid source keep/last must be clarified before RTL"
+  ],
+  "requalification_plan": [
+    "On buffering topology change, recheck STATUS occupancy encoding, empty/full flags, and pre-edge CSR read timing",
+    "On FIFO reset or output staging change, rerun RX_BEATS/TX_PACKETS exactly-once and mid-packet reset tests",
+    "If FIFO depth changes under a future authorized contract revision, requalify occupancy bit width and full comparison",
+    "If enable timing changes, requalify source handshake and drain while disabled"
+  ],
+  "evidence_plan": [
+    "Directed CSR read simultaneous with push, pop, and push+pop to confirm pre-edge observation",
+    "Verify RO write errors, CONTROL reserved-bit write errors, misaligned and unmapped address behavior",
+    "Verify saturation of RX_BEATS and TX_PACKETS without wrap, including simultaneous traffic",
+    "Verify reset clears FIFO, counters, and CONTROL.enable with no transfers while reset is asserted",
+    "Check egress packet count increments only for m_valid && m_ready && m_last"
+  ]
+}

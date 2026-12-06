@@ -1,0 +1,524 @@
+[
+  {
+    "id": "D01",
+    "name": "Product definition and system requirements",
+    "classification": "Governance/enabling",
+    "owner": "Product architect",
+    "inputs": "Use cases, customer scope, PPA/cost targets",
+    "entities": "Product, workload, operating envelope",
+    "obligations": [
+      "OBL-01-01",
+      "OBL-01-02",
+      "OBL-01-03"
+    ],
+    "dependencies": [
+      "DEP-001",
+      "DEP-002"
+    ],
+    "gate": "GATE-01"
+  },
+  {
+    "id": "D02",
+    "name": "System architecture and partitioning",
+    "classification": "Horizontal",
+    "owner": "SoC architect",
+    "inputs": "Product targets, IP options",
+    "entities": "Subsystems, interfaces, budgets",
+    "obligations": [
+      "OBL-02-01",
+      "OBL-02-02",
+      "OBL-02-03"
+    ],
+    "dependencies": [
+      "DEP-001",
+      "DEP-003",
+      "DEP-004"
+    ],
+    "gate": "GATE-02"
+  },
+  {
+    "id": "D03",
+    "name": "Compute and processing",
+    "classification": "Vertical",
+    "owner": "Compute architect",
+    "inputs": "Workloads, ISA, performance",
+    "entities": "CPU, GPU, NPU, DSP, accelerators",
+    "obligations": [
+      "OBL-03-01",
+      "OBL-03-02",
+      "OBL-03-03"
+    ],
+    "dependencies": [
+      "DEP-003",
+      "DEP-005"
+    ],
+    "gate": "GATE-03"
+  },
+  {
+    "id": "D04",
+    "name": "Memory architecture and hierarchy",
+    "classification": "Vertical",
+    "owner": "Memory architect",
+    "inputs": "Capacity, workload, reliability",
+    "entities": "SRAM, ROM, cache, DDR, HBM, controllers, PHY",
+    "obligations": [
+      "OBL-04-01",
+      "OBL-04-02",
+      "OBL-04-03",
+      "OBL-04-04"
+    ],
+    "dependencies": [
+      "DEP-004",
+      "DEP-006",
+      "DEP-013"
+    ],
+    "gate": "GATE-04"
+  },
+  {
+    "id": "D05",
+    "name": "Interconnect, coherency and address management",
+    "classification": "Vertical",
+    "owner": "Interconnect architect",
+    "inputs": "Traffic, memory views, security",
+    "entities": "NoC, AXI/CHI, address spaces, MMU/IOMMU",
+    "obligations": [
+      "OBL-05-01",
+      "OBL-05-02",
+      "OBL-05-03"
+    ],
+    "dependencies": [
+      "DEP-005",
+      "DEP-006",
+      "DEP-007"
+    ],
+    "gate": "GATE-05"
+  },
+  {
+    "id": "D06",
+    "name": "Interfaces and communication protocols",
+    "classification": "Vertical",
+    "owner": "Interface architect",
+    "inputs": "External connectivity, protocol choices",
+    "entities": "PCIe, UCIe, CXL, Ethernet, SerDes, PHY",
+    "obligations": [
+      "OBL-06-01",
+      "OBL-06-02",
+      "OBL-06-03"
+    ],
+    "dependencies": [
+      "DEP-024",
+      "DEP-025"
+    ],
+    "gate": "GATE-06"
+  },
+  {
+    "id": "D07",
+    "name": "Analog, mixed-signal and RF",
+    "classification": "Vertical",
+    "owner": "AMS lead",
+    "inputs": "Signal ranges, noise, process models",
+    "entities": "ADC, DAC, PLL, LDO, RF, references",
+    "obligations": [
+      "OBL-07-01",
+      "OBL-07-02",
+      "OBL-07-03"
+    ],
+    "dependencies": [
+      "DEP-048",
+      "DEP-049"
+    ],
+    "gate": "GATE-07"
+  },
+  {
+    "id": "D08",
+    "name": "Clock generation and distribution",
+    "classification": "Horizontal",
+    "owner": "Clock architect",
+    "inputs": "Frequency targets, references, modes",
+    "entities": "PLL, DLL, mux, divider, gate, clock domain",
+    "obligations": [
+      "OBL-08-01",
+      "OBL-08-02",
+      "OBL-08-03"
+    ],
+    "dependencies": [
+      "DEP-014",
+      "DEP-015",
+      "DEP-016",
+      "DEP-023",
+      "DEP-024"
+    ],
+    "gate": "GATE-08"
+  },
+  {
+    "id": "D09",
+    "name": "Reset, boot and initialization",
+    "classification": "Horizontal",
+    "owner": "Reset/boot architect",
+    "inputs": "Power states, firmware, clocks",
+    "entities": "Reset domains, POR, watchdog, sequencer",
+    "obligations": [
+      "OBL-09-01",
+      "OBL-09-02",
+      "OBL-09-03"
+    ],
+    "dependencies": [
+      "DEP-009",
+      "DEP-010",
+      "DEP-017"
+    ],
+    "gate": "GATE-09"
+  },
+  {
+    "id": "D10",
+    "name": "Power architecture and management",
+    "classification": "Horizontal",
+    "owner": "Low-power architect",
+    "inputs": "Voltage libraries, modes, power targets",
+    "entities": "Rails, voltage domains, power islands, switches, isolation, retention",
+    "obligations": [
+      "OBL-10-01",
+      "OBL-10-02",
+      "OBL-10-03",
+      "OBL-10-04"
+    ],
+    "dependencies": [
+      "DEP-018",
+      "DEP-020",
+      "DEP-021",
+      "DEP-022",
+      "DEP-023"
+    ],
+    "gate": "GATE-10"
+  },
+  {
+    "id": "D11",
+    "name": "Security and hardware trust",
+    "classification": "Horizontal",
+    "owner": "Security architect",
+    "inputs": "Threat model, lifecycle, assets",
+    "entities": "Root of trust, eFuse, OTP, crypto, firewall, TRNG",
+    "obligations": [
+      "OBL-11-01",
+      "OBL-11-02",
+      "OBL-11-03",
+      "OBL-11-04"
+    ],
+    "dependencies": [
+      "DEP-010",
+      "DEP-011",
+      "DEP-012",
+      "DEP-046"
+    ],
+    "gate": "GATE-11"
+  },
+  {
+    "id": "D12",
+    "name": "DFT and production test",
+    "classification": "Horizontal",
+    "owner": "DFT lead",
+    "inputs": "Yield/test goals, memory inventory, clocks",
+    "entities": "Scan, compression, ATPG, MBIST, BISR, TAP, IJTAG, OCC",
+    "obligations": [
+      "OBL-12-01",
+      "OBL-12-02",
+      "OBL-12-03",
+      "OBL-12-04"
+    ],
+    "dependencies": [
+      "DEP-011",
+      "DEP-012",
+      "DEP-013",
+      "DEP-014",
+      "DEP-041"
+    ],
+    "gate": "GATE-12"
+  },
+  {
+    "id": "D13",
+    "name": "I/O, pads, pins and ESD",
+    "classification": "Horizontal",
+    "owner": "I/O lead",
+    "inputs": "Board interface, voltage, package",
+    "entities": "Pads, pins, bump, ESD clamps, mux",
+    "obligations": [
+      "OBL-13-01",
+      "OBL-13-02",
+      "OBL-13-03"
+    ],
+    "dependencies": [
+      "DEP-020",
+      "DEP-027",
+      "DEP-028",
+      "DEP-029",
+      "DEP-045"
+    ],
+    "gate": "GATE-13"
+  },
+  {
+    "id": "D14",
+    "name": "IP selection, procurement and qualification",
+    "classification": "Governance/enabling",
+    "owner": "IP lead",
+    "inputs": "Architecture, PDK, sourcing options",
+    "entities": "IP instance, version, license, models",
+    "obligations": [
+      "OBL-14-01",
+      "OBL-14-02",
+      "OBL-14-03"
+    ],
+    "dependencies": [
+      "DEP-002",
+      "DEP-031",
+      "DEP-032"
+    ],
+    "gate": "GATE-14"
+  },
+  {
+    "id": "D15",
+    "name": "Technology, foundry and PDK",
+    "classification": "Governance/enabling",
+    "owner": "Technology lead",
+    "inputs": "Cost, performance, foundry options",
+    "entities": "PDK, libraries, corners, decks, devices",
+    "obligations": [
+      "OBL-15-01",
+      "OBL-15-02",
+      "OBL-15-03"
+    ],
+    "dependencies": [
+      "DEP-018",
+      "DEP-019",
+      "DEP-028",
+      "DEP-033"
+    ],
+    "gate": "GATE-15"
+  },
+  {
+    "id": "D16",
+    "name": "Die, chiplet and package architecture",
+    "classification": "Horizontal",
+    "owner": "Package architect",
+    "inputs": "Die partition, thermal, bandwidth",
+    "entities": "Die, chiplet, interposer, substrate, bumps",
+    "obligations": [
+      "OBL-16-01",
+      "OBL-16-02",
+      "OBL-16-03"
+    ],
+    "dependencies": [
+      "DEP-025",
+      "DEP-026",
+      "DEP-027",
+      "DEP-030"
+    ],
+    "gate": "GATE-16"
+  },
+  {
+    "id": "D17",
+    "name": "Microarchitecture and RTL",
+    "classification": "Lifecycle",
+    "owner": "Design lead",
+    "inputs": "Accepted scoped contracts, IP interfaces",
+    "entities": "State machines, pipelines, RTL modules",
+    "obligations": [
+      "OBL-17-01",
+      "OBL-17-02",
+      "OBL-17-03"
+    ],
+    "dependencies": [
+      "DEP-008",
+      "DEP-031",
+      "DEP-034",
+      "DEP-035",
+      "DEP-048"
+    ],
+    "gate": "GATE-17"
+  },
+  {
+    "id": "D18",
+    "name": "Design verification and emulation",
+    "classification": "Lifecycle",
+    "owner": "DV lead",
+    "inputs": "Requirements, models, risk",
+    "entities": "Testbench, assertions, coverage, emulator",
+    "obligations": [
+      "OBL-18-01",
+      "OBL-18-02",
+      "OBL-18-03"
+    ],
+    "dependencies": [
+      "DEP-016",
+      "DEP-017",
+      "DEP-035",
+      "DEP-040",
+      "DEP-047",
+      "DEP-049"
+    ],
+    "gate": "GATE-18"
+  },
+  {
+    "id": "D19",
+    "name": "Synthesis and implementation constraints",
+    "classification": "Lifecycle",
+    "owner": "Synthesis lead",
+    "inputs": "RTL, clocks, libraries, UPF",
+    "entities": "Netlist, SDC, exceptions",
+    "obligations": [
+      "OBL-19-01",
+      "OBL-19-02",
+      "OBL-19-03"
+    ],
+    "dependencies": [
+      "DEP-015",
+      "DEP-021",
+      "DEP-033",
+      "DEP-034",
+      "DEP-036"
+    ],
+    "gate": "GATE-19"
+  },
+  {
+    "id": "D20",
+    "name": "Physical design and integration",
+    "classification": "Lifecycle",
+    "owner": "PD lead",
+    "inputs": "Netlist, macros, package, constraints",
+    "entities": "Floorplan, PDN, placement, CTS, routing",
+    "obligations": [
+      "OBL-20-01",
+      "OBL-20-02",
+      "OBL-20-03"
+    ],
+    "dependencies": [
+      "DEP-022",
+      "DEP-032",
+      "DEP-036",
+      "DEP-037",
+      "DEP-038",
+      "DEP-039",
+      "DEP-042"
+    ],
+    "gate": "GATE-20"
+  },
+  {
+    "id": "D21",
+    "name": "Timing, power and signal integrity",
+    "classification": "Horizontal",
+    "owner": "Signoff analysis lead",
+    "inputs": "PVT, activity, extraction, channel models",
+    "entities": "Timing paths, power budgets, parasitics",
+    "obligations": [
+      "OBL-21-01",
+      "OBL-21-02",
+      "OBL-21-03"
+    ],
+    "dependencies": [
+      "DEP-019",
+      "DEP-026",
+      "DEP-037",
+      "DEP-038",
+      "DEP-039",
+      "DEP-043"
+    ],
+    "gate": "GATE-21"
+  },
+  {
+    "id": "D22",
+    "name": "Reliability, safety and manufacturability",
+    "classification": "Horizontal",
+    "owner": "Reliability/safety lead",
+    "inputs": "Mission profile, application, foundry limits",
+    "entities": "Failure modes, safety mechanisms, aging",
+    "obligations": [
+      "OBL-22-01",
+      "OBL-22-02",
+      "OBL-22-03"
+    ],
+    "dependencies": [
+      "DEP-029",
+      "DEP-030",
+      "DEP-044"
+    ],
+    "gate": "GATE-22"
+  },
+  {
+    "id": "D23",
+    "name": "Signoff and tapeout",
+    "classification": "Lifecycle",
+    "owner": "Tapeout authority",
+    "inputs": "Approved design, foundry release rules",
+    "entities": "GDS/OASIS, reports, waivers, manifest",
+    "obligations": [
+      "OBL-23-01",
+      "OBL-23-02",
+      "OBL-23-03"
+    ],
+    "dependencies": [
+      "DEP-040",
+      "DEP-041",
+      "DEP-042",
+      "DEP-043",
+      "DEP-044",
+      "DEP-050",
+      "DEP-051"
+    ],
+    "gate": "GATE-23"
+  },
+  {
+    "id": "D24",
+    "name": "Engineering governance and change management",
+    "classification": "Governance/enabling",
+    "owner": "Engineering authority",
+    "inputs": "Scope, owners, versions",
+    "entities": "Decisions, evidence, dependencies, gates",
+    "obligations": [
+      "OBL-24-01",
+      "OBL-24-02",
+      "OBL-24-03"
+    ],
+    "dependencies": [
+      "DEP-050"
+    ],
+    "gate": "GATE-24"
+  },
+  {
+    "id": "D25",
+    "name": "Firmware and hardware-software interface contracts",
+    "classification": "Horizontal",
+    "owner": "HSI lead",
+    "inputs": "Boot requirements, register ownership",
+    "entities": "CSR, interrupts, memory map, ROM, firmware ABI",
+    "obligations": [
+      "OBL-25-01",
+      "OBL-25-02",
+      "OBL-25-03"
+    ],
+    "dependencies": [
+      "DEP-007",
+      "DEP-008",
+      "DEP-009"
+    ],
+    "gate": "GATE-25"
+  },
+  {
+    "id": "D26",
+    "name": "Silicon bring-up, characterization and post-silicon observability",
+    "classification": "Lifecycle",
+    "owner": "Bring-up lead",
+    "inputs": "Debug, package, security, test",
+    "entities": "Trace, monitors, debug ports, characterization hooks",
+    "obligations": [
+      "OBL-26-01",
+      "OBL-26-02",
+      "OBL-26-03"
+    ],
+    "dependencies": [
+      "DEP-045",
+      "DEP-046",
+      "DEP-047",
+      "DEP-051"
+    ],
+    "gate": "GATE-26"
+  }
+]

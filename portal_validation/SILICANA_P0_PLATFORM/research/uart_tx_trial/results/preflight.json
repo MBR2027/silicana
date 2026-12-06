@@ -1,0 +1,65 @@
+{
+  "eu_elaboration_blockers": [],
+  "eu_implementation_completeness": true,
+  "global_sds_blockers": [
+    {
+      "code": "SOURCE_NOT_PINNED",
+      "detail": "Full upstream revision and file bytes not pinned",
+      "severity": "BLOCKER",
+      "where": "OT-THEORY"
+    },
+    {
+      "code": "SOURCE_NOT_PINNED",
+      "detail": "Full upstream revision and file bytes not pinned",
+      "severity": "BLOCKER",
+      "where": "OT-INTERFACES"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "topology_complete"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "pins_complete"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "address_map_complete"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "csr_complete"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "clock_reset_complete"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "detail": "Explicitly unverified engineering coverage",
+      "severity": "BLOCKER",
+      "where": "ip_qualification_complete"
+    },
+    {
+      "code": "CUSTOMER_BASELINE_ABSENT",
+      "detail": "No customer product authorization in public source demo",
+      "severity": "BLOCKER",
+      "where": "intake"
+    }
+  ],
+  "negative_control_incomplete_eu_rejected": true,
+  "note": "Global source-pin/coverage/customer-authority blockers are intentionally retained. EU-level positive/negative checks permit a research proposal only, never production dispatch or signoff.",
+  "production_implementation_authorized": false,
+  "research_only_preflight_pass": true,
+  "schema_errors": []
+}

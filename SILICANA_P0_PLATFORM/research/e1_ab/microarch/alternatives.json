@@ -1,0 +1,68 @@
+{
+  "format": "silicana-microarch-options-v0.1",
+  "contract_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+  "authority": "PROPOSAL_ONLY",
+  "options": [
+    {
+      "id": "OPT-A_REGISTERED_READ",
+      "title": "Registered-read FIFO",
+      "depth_beats": 32,
+      "supported_depth_beats": [
+        32
+      ],
+      "pipeline": {
+        "stages": [
+          "ingress_accept",
+          "mem_write",
+          "mem_read_reg",
+          "egress_drive"
+        ],
+        "min_latency_empty_to_first_beat_cycles": 1,
+        "combinational_s_to_m_path": false
+      },
+      "flow_control": "conservative_full blocks push even on simultaneous pop",
+      "reset": "sync clear pointers/occ/counters; m_valid=0; s_ready=0",
+      "csr_timing": "pre-edge STATUS/counters; CONTROL enable next-cycle",
+      "tradeoffs": {
+        "timing": "easier m_data",
+        "area": "baseline",
+        "verify": "simple formal"
+      },
+      "status": "FEASIBLE"
+    },
+    {
+      "id": "OPT-B_FWFT_REGISTERED_CONTROL",
+      "title": "FWFT with registered control",
+      "depth_beats": 32,
+      "supported_depth_beats": [
+        32
+      ],
+      "pipeline": {
+        "stages": [
+          "ingress_accept",
+          "mem_write",
+          "fwft_load",
+          "egress_drive"
+        ],
+        "min_latency_empty_to_first_beat_cycles": 1,
+        "combinational_s_to_m_path": false
+      },
+      "flow_control": "same conservative_full default",
+      "reset": "identical to OPT-A",
+      "csr_timing": "identical pre-edge",
+      "tradeoffs": {
+        "timing": "more complex m_data mux",
+        "area": "+FWFT ctrl",
+        "verify": "extra FWFT cases"
+      },
+      "status": "FEASIBLE"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "OPT-X_COMBINATIONAL_BYPASS",
+      "reason": "violates bypass=false and min latency"
+    }
+  ],
+  "selected": "OPT-A_REGISTERED_READ"
+}

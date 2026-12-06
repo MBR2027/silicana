@@ -1,0 +1,9 @@
+{
+  "kind": "REFERENCE_VECTORS_NOT_DUT_EVIDENCE",
+  "rows": 1400,
+  "contract_relpath": "research/e1_ab/contract/slice_contract.json",
+  "contract_sha256": "03361bb54a1a826e7c4f30a0c0503f167dd56f337b67660ad78046fb915b2565",
+  "vectors_sha256": "9717e1a0e4b9e49ff7f15e19b43145ed8c6abdaecb033f15bdd962492b024dbb",
+  "authority": "NO_AUTHORITY_GRANTED",
+  "qualifier": "research candidate only; full slice includes CSR and packet semantics not covered here"
+}

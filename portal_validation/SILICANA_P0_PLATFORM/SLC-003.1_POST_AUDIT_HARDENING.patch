@@ -1,0 +1,568 @@
+diff --git a/original/sds-core/src/contract_completeness.py b/hardening/sds-core/src/contract_completeness.py
+index d180a58..0c2c103 100644
+--- a/original/sds-core/src/contract_completeness.py
++++ b/hardening/sds-core/src/contract_completeness.py
+@@ -14,6 +14,7 @@ I2.2.1 corrections:
+ from __future__ import annotations
+ from dataclasses import dataclass, field, asdict
+ from typing import Any, Dict, List, Optional, Set
++from engineering_units import check_eu_elaboration_surface
+ 
+ IMPLEMENTATION_CONTRACT_AREAS = (
+     "hierarchy",
+@@ -359,6 +360,18 @@ def evaluate_implementation_completeness(
+                 "CSR/address obligations present or not applicable to this scope",
+             ))
+ 
++    # SLC-003.1 post-audit: EU is a canonical engineering unit, not an
++    # implicit BLOCK. Keep the six existing physical/IP predicates unchanged.
++    # This additional *contract surface* preflight is active only for scopes
++    # containing an EU (directly or under a CU/PRODUCT CONTAINS subtree).
++    # It is non-waivable via textual CONTRACT_EXCLUSION and grants no authority.
++    for issue in check_eu_elaboration_surface(sds, scope_node_ids):
++        findings.append(ContractFinding(
++            "eu_contract_surface", "BLOCKER",
++            f"{issue['code']} ({issue['where']}): {issue['detail']}",
++            node_ids=[issue['where']],
++        ))
++
+     # I2.5: opt-in contract profiles augment the established bounded checker.
+     # SPECIFIED means structurally described, NOT physically qualified.
+     from contract_profiles import evaluate_contract_profiles
+diff --git a/original/sds-core/src/engineering_units.py b/hardening/sds-core/src/engineering_units.py
+index 04c85e0..1baa652 100644
+--- a/original/sds-core/src/engineering_units.py
++++ b/hardening/sds-core/src/engineering_units.py
+@@ -19,9 +19,20 @@ REFERENCE_KINDS = {
+     'requirement_refs': frozenset({'REQUIREMENT'}),
+     'interface_refs': frozenset({'INTERFACE', 'PORT'}),
+     'constraint_refs': frozenset({'CONSTRAINT'}),
++    # The old name is a compatibility alias, NOT a declaration of approval.
++    'decision_refs': frozenset({'DECISION'}),
+     'approved_decision_refs': frozenset({'DECISION'}),
+ }
+ 
++# Requirements, decisions and evidence are referenced by a unit, not exclusively
++# owned as an engineering implementation object. A CU owns integration policy;
++# an EU's owns_refs records exclusive responsibility for concrete objects.
++NON_OWNABLE_KINDS = frozenset({
++    'PRODUCT', 'ENGINEERING_UNIT', 'COMPOSITION_UNIT', 'REQUIREMENT',
++    'CONSTRAINT', 'DECISION', 'OPEN_QUESTION', 'EVIDENCE',
++    'CONTRACT_EXCLUSION', 'TECHNOLOGY',
++})
++
+ 
+ def extend_unit_schema(schema: dict[str, Any]) -> None:
+     """Add the EU/CU vocabulary to build_schema.py's generated SDS schema.
+@@ -65,7 +76,13 @@ def extend_unit_schema(schema: dict[str, Any]) -> None:
+         'additionalProperties': False,
+         'required': [
+             'scope', 'concerns', 'requirement_refs', 'interface_refs',
+-            'constraint_refs', 'approved_decision_refs',
++            'constraint_refs',
++        ],
++        # Preserve existing SLC-003.1 documents while encouraging an accurate
++        # new name. Neither form conveys authorization or approval.
++        'oneOf': [
++            {'required': ['decision_refs']},
++            {'required': ['approved_decision_refs']},
+         ],
+         'properties': {
+             'scope': {
+@@ -74,6 +91,14 @@ def extend_unit_schema(schema: dict[str, Any]) -> None:
+                 'properties': {
+                     'owns': {'$ref': '#/$defs/nonempty_string_array'},
+                     'excludes': {'$ref': '#/$defs/string_ref_array'},
++                    'owns_refs': {
++                        **string_ref_array,
++                        'description': 'Canonical IDs of exclusively owned engineering objects; required for EU elaboration, optional in draft SDS.',
++                    },
++                    'excludes_refs': {
++                        **string_ref_array,
++                        'description': 'Canonical IDs explicitly outside the unit boundary.',
++                    },
+                 },
+             },
+             'concerns': {
+@@ -86,11 +111,142 @@ def extend_unit_schema(schema: dict[str, Any]) -> None:
+             'requirement_refs': {'$ref': '#/$defs/string_ref_array'},
+             'interface_refs': {'$ref': '#/$defs/string_ref_array'},
+             'constraint_refs': {'$ref': '#/$defs/string_ref_array'},
+-            'approved_decision_refs': {'$ref': '#/$defs/string_ref_array'},
++            'decision_refs': {
++                **string_ref_array,
++                'description': 'Non-authoritative DECISION references; approval belongs exclusively to the authority plane.',
++            },
++            'approved_decision_refs': {
++                **string_ref_array,
++                'deprecated': True,
++                'description': 'Legacy non-authoritative alias. This field NEVER grants decision approval; use decision_refs for new SDS records.',
++            },
+         },
+     }
+ 
+ 
++def _scoped_eus(sds: dict[str, Any], scope_node_ids: list[str]) -> list[dict[str, Any]]:
++    """Walk CONTAINS downward, so CU/PRODUCT scope cannot hide child EUs.
++
++    An EU-only slice does not expand to peers through its parent; ownership
++    conflicts with peers are separately detected by canonical object ID.
++    """
++    by = {n['id']: n for n in sds.get('nodes', []) if isinstance(n, dict) and 'id' in n}
++    children: dict[str, set[str]] = defaultdict(set)
++    for edge in sds.get('edges', []):
++        if edge.get('kind') == 'CONTAINS':
++            children[edge.get('src')].add(edge.get('dst'))
++    visited: set[str] = set()
++    pending = list(scope_node_ids)
++    eus: list[dict[str, Any]] = []
++    while pending:
++        nid = pending.pop()
++        if nid in visited:
++            continue
++        visited.add(nid)
++        node = by.get(nid)
++        if node and node.get('kind') == 'ENGINEERING_UNIT':
++            eus.append(node)
++        pending.extend(children.get(nid, ()))
++    return sorted(eus, key=lambda n: n['id'])
++
++
++def _ownership_conflicts(sds: dict[str, Any]) -> list[tuple[str, list[str]]]:
++    """Find incompatible exclusive EU claims, irrespective of CU depth.
++
++    Shared ownership cannot be self-declared by two EUs. Its resolution is an
++    explicit future CU integration decision, not an implicit SDS exception.
++    """
++    claims: dict[str, set[str]] = defaultdict(set)
++    for unit in sds.get('nodes', []):
++        if unit.get('kind') != 'ENGINEERING_UNIT':
++            continue
++        for object_id in (unit.get('data') or {}).get('scope', {}).get('owns_refs', []):
++            if isinstance(object_id, str):
++                claims[object_id].add(unit['id'])
++    return [(obj, sorted(owners)) for obj, owners in sorted(claims.items()) if len(owners) > 1]
++
++
++def _substantive(value: Any) -> bool:
++    """Minimal declared contract presence; NOT semantic engineering proof."""
++    if isinstance(value, str):
++        return bool(value.strip()) and value.strip().upper() not in ('TBD', 'UNKNOWN', 'UNRESOLVED')
++    if isinstance(value, (dict, list)):
++        return bool(value)
++    return value is not None and not isinstance(value, bool)
++
++
++def check_eu_elaboration_surface(sds: dict[str, Any], scope_node_ids: list[str]) -> list[dict[str, str]]:
++    """Fail-closed EU contract *preflight*, not engineering qualification.
++
++    Called by the existing implementation completeness/authority/work-package
++    path and by MICROARCHITECTURE stage projection. Draft SDS validity remains
++    independent of readiness. Evidence and independent review remain mandatory.
++    """
++    issues: list[dict[str, str]] = []
++    by = {n['id']: n for n in sds.get('nodes', []) if isinstance(n, dict) and 'id' in n}
++    eus = _scoped_eus(sds, scope_node_ids)
++    scoped_ids = {n['id'] for n in eus}
++
++    def block(code: str, where: str, detail: str) -> None:
++        issues.append({'severity': 'BLOCKER', 'code': code, 'where': where, 'detail': detail})
++
++    for eu in eus:
++        eid = eu['id']
++        data = eu.get('data') or {}
++        boundary = data.get('scope') or {}
++        owned = boundary.get('owns_refs') or []
++        if not owned:
++            block('EU_OWNERSHIP_UNTYPED', eid, 'EU requires canonical scope.owns_refs before elaboration; free-text owns is not sufficient')
++        for object_id in owned:
++            target = by.get(object_id)
++            if not target or target.get('kind') in NON_OWNABLE_KINDS or target.get('status') != 'CANDIDATE':
++                block('EU_OWNERSHIP_UNRESOLVED', eid, f'Owned object {object_id} lacks a resolved, ownable canonical definition')
++
++        requirements = data.get('requirement_refs') or []
++        if not requirements:
++            block('EU_REQUIREMENTS_MISSING', eid, 'EU has no canonical functional requirement references')
++        for ref in requirements:
++            req = by.get(ref)
++            if not req or req.get('kind') != 'REQUIREMENT' or req.get('status') != 'CANDIDATE':
++                block('EU_REQUIREMENT_UNRESOLVED', eid, f'Requirement {ref} is missing, wrong-kind or unresolved')
++                continue
++            rd = req.get('data') or {}
++            if not (any(_substantive(rd.get(k)) for k in ('statement', 'text', 'description', 'expression'))
++                    and any(_substantive(rd.get(k)) for k in ('acceptance_criteria', 'verification', 'qa'))):
++                block('EU_REQUIREMENT_UNVERIFIABLE', eid, f'Requirement {ref} needs a substantive statement and declared verification/acceptance obligation')
++
++        concerns = set(data.get('concerns') or [])
++        interfaces = data.get('interface_refs') or []
++        constraints = data.get('constraint_refs') or []
++        if concerns & {'control', 'data'} and not interfaces:
++            block('EU_INTERFACES_MISSING', eid, 'Control/data EU needs typed interface references for its elaboration boundary')
++        if not interfaces and not constraints:
++            block('EU_BOUNDARY_CONTRACT_MISSING', eid, 'EU needs interface references or applicable typed constraints for its boundary')
++        for ref in interfaces:
++            port = by.get(ref)
++            if not port or port.get('kind') not in ('PORT', 'INTERFACE') or port.get('status') != 'CANDIDATE':
++                block('EU_INTERFACE_UNRESOLVED', eid, f'Interface {ref} is missing, wrong-kind or unresolved')
++                continue
++            pd = port.get('data') or {}
++            if not any(_substantive(pd.get(k)) for k in ('contract', 'protocol', 'signals', 'behavior', 'interface_type', 'direction')):
++                block('EU_INTERFACE_UNSPECIFIED', eid, f'Interface {ref} has no declared boundary behavior/contract')
++
++        if concerns & {'clock_reset', 'power', 'security', 'physical', 'dft', 'analog'} and not constraints:
++            block('EU_CONSTRAINTS_MISSING', eid, 'EU concerns require at least one typed constraint reference')
++        for ref in constraints:
++            constraint = by.get(ref)
++            if not constraint or constraint.get('kind') != 'CONSTRAINT' or constraint.get('status') != 'CANDIDATE':
++                block('EU_CONSTRAINT_UNRESOLVED', eid, f'Constraint {ref} is missing, wrong-kind or unresolved')
++            elif not (constraint.get('data') or {}):
++                block('EU_CONSTRAINT_UNSPECIFIED', eid, f'Constraint {ref} has no declared engineering content')
++
++    for object_id, owners in _ownership_conflicts(sds):
++        if scoped_ids.intersection(owners):
++            block('EU_EXCLUSIVE_OWNERSHIP_CONFLICT', ','.join(owners),
++                  f'Canonical object {object_id} has incompatible exclusive EU owners: {owners}')
++    return issues
++
++
+ def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
+     """Return stable fail-closed issue records for EU/CU graph semantics.
+ 
+@@ -119,7 +275,7 @@ def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
+ 
+     for node in units:
+         for field, allowed in REFERENCE_KINDS.items():
+-            for ref in node['data'][field]:
++            for ref in node['data'].get(field, []):
+                 target = by.get(ref)
+                 if target is None:
+                     flag('ERROR', 'EU_CU_DANGLING_REFERENCE', node['id'],
+@@ -128,6 +284,21 @@ def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
+                     flag('ERROR', 'EU_CU_REFERENCE_KIND', node['id'],
+                          f'{field} references {ref} ({target["kind"]}), expected {sorted(allowed)}')
+ 
++        boundary = node['data']['scope']
++        for field in ('owns_refs', 'excludes_refs'):
++            for ref in boundary.get(field, []):
++                target = by.get(ref)
++                if not target:
++                    flag('ERROR', 'EU_CU_DANGLING_OWNERSHIP_REF', node['id'],
++                         f'{field} references missing canonical object {ref}')
++                elif target['kind'] in NON_OWNABLE_KINDS:
++                    flag('ERROR', 'EU_CU_INVALID_OWNERSHIP_KIND', node['id'],
++                         f'{field} references non-ownable {ref} ({target["kind"]})')
++        overlap = set(boundary.get('owns_refs', [])) & set(boundary.get('excludes_refs', []))
++        for object_id in sorted(overlap):
++            flag('ERROR', 'EU_CU_SCOPE_CONTRADICTION', node['id'],
++                 f'{object_id} is simultaneously owned and excluded')
++
+     for edge in edges:
+         src = by.get(edge['src'])
+         dst = by.get(edge['dst'])
+@@ -199,4 +370,8 @@ def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
+     for unit in sorted(units, key=lambda n: n['id']):
+         walk_dependency(unit['id'])
+ 
++    for object_id, owners in _ownership_conflicts(sds):
++        flag('BLOCKER', 'EU_EXCLUSIVE_OWNERSHIP_CONFLICT', ','.join(owners),
++             f'Canonical object {object_id} has incompatible exclusive EU owners: {owners}')
++
+     return issues
+diff --git a/original/sds-core/src/stage_contracts.py b/hardening/sds-core/src/stage_contracts.py
+index 8a16fb2..cdca0ca 100644
+--- a/original/sds-core/src/stage_contracts.py
++++ b/hardening/sds-core/src/stage_contracts.py
+@@ -64,6 +64,14 @@ def project_stage_contract(sds:Dict[str,Any], *,contract_id:str, scope_node_ids:
+     contract=matches[0]
+     if contract['activity']!=activity or sorted(contract['scope_node_ids'])!=sorted(scope_node_ids):
+         raise StageContractError('Activity/scope not authorized by stage contract')
++    if activity == 'MICROARCHITECTURE':
++        # Independently enforce EU readiness at the activity boundary, even
++        # if an older scope authority projection exists. Draft SDS remains valid.
++        from engineering_units import check_eu_elaboration_surface
++        eu_issues = check_eu_elaboration_surface(sds, scope_node_ids)
++        if eu_issues:
++            raise StageContractError('EU microarchitecture contract surface blocked: ' +
++                                     '; '.join(f"{x['code']}:{x['where']}" for x in eu_issues))
+     fp=scoped_dependency_fingerprint(sds,scope_node_ids)
+     result={'contract':copy.deepcopy(contract),'sds_revision':expected_revision,
+             'sds_engineering_digest':expected_engineering_digest,'scope_fingerprint':fp}
+diff --git a/original/sds-core/src/unified_sds.schema.json b/hardening/sds-core/src/unified_sds.schema.json
+index 057f7a5..216be7e 100644
+--- a/original/sds-core/src/unified_sds.schema.json
++++ b/hardening/sds-core/src/unified_sds.schema.json
+@@ -636,8 +636,19 @@
+         "concerns",
+         "requirement_refs",
+         "interface_refs",
+-        "constraint_refs",
+-        "approved_decision_refs"
++        "constraint_refs"
++      ],
++      "oneOf": [
++        {
++          "required": [
++            "decision_refs"
++          ]
++        },
++        {
++          "required": [
++            "approved_decision_refs"
++          ]
++        }
+       ],
+       "properties": {
+         "scope": {
+@@ -653,6 +664,26 @@
+             },
+             "excludes": {
+               "$ref": "#/$defs/string_ref_array"
++            },
++            "owns_refs": {
++              "type": "array",
++              "uniqueItems": true,
++              "items": {
++                "type": "string",
++                "minLength": 1,
++                "pattern": "\\S"
++              },
++              "description": "Canonical IDs of exclusively owned engineering objects; required for EU elaboration, optional in draft SDS."
++            },
++            "excludes_refs": {
++              "type": "array",
++              "uniqueItems": true,
++              "items": {
++                "type": "string",
++                "minLength": 1,
++                "pattern": "\\S"
++              },
++              "description": "Canonical IDs explicitly outside the unit boundary."
+             }
+           }
+         },
+@@ -682,8 +713,26 @@
+         "constraint_refs": {
+           "$ref": "#/$defs/string_ref_array"
+         },
++        "decision_refs": {
++          "type": "array",
++          "uniqueItems": true,
++          "items": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "description": "Non-authoritative DECISION references; approval belongs exclusively to the authority plane."
++        },
+         "approved_decision_refs": {
+-          "$ref": "#/$defs/string_ref_array"
++          "type": "array",
++          "uniqueItems": true,
++          "items": {
++            "type": "string",
++            "minLength": 1,
++            "pattern": "\\S"
++          },
++          "deprecated": true,
++          "description": "Legacy non-authoritative alias. This field NEVER grants decision approval; use decision_refs for new SDS records."
+         }
+       }
+     }
+diff --git a/hardening/sds-core/tests/test_slc003_post_audit_hardening.py b/hardening/sds-core/tests/test_slc003_post_audit_hardening.py
+new file mode 100644
+index 0000000..654f404
+--- /dev/null
++++ b/hardening/sds-core/tests/test_slc003_post_audit_hardening.py
+@@ -0,0 +1,192 @@
++"""SLC-003.1 post-audit regressions: contract surface, exclusive ownership, authority.
++
++Passing a contract-surface preflight is NOT proof of semantic sufficiency, an
++accepted architecture, or permission to dispatch. Runtime governed entry still
++requires independently bound evidence and review.
++"""
++from __future__ import annotations
++
++import copy
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++SRC = Path(__file__).resolve().parents[1] / 'src'
++sys.path.insert(0, str(SRC))
++
++from test_slc003_canonical_units import fixture, node
++from engineering_units import check_eu_elaboration_surface
++from contract_completeness import evaluate_implementation_completeness
++import unified_sds as u
++
++
++def unit(sds: dict, name: str) -> dict:
++    return next(n for n in sds['nodes'] if n['id'] == name)
++
++
++def contract_ready(sds: dict) -> dict:
++    """Synthetic contract inputs only; no design verification is implied."""
++    unit(sds, 'REQ-001')['data'] = {
++        'statement': 'One accepted request must produce exactly one completed transaction',
++        'acceptance_criteria': 'Check one-to-one completion across all supported stalls',
++    }
++    unit(sds, 'IF-001')['data'] = {
++        'protocol': 'synthetic valid/ready', 'behavior': 'Stable payload under stall',
++    }
++    unit(sds, 'CON-001')['data'] = {'max_latency_cycles': 8}
++    sds['nodes'].append(node('PORT-DP', 'PORT', {'protocol': 'synthetic stream'}))
++    unit(sds, 'EU-CSR')['data']['scope']['owns_refs'] = ['IF-001']
++    unit(sds, 'EU-DP')['data']['scope']['owns_refs'] = ['PORT-DP']
++    return sds
++
++
++class PostAuditHardening(unittest.TestCase):
++    def setUp(self):
++        self.sds = fixture()
++
++    def issue_codes(self, scope):
++        return [x['code'] for x in check_eu_elaboration_surface(self.sds, scope)]
++
++    def validate_codes(self, severity):
++        return [x['code'] for x in u.validate(self.sds) if x['severity'] == severity]
++
++    def test_empty_eu_is_draft_valid_but_elaboration_blocked(self):
++        d = unit(self.sds, 'EU-CSR')['data']
++        d['requirement_refs'] = []
++        d['interface_refs'] = []
++        d['constraint_refs'] = []
++        self.assertEqual(self.validate_codes('ERROR'), [])
++        c = self.issue_codes(['EU-CSR'])
++        self.assertIn('EU_REQUIREMENTS_MISSING', c)
++        self.assertIn('EU_OWNERSHIP_UNTYPED', c)
++        self.assertIn('EU_INTERFACES_MISSING', c)
++
++    def test_nonempty_references_with_empty_facts_are_not_ready(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'REQ-001')['data'] = {}
++        self.assertIn('EU_REQUIREMENT_UNVERIFIABLE', self.issue_codes(['EU-CSR']))
++
++    def test_missing_verification_is_not_a_substantive_requirement(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'REQ-001')['data'] = {'statement': 'Transfers must complete'}
++        self.assertIn('EU_REQUIREMENT_UNVERIFIABLE', self.issue_codes(['EU-CSR']))
++
++    def test_unresolved_requirements_are_not_eligible(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'REQ-001')['status'] = 'UNRESOLVED'
++        self.assertIn('EU_REQUIREMENT_UNRESOLVED', self.issue_codes(['EU-CSR']))
++
++    def test_interface_contract_must_be_declared(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'IF-001')['data'] = {}
++        self.assertIn('EU_INTERFACE_UNSPECIFIED', self.issue_codes(['EU-CSR']))
++
++    def test_clock_concern_requires_applicable_constraint(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'EU-CSR')['data']['constraint_refs'] = []
++        self.assertIn('EU_CONSTRAINTS_MISSING', self.issue_codes(['EU-CSR']))
++
++    def test_non_clocked_constraint_only_eu_can_omit_interfaces(self):
++        self.sds = contract_ready(self.sds)
++        eu = unit(self.sds, 'EU-CSR')
++        eu['data']['concerns'] = ['power']
++        eu['data']['interface_refs'] = []
++        self.assertEqual(self.issue_codes(['EU-CSR']), [])
++
++    def test_well_defined_contract_surface_is_not_an_authority_grant(self):
++        self.sds = contract_ready(self.sds)
++        self.assertEqual(self.issue_codes(['EU-CSR']), [])
++        self.assertFalse(any(self.sds['authorizations'].values()))
++
++    def test_product_and_cu_scope_cannot_hide_empty_child_eus(self):
++        for scope in (['PRODUCT-1'], ['CU-TOP'], ['CU-FAB']):
++            with self.subTest(scope=scope):
++                self.assertIn('EU_OWNERSHIP_UNTYPED', self.issue_codes(scope))
++
++    def test_typed_ownership_overlap_is_not_a_valid_qualified_composition(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'EU-DP')['data']['scope']['owns_refs'] = ['IF-001']
++        self.assertIn('EU_EXCLUSIVE_OWNERSHIP_CONFLICT', self.validate_codes('BLOCKER'))
++        self.assertIn('EU_EXCLUSIVE_OWNERSHIP_CONFLICT', self.issue_codes(['EU-CSR']))
++        self.assertIn('EU_EXCLUSIVE_OWNERSHIP_CONFLICT', self.issue_codes(['CU-TOP']))
++
++    def test_disjoint_owned_objects_have_no_overlap(self):
++        self.sds = contract_ready(self.sds)
++        self.assertNotIn('EU_EXCLUSIVE_OWNERSHIP_CONFLICT', self.validate_codes('BLOCKER'))
++        self.assertEqual(self.issue_codes(['CU-TOP']), [])
++
++    def test_scope_owns_excludes_contradiction(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'EU-CSR')['data']['scope']['excludes_refs'] = ['IF-001']
++        self.assertIn('EU_CU_SCOPE_CONTRADICTION', self.validate_codes('ERROR'))
++
++    def test_dangling_typed_ownership_rejected(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'EU-CSR')['data']['scope']['owns_refs'] = ['NO-SUCH-OBJECT']
++        self.assertIn('EU_CU_DANGLING_OWNERSHIP_REF', self.validate_codes('ERROR'))
++
++    def test_nonownable_requirement_rejected(self):
++        self.sds = contract_ready(self.sds)
++        unit(self.sds, 'EU-CSR')['data']['scope']['owns_refs'] = ['REQ-001']
++        self.assertIn('EU_CU_INVALID_OWNERSHIP_KIND', self.validate_codes('ERROR'))
++
++    def test_legacy_decision_field_remains_schema_valid_but_not_approved(self):
++        self.assertEqual(self.validate_codes('ERROR'), [])
++        self.assertFalse(any(self.sds['authorizations'].values()))
++
++    def test_modern_decision_refs_valid_and_non_authoritative(self):
++        for eu_name in ('EU-CSR', 'EU-DP'):
++            data = unit(self.sds, eu_name)['data']
++            data['decision_refs'] = data.pop('approved_decision_refs')
++        self.assertEqual(self.validate_codes('ERROR'), [])
++        self.assertFalse(any(self.sds['authorizations'].values()))
++
++    def test_both_decision_field_names_rejected_to_avoid_ambiguous_migration(self):
++        unit(self.sds, 'EU-CSR')['data']['decision_refs'] = ['DEC-001']
++        self.assertIn('SCHEMA', self.validate_codes('ERROR'))
++
++    def test_existing_implementation_completeness_blocks_eu_scope(self):
++        # Real contract profiles and exact-integration evaluators run in the
++        # full SILICANA repository. This test does not stub them.
++        report = evaluate_implementation_completeness(self.sds, ['EU-CSR'])
++        self.assertFalse(report.ok_for_implementation())
++        self.assertIn('eu_contract_surface', {f.area for f in report.blockers})
++
++    def test_implementation_completeness_checks_nested_cu_and_product_scope(self):
++        for scope in (['PRODUCT-1'], ['CU-TOP']):
++            with self.subTest(scope=scope):
++                report = evaluate_implementation_completeness(self.sds, scope)
++                self.assertFalse(report.ok_for_implementation())
++                self.assertIn('eu_contract_surface', {f.area for f in report.blockers})
++
++    def test_minimal_contract_surface_is_not_semantic_qualification(self):
++        self.sds = contract_ready(self.sds)
++        report = evaluate_implementation_completeness(self.sds, ['EU-CSR'])
++        self.assertFalse(any(self.sds['authorizations'].values()))
++        self.assertNotIn('eu_contract_surface', {f.area for f in report.blockers})
++
++    def test_microarchitecture_stage_projection_rejects_under_specified_eu(self):
++        # The legitimate stage contract may be well-formed/pinned, but that
++        # cannot bypass a missing canonical EU engineering contract.
++        from stage_contracts import project_stage_contract, StageContractError
++        from engineering import engineering_digest
++        s = copy.deepcopy(self.sds)
++        s['stage_contracts'] = [{
++            'id': 'EU-MICROARCH', 'source_revision': s['revision'],
++            'activity': 'MICROARCHITECTURE', 'scope_node_ids': ['EU-CSR'],
++            'entry_obligations': [{'id': 'ENTRY-REQ', 'evidence_kind': 'contract_review', 'acceptance_rule': 'PASS'}],
++            'exit_obligations': [{'id': 'EXIT-REQ', 'evidence_kind': 'microarch_review', 'acceptance_rule': 'PASS'}],
++            'reviewer_role': 'ENGINEERING_REVIEWER', 'allow_provisional': False,
++            'permitted_freedoms': [],
++        }]
++        digest = engineering_digest(s)
++        s['engineering_digest'] = digest
++        with self.assertRaisesRegex(StageContractError, 'EU microarchitecture contract surface blocked'):
++            project_stage_contract(s, contract_id='EU-MICROARCH', scope_node_ids=['EU-CSR'],
++                                   activity='MICROARCHITECTURE', expected_revision=s['revision'],
++                                   expected_engineering_digest=digest)
++
++
++if __name__ == '__main__':
++    unittest.main()

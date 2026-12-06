@@ -1,0 +1,216 @@
+[
+  {
+    "id": "P01",
+    "name": "Coherent interconnect: protected shared cache-line access",
+    "domains": [
+      "D04",
+      "D05",
+      "D11",
+      "D25"
+    ],
+    "sources": [
+      "S03"
+    ],
+    "requirement": "A permitted CPU requester must observe the specified shared-memory consistency model; denied requesters must not alter protected data.",
+    "contract": "One coherent request path from CPU/cache through address translation and access control to home/target and response; define observable ordering, permission, response and completion semantics.",
+    "constraint": "Bind address view, cache-line granularity, shareability, requester identity, outstanding capacity and selected protocol version; latency/load assumptions separately bound.",
+    "decision": "Choose coherence/home placement, translation position and denial response only after owners agree; no selection made.",
+    "methodology": "Review address/permission map; protocol assertions, litmus tests, concurrent snoop and denied-access tests; formal safety/progress with explicit fairness assumptions.",
+    "artifact": "Versioned map, agent capability matrix, coherence/permission contract, reference model and verification plan.",
+    "evidence_signoff": "All approved litmus outcomes allowed, forbidden outcomes absent in assessed scope, denied write cannot modify protected line, required ordering and completion checks pass; architecture and security accept spec separately from DV results.",
+    "thread": "CPU/cache owner provides request identity and attributes to translation owner; translation supplies resolved address/permissions to fabric; fabric supplies coherent transaction to home/cache owner; response and fault status returned to requester and HSI.",
+    "gates": "Address/security views and protocol capabilities bound before detailed transaction contract; accepted contract and model before implementation verification; release requires version-matched DV evidence and security acceptance.",
+    "change_impact": "Change region shareability: reconsider translation attributes, cache behavior, protocol checks, firmware mapping and affected proofs; do not invalidate unrelated physical evidence without dependency.",
+    "open_questions": "Unknown protocol/profile, memory model, permission rules, line size, traffic and error policies. Specialist: coherence and security architects.",
+    "status": "PROPOSED_NOT_APPROVED",
+    "acceptance_authority": "Named discipline leads and independent designated release authority; no individual appointed or evidence accepted",
+    "thread_edges": [
+      {
+        "id": "P01-DEP-01",
+        "exchange": "CPU/cache owner provides request identity and attributes to translation owner"
+      },
+      {
+        "id": "P01-DEP-02",
+        "exchange": "translation supplies resolved address/permissions to fabric"
+      },
+      {
+        "id": "P01-DEP-03",
+        "exchange": "fabric supplies coherent transaction to home/cache owner"
+      },
+      {
+        "id": "P01-DEP-04",
+        "exchange": "response and fault status returned to requester and HSI"
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "name": "Multi-voltage PLL/DVFS: operating-point transition",
+    "domains": [
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D15",
+      "D21"
+    ],
+    "sources": [
+      "S02",
+      "S18"
+    ],
+    "requirement": "A subsystem transitions between approved voltage/frequency points without violating electrical limits or corrupting architecturally retained state.",
+    "contract": "Trace one upward transition: power manager requests operating point, regulator/rail status confirms safe voltage, clock controller selects qualified PLL output, reset/isolation control releases only when prerequisites satisfied. Downward transition requires frequency reduction before voltage reduction where required by qualified envelope.",
+    "constraint": "Bind qualified V/f pairs, rail tolerance/ramp, PLL supply and reference limits, lock criterion, clock-switch pulse limits, reset release and level-shifter eligibility; no values assumed.",
+    "decision": "Select sequencing, clock source during PLL relock, retention/isolation behavior and timeout recovery; decisions pending. No assumption that reset or isolation is required in every DVFS transition.",
+    "methodology": "Power-aware simulation and assertions, PLL model/corner review, clock transition checks, MMMC STA and power integrity analysis for affected modes.",
+    "artifact": "Operating-point table, transition state diagram, rail-good/lock handshake, UPF intent, SDC mode constraints, corner/analysis matrix.",
+    "evidence_signoff": "No transition leaves authorized V/f envelope under specified conditions; clock output meets qualified switching limits; required state preserved; timeout reaches specified recovery; all required timing and rail checks meet bound limits. Separate power/clock review and analysis acceptance.",
+    "thread": "D15 provides qualified library/model ranges to D10 and D07; D10 sends operating-point and rail status to D08; D07 provides qualified lock/output behavior to D08; D08 provides clock-valid to D09; D09 supplies release/hold state to D10; D10/D08 supply power/clock modes to D21; D21 returns timing/rail feasibility to D10.",
+    "gates": "Operating points require PDK and regulator/PLL bounds before approval; sequencing contract requires explicit status meanings and failure behavior; implementation closure requires correlated UPF/SDC/model revisions and accepted analysis.",
+    "change_impact": "Change lower voltage: reopen library eligibility, PLL supply assumption if affected, level shifters, power-state/clock constraints and timing/IR checks; rerun transition verification where bounds changed.",
+    "open_questions": "Unknown PDK, regulator topology, PLL supply coupling, ramp/lock limits, state preservation requirements and recovery timeout. Specialists: AMS, low-power, STA and PI.",
+    "status": "PROPOSED_NOT_APPROVED",
+    "acceptance_authority": "Named discipline leads and independent designated release authority; no individual appointed or evidence accepted",
+    "thread_edges": [
+      {
+        "id": "P02-DEP-01",
+        "exchange": "D15 provides qualified library/model ranges to D10 and D07"
+      },
+      {
+        "id": "P02-DEP-02",
+        "exchange": "D10 sends operating-point and rail status to D08"
+      },
+      {
+        "id": "P02-DEP-03",
+        "exchange": "D07 provides qualified lock/output behavior to D08"
+      },
+      {
+        "id": "P02-DEP-04",
+        "exchange": "D08 provides clock-valid to D09"
+      },
+      {
+        "id": "P02-DEP-05",
+        "exchange": "D09 supplies release/hold state to D10"
+      },
+      {
+        "id": "P02-DEP-06",
+        "exchange": "D10/D08 supply power/clock modes to D21"
+      },
+      {
+        "id": "P02-DEP-07",
+        "exchange": "D21 returns timing/rail feasibility to D10"
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "name": "SRAM repair: MBIST failure to persistent repair load",
+    "domains": [
+      "D04",
+      "D11",
+      "D12",
+      "D22"
+    ],
+    "sources": [
+      "S07",
+      "S19"
+    ],
+    "requirement": "Repairable SRAM must meet approved test and repair objectives without programming unauthorized OTP regions.",
+    "contract": "Trace one detected repairable defect through MBIST diagnosis, redundancy allocation, authorized repair-data programming, readback and subsequent boot-time repair load; unrepairable case follows defined disposition.",
+    "constraint": "Bind macro fault model, spare rows/columns, repair encoding, fuse allocation, programming conditions, lifecycle access and tester limits; distinguish soft repair simulation from irreversible physical programming.",
+    "decision": "Select test algorithm, repair allocation policy, fuse ownership and irreversible programming authorization; no choices approved.",
+    "methodology": "Fault injection, repair allocation checks, fuse controller model tests, lifecycle denial cases, reset/boot repair load simulation and production test pattern review.",
+    "artifact": "Macro repair contract, test plan, repair map, OTP region/authorization contract, pattern and test evidence plan.",
+    "evidence_signoff": "Specified repairable cases remap correctly; unrepairable cases classified; no out-of-scope fuse access; readback and repair reload match allocated map; actual silicon programming/yield evidence remains downstream unless contracted.",
+    "thread": "D04 supplies macro repair ports/geometry to D12; D12 sends validated repair map to D11 OTP owner; D11 supplies permitted region/lifecycle and programming status to D12; D12 supplies repair-load contract to D04; D22 consumes test/repair scope and residual fault evidence.",
+    "gates": "Macro repair model and OTP rights required before pattern design; programming requires separate authorized manufacturing gate; pre-silicon closure requires model evidence, not actual fuse programming.",
+    "change_impact": "Change macro spare geometry: reopen allocation/encoding, OTP size/map, MBIST pattern and residual fault analysis; unchanged unrelated security functions retain evidence only after impact review.",
+    "open_questions": "Unknown memory vendor, spare capacity, fuse technology, programming limits, lifecycle and fault coverage targets. Specialists: DFT, SRAM and OTP owners.",
+    "status": "PROPOSED_NOT_APPROVED",
+    "acceptance_authority": "Named discipline leads and independent designated release authority; no individual appointed or evidence accepted",
+    "thread_edges": [
+      {
+        "id": "P03-DEP-01",
+        "exchange": "D04 supplies macro repair ports/geometry to D12"
+      },
+      {
+        "id": "P03-DEP-02",
+        "exchange": "D12 sends validated repair map to D11 OTP owner"
+      },
+      {
+        "id": "P03-DEP-03",
+        "exchange": "D11 supplies permitted region/lifecycle and programming status to D12"
+      },
+      {
+        "id": "P03-DEP-04",
+        "exchange": "D12 supplies repair-load contract to D04"
+      },
+      {
+        "id": "P03-DEP-05",
+        "exchange": "D22 consumes test/repair scope and residual fault evidence"
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "name": "PCIe/SerDes hard-IP: lane channel and reference-clock integration",
+    "domains": [
+      "D06",
+      "D07",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D21",
+      "D22"
+    ],
+    "sources": [
+      "S11",
+      "S15",
+      "S20"
+    ],
+    "requirement": "A selected PCIe endpoint shall establish the contracted link profile and transfer traffic across a qualified electrical channel.",
+    "contract": "Trace one lane from controller/PHY boundary through hard SerDes TX/RX, die pad/bump, package and board reference channel to partner; trace reference clock and reset prerequisites only where they constrain this lane; no full PCIe subsystem spec.",
+    "constraint": "Bind selected protocol/profile, lane/rate, PHY version, PDK views, clock/jitter assumptions, package/channel model and electrical budgets; board boundary and ESD assumptions explicit.",
+    "decision": "Choose IP/version, lane mapping, clock architecture and channel allocation after vendor/foundry/customer review; no selected generation or numerical limits.",
+    "methodology": "Check controller/PHY boundary, IP model/view consistency, channel and jitter budget analysis, lane connectivity, link simulation and applicable compliance plan; licensed requirements only via authorized human/vendor inputs.",
+    "artifact": "IP qualification manifest, lane/bump map, clock/interface contract, channel model and budget, ESD/reliability assumptions, integration and compliance plan.",
+    "evidence_signoff": "Lane mapping matches physical/logical views; required channel metrics within authorized budget; selected link modes and failure/recovery tests pass; ESD and reliability evidence accepted for scoped release; laboratory compliance not asserted pre-silicon.",
+    "thread": "D15 supplies process/model eligibility to D14; D14 supplies qualified PHY views to D07 and controller contract to D06; D07 supplies lane/clock/electrical assumptions to D13; D13 supplies pad/bump mapping to D16; D16 supplies channel model to D21; D21 returns margin assessment to D07/D06; D22 reviews protection/stress evidence with D13/D16.",
+    "gates": "No IP qualification without version, permitted rights and matching views; no channel closure without reference plane and model revision; link and physical acceptance separate; compliance testing downstream if not contracted.",
+    "change_impact": "Change package lane routing: reopen connectivity, channel/jitter budget, affected PHY settings and ESD/reliability assumptions where relevant; retain unaffected transaction-level results only after documented assessment.",
+    "open_questions": "Unknown licensed profile, vendor integration manual, clock source, board model, package stack and qualification targets. Specialists: PHY, package/SI, IP licensing and reliability. PCI-SIG specification content not ingested.",
+    "status": "PROPOSED_NOT_APPROVED",
+    "acceptance_authority": "Named discipline leads and independent designated release authority; no individual appointed or evidence accepted",
+    "thread_edges": [
+      {
+        "id": "P04-DEP-01",
+        "exchange": "D15 supplies process/model eligibility to D14"
+      },
+      {
+        "id": "P04-DEP-02",
+        "exchange": "D14 supplies qualified PHY views to D07 and controller contract to D06"
+      },
+      {
+        "id": "P04-DEP-03",
+        "exchange": "D07 supplies lane/clock/electrical assumptions to D13"
+      },
+      {
+        "id": "P04-DEP-04",
+        "exchange": "D13 supplies pad/bump mapping to D16"
+      },
+      {
+        "id": "P04-DEP-05",
+        "exchange": "D16 supplies channel model to D21"
+      },
+      {
+        "id": "P04-DEP-06",
+        "exchange": "D21 returns margin assessment to D07/D06"
+      },
+      {
+        "id": "P04-DEP-07",
+        "exchange": "D22 reviews protection/stress evidence with D13/D16"
+      }
+    ]
+  }
+]

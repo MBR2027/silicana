@@ -1,0 +1,45 @@
+== Compile React TypeScript Studio ==
+== Original SDS v0.5 regression ==
+----------------------------------------------------------------------
+Ran 311 tests in 3.916s
+
+OK
+== P0 connected Studio API regression ==
+test_list_events_and_proposals_are_consistent (test_api.BrowserBackendTests.test_list_events_and_proposals_are_consistent) ... ok
+test_list_proposals_reads_research_database (test_api.BrowserBackendTests.test_list_proposals_reads_research_database) ... ok
+test_ui_assets_from_real_server (test_api.BrowserBackendTests.test_ui_assets_from_real_server) ... ok
+test_api_readback_in_new_python_process (test_api.StudioTests.test_api_readback_in_new_python_process) ... ok
+test_health (test_api.StudioTests.test_health) ... ok
+test_invalid_requests_denied (test_api.StudioTests.test_invalid_requests_denied) ... ok
+test_parent_valid_research_only (test_api.StudioTests.test_parent_valid_research_only) ... ok
+test_proposal_persists_and_parent_does_not_change (test_api.StudioTests.test_proposal_persists_and_parent_does_not_change) ... ok
+test_reject_tampered_parent_file (test_api.StudioTests.test_reject_tampered_parent_file) ... ok
+test_scope_uses_real_graph (test_api.StudioTests.test_scope_uses_real_graph) ... ok
+test_changed_evidence_rejected (test_e1_evidence.E1ResearchBridgeTests.test_changed_evidence_rejected) ... ok
+test_changed_pin_rejected_even_with_refreshed_file_hash (test_e1_evidence.E1ResearchBridgeTests.test_changed_pin_rejected_even_with_refreshed_file_hash) ... ok
+test_read_only_evidence_has_no_authority (test_e1_evidence.E1ResearchBridgeTests.test_read_only_evidence_has_no_authority) ... ok
+test_research_endpoints_have_no_write_methods (test_e1_evidence.E1ResearchBridgeTests.test_research_endpoints_have_no_write_methods) ... ok
+test_traceability_pinned (test_e1_evidence.E1ResearchBridgeTests.test_traceability_pinned) ... ok
+test_accept_object_without_claiming_quality (test_g5_trial.G5TrialTests.test_accept_object_without_claiming_quality) ... ok
+test_disabled_even_if_runtime_reachable (test_g5_trial.G5TrialTests.test_disabled_even_if_runtime_reachable) ... ok
+test_no_ai_fallback_on_missing_model (test_g5_trial.G5TrialTests.test_no_ai_fallback_on_missing_model) ... ok
+test_reject_nonobject_and_empty_outputs (test_g5_trial.G5TrialTests.test_reject_nonobject_and_empty_outputs) ... ok
+test_unavailable_runtime_never_reports_inference (test_g5_trial.G5TrialTests.test_unavailable_runtime_never_reports_inference) ... ok
+test_recover_session_without_memorized_id (test_progressive.ProgressiveSessionListTests.test_recover_session_without_memorized_id) ... ok
+test_boolean_depth_rejected (test_progressive.ProgressiveTests.test_boolean_depth_rejected) ... ok
+test_default_local_ai_disabled (test_progressive.ProgressiveTests.test_default_local_ai_disabled) ... ok
+test_fixture_is_not_ai_claim (test_progressive.ProgressiveTests.test_fixture_is_not_ai_claim) ... ok
+test_no_authority_or_canonical_mutation (test_progressive.ProgressiveTests.test_no_authority_or_canonical_mutation) ... ok
+test_reject_contract_violation (test_progressive.ProgressiveTests.test_reject_contract_violation) ... ok
+test_reject_premature_stage2 (test_progressive.ProgressiveTests.test_reject_premature_stage2) ... ok
+test_reject_stale_upstream (test_progressive.ProgressiveTests.test_reject_stale_upstream) ... ok
+test_workflow_and_pinned_dependency (test_progressive.ProgressiveTests.test_workflow_and_pinned_dependency) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 3.290s
+
+OK
+SCHEMA_V1_ALREADY_CURRENT
+SCHEMA_V1_ALREADY_CURRENT
+SCHEMA_V1_ALREADY_CURRENT
+SCHEMA_V1_ALREADY_CURRENT

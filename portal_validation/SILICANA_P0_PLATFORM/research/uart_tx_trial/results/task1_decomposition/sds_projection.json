@@ -1,0 +1,231 @@
+{
+  "authority": "PROPOSAL_ONLY",
+  "format": "silicana-eu-work-packet-research-v0.1",
+  "nodes": [
+    {
+      "data": {
+        "function": "32-byte FIFO; implementation choice is open"
+      },
+      "id": "BLOCK:TX_FIFO",
+      "kind": "BLOCK",
+      "name": "Transmit byte FIFO logical function",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "function": "Start/data/optional parity/stop serializer; implementation choice is open"
+      },
+      "id": "BLOCK:TX_SERIALIZER",
+      "kind": "BLOCK",
+      "name": "Transmit serializer logical function",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "constraint": "Serializer outputs advance on baud clock boundaries, one bit per baud period",
+        "out_of_scope": "NCO frequency calculation and clock source generation"
+      },
+      "id": "CON:TX_BIT_TIMING",
+      "kind": "CONSTRAINT",
+      "name": "Serial bit timing boundary",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "capacity_bytes": 32,
+        "ordering": "FIFO"
+      },
+      "id": "CON:TX_FIFO_DEPTH",
+      "kind": "CONSTRAINT",
+      "name": "Transmit queue capacity",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "concerns": [
+          "data",
+          "control",
+          "clock_reset"
+        ],
+        "constraint_refs": [
+          "CON:TX_BIT_TIMING",
+          "CON:TX_FIFO_DEPTH"
+        ],
+        "decision_refs": [],
+        "interface_refs": [
+          "IF:TX_WRITES",
+          "IF:TX_CONFIG",
+          "IF:BAUD",
+          "IF:TX_PIN",
+          "IF:TX_EVENTS"
+        ],
+        "requirement_refs": [
+          "REQ:TX_FRAME",
+          "REQ:TX_PARITY",
+          "REQ:TX_FIFO",
+          "REQ:TX_DISABLE",
+          "REQ:TX_DONE",
+          "REQ:TX_STATUS"
+        ],
+        "scope": {
+          "excludes": [
+            "TL-UL register transport and decode",
+            "16x baud NCO implementation",
+            "UART receiver",
+            "Pin override",
+            "SoC integration and clock/reset generation"
+          ],
+          "excludes_refs": [],
+          "owns": [
+            "Queue up to 32 transmit bytes",
+            "Serialize data and optional parity to TX pin",
+            "Derive transmit status events"
+          ],
+          "owns_refs": [
+            "BLOCK:TX_FIFO",
+            "BLOCK:TX_SERIALIZER"
+          ]
+        }
+      },
+      "id": "EU:UART_TX",
+      "kind": "ENGINEERING_UNIT",
+      "name": "UART transmit datapath and local FIFO control",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract": {
+          "behavior": "Advances serializer one frame bit per baud tick; NCO implementation external",
+          "input": "one-bit-time tick derived from baud generator"
+        }
+      },
+      "id": "IF:BAUD",
+      "kind": "INTERFACE",
+      "name": "Baud-bit tick input",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract": {
+          "behavior": "TX remains queued while disabled; configuration change during an active frame is unresolved",
+          "inputs": [
+            "TX enable",
+            "parity enable",
+            "parity selection odd/even"
+          ]
+        }
+      },
+      "id": "IF:TX_CONFIG",
+      "kind": "INTERFACE",
+      "name": "Transmit enable and optional parity configuration",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract": {
+          "behavior": "tx_done after final byte completes; tx_empty and watermark reflect FIFO level",
+          "outputs": [
+            "tx_done event",
+            "tx_watermark level",
+            "tx_empty level"
+          ]
+        }
+      },
+      "id": "IF:TX_EVENTS",
+      "kind": "INTERFACE",
+      "name": "TX status events and watermark outputs",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract": {
+          "frame": "0 start, eight data LSB first, optional odd/even parity, 1 stop",
+          "output": "tx serial pin, idle high"
+        }
+      },
+      "id": "IF:TX_PIN",
+      "kind": "INTERFACE",
+      "name": "UART tx output pin",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "contract": {
+          "behavior": "Accepted bytes enqueue in order; concrete bus protocol and FIFO-full policy are out of scope",
+          "input": "8-bit byte on accepted WDATA write"
+        }
+      },
+      "id": "IF:TX_WRITES",
+      "kind": "INTERFACE",
+      "name": "Abstract WDATA-to-TX FIFO enqueue boundary",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "While TX disabled, enqueued bytes remain buffered and transmit once TX is enabled.",
+        "verification": "Disable, enqueue multiple bytes, check no serial frames until enabled and FIFO order after enable."
+      },
+      "id": "REQ:TX_DISABLE",
+      "kind": "REQUIREMENT",
+      "name": "Disabled TX retains enqueued data",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "When the FIFO becomes empty through transmission, tx_done is raised only after the last byte has fully completed transmission, distinct from watermark event.",
+        "verification": "Queue one and two bytes; assert tx_done cannot precede final stop-bit completion, and differentiate from tx_empty."
+      },
+      "id": "REQ:TX_DONE",
+      "kind": "REQUIREMENT",
+      "name": "tx_done after final frame completion",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "WDATA writes enqueue bytes into a 32-byte FIFO; transmitter consumes queued bytes in order.",
+        "verification": "FIFO directed tests cover enqueue order, 32-byte capacity, and sequential byte transmission; handling of a write while full is excluded and must be called out."
+      },
+      "id": "REQ:TX_FIFO",
+      "kind": "REQUIREMENT",
+      "name": "32-byte transmit FIFO",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "When transmitting, TX idles at 1, sends start 0, eight data bits least-significant first, then stop 1 (with parity between data and stop only if enabled).",
+        "verification": "For every 8-bit byte test generated pin sequence versus bit-accurate golden frame oracle."
+      },
+      "id": "REQ:TX_FRAME",
+      "kind": "REQUIREMENT",
+      "name": "UART transmit framing",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "Configurable parity is either absent or one odd/even parity bit after eight data bits and before stop.",
+        "verification": "Golden oracle checks disabled/odd/even parity for representative bytes."
+      },
+      "id": "REQ:TX_PARITY",
+      "kind": "REQUIREMENT",
+      "name": "Optional odd/even parity",
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "statement": "tx_watermark is a persistent level when FIFO depth is below configured TX watermark; tx_empty persists while FIFO is empty, independently of tx_done.",
+        "verification": "Check level behavior at FIFO thresholds and while final byte remains in serializer."
+      },
+      "id": "REQ:TX_STATUS",
+      "kind": "REQUIREMENT",
+      "name": "Level-based TX watermark and empty status",
+      "status": "CANDIDATE"
+    }
+  ],
+  "projection_sha256": "c78f4429ff083e5be6eec591f2ca274dcd4c00a3b633195792595e97a0941eab",
+  "reference_rtl_included": false,
+  "scope_node_id": "EU:UART_TX",
+  "sds_project_id": "PUBLIC-OPENTITAN-UART-TX-RESEARCH",
+  "sds_revision": 0,
+  "sds_schema_version": "silicana-sds-v0.5",
+  "source_reference_urls_included": false
+}

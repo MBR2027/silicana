@@ -1,0 +1,1 @@
+Browser E2E not verified. Chromium navigation in this execution environment fails net::ERR_BLOCKED_BY_ADMINISTRATOR for loopback, mock URL and data URL. API tests and static asset HTTP checks pass independently.

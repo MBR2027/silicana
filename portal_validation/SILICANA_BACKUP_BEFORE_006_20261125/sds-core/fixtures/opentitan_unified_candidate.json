@@ -1,0 +1,625 @@
+{
+  "schema_version": "silicana-sds-v0.4-unified-candidate",
+  "project_id": "opentitan-earlgrey-excerpt",
+  "revision": 0,
+  "maturity": "SOURCE_INTAKE",
+  "intake": null,
+  "source_catalog": [
+    {
+      "id": "TOP",
+      "locator": "https://raw.githubusercontent.com/lowRISC/opentitan/master/hw/top_earlgrey/data/top_earlgrey.hjson",
+      "revision": null,
+      "source_sha256": null,
+      "verification": "CURATED_EXCERPT_ONLY"
+    },
+    {
+      "id": "XBAR",
+      "locator": "https://raw.githubusercontent.com/lowRISC/opentitan/master/hw/top_earlgrey/data/xbar_main.hjson",
+      "revision": null,
+      "source_sha256": null,
+      "verification": "CURATED_EXCERPT_ONLY"
+    }
+  ],
+  "fixture_identity": {
+    "provenance": "CURATED_PUBLIC_SOURCE_EXCERPT",
+    "facts_sha256": "08e73966320ea8cc4dafa52febbd6d7aa5beb77372e5c8e75218bd58bcc5ee72",
+    "source_snapshot_pinned": false
+  },
+  "nodes": [
+    {
+      "id": "SOC:EARLGREY",
+      "kind": "PRODUCT",
+      "name": "OpenTitan Earl Grey 2",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 5,
+      "data": {}
+    },
+    {
+      "id": "FAB:MAIN",
+      "kind": "FABRIC",
+      "name": "xbar_main",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 3,
+      "data": {}
+    },
+    {
+      "id": "PD:Aon",
+      "kind": "POWER_DOMAIN",
+      "name": "Aon",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 14,
+      "data": {}
+    },
+    {
+      "id": "PD:Main",
+      "kind": "POWER_DOMAIN",
+      "name": "Main",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 14,
+      "data": {}
+    },
+    {
+      "id": "SRC_CLK:main",
+      "kind": "CLOCK_SOURCE",
+      "name": "main",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 45,
+      "data": {
+        "frequency_hz": 100000000
+      }
+    },
+    {
+      "id": "SRC_CLK:io",
+      "kind": "CLOCK_SOURCE",
+      "name": "io",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 47,
+      "data": {
+        "frequency_hz": 96000000
+      }
+    },
+    {
+      "id": "SRC_CLK:usb",
+      "kind": "CLOCK_SOURCE",
+      "name": "usb",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 49,
+      "data": {
+        "frequency_hz": 48000000
+      }
+    },
+    {
+      "id": "SRC_CLK:aon",
+      "kind": "CLOCK_SOURCE",
+      "name": "aon",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 51,
+      "data": {
+        "frequency_hz": 200000
+      }
+    },
+    {
+      "id": "EP:rv_core_ibex.corei",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "rv_core_ibex.corei",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 25,
+      "data": {
+        "role": "HOST",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_main_i",
+        "reset_port": "rst_main_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "EP:rv_dm.sba",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "rv_dm.sba",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 39,
+      "data": {
+        "role": "HOST",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_main_i",
+        "reset_port": "rst_main_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "EP:rom_ctrl.rom",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "rom_ctrl.rom",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 61,
+      "data": {
+        "role": "DEVICE",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_main_i",
+        "reset_port": "rst_main_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "EP:rom_ctrl.regs",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "rom_ctrl.regs",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 68,
+      "data": {
+        "role": "DEVICE",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_main_i",
+        "reset_port": "rst_main_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "EP:sram_ctrl_main.ram",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "sram_ctrl_main.ram",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 230,
+      "data": {
+        "role": "DEVICE",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_main_i",
+        "reset_port": "rst_main_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "EP:peri",
+      "kind": "FABRIC_ENDPOINT",
+      "name": "peri",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 75,
+      "data": {
+        "role": "DEVICE",
+        "fabric_ref": "FAB:MAIN",
+        "clock_port": "clk_fixed_i",
+        "reset_port": "rst_fixed_ni",
+        "domain_binding": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "SPACE:hart",
+      "kind": "ADDRESS_SPACE",
+      "name": "hart",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 5,
+      "data": {
+        "address_bits": null
+      }
+    },
+    {
+      "id": "BASE:uart0",
+      "kind": "ADDRESS_ANCHOR",
+      "name": "uart0",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 280,
+      "data": {
+        "space_ref": "SPACE:hart",
+        "base": 1073741824,
+        "size_bytes": null,
+        "clock_name": "io_div4",
+        "reset_name": "lc_io_div4",
+        "size_state": "UNKNOWN_FROM_EXCERPT"
+      }
+    },
+    {
+      "id": "BASE:uart1",
+      "kind": "ADDRESS_ANCHOR",
+      "name": "uart1",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 296,
+      "data": {
+        "space_ref": "SPACE:hart",
+        "base": 1073807360,
+        "size_bytes": null,
+        "clock_name": "io_div4",
+        "reset_name": "lc_io_div4",
+        "size_state": "UNKNOWN_FROM_EXCERPT"
+      }
+    },
+    {
+      "id": "BASE:uart2",
+      "kind": "ADDRESS_ANCHOR",
+      "name": "uart2",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 312,
+      "data": {
+        "space_ref": "SPACE:hart",
+        "base": 1073872896,
+        "size_bytes": null,
+        "clock_name": "io_div4",
+        "reset_name": "lc_io_div4",
+        "size_state": "UNKNOWN_FROM_EXCERPT"
+      }
+    },
+    {
+      "id": "BASE:uart3",
+      "kind": "ADDRESS_ANCHOR",
+      "name": "uart3",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 328,
+      "data": {
+        "space_ref": "SPACE:hart",
+        "base": 1073938432,
+        "size_bytes": null,
+        "clock_name": "io_div4",
+        "reset_name": "lc_io_div4",
+        "size_state": "UNKNOWN_FROM_EXCERPT"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "EDGE-0001",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "FAB:MAIN",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 3,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0002",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "PD:Aon",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 14,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0003",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "PD:Main",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 14,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0004",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "SRC_CLK:main",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 45,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0005",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "SRC_CLK:io",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 47,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0006",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "SRC_CLK:usb",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 49,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0007",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "SRC_CLK:aon",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 51,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0008",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:rv_core_ibex.corei",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 25,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0009",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:rv_dm.sba",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 39,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0010",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:rom_ctrl.rom",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 61,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0011",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:rom_ctrl.regs",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 68,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0012",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:sram_ctrl_main.ram",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 230,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0013",
+      "kind": "FABRIC_ENDPOINT_OF",
+      "src": "FAB:MAIN",
+      "dst": "EP:peri",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 75,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0014",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_core_ibex.corei",
+      "dst": "EP:rom_ctrl.rom",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 272,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0015",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_core_ibex.corei",
+      "dst": "EP:sram_ctrl_main.ram",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 272,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0016",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_dm.sba",
+      "dst": "EP:rom_ctrl.rom",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 288,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0017",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_dm.sba",
+      "dst": "EP:rom_ctrl.regs",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 288,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0018",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_dm.sba",
+      "dst": "EP:sram_ctrl_main.ram",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 288,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0019",
+      "kind": "ROUTE_TO",
+      "src": "EP:rv_dm.sba",
+      "dst": "EP:peri",
+      "source_refs": [
+        "XBAR"
+      ],
+      "source_line": 288,
+      "data": {
+        "source_declared": true
+      }
+    },
+    {
+      "id": "EDGE-0020",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "SPACE:hart",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 5,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0021",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "BASE:uart0",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 280,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0022",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "BASE:uart1",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 296,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0023",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "BASE:uart2",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 312,
+      "data": {}
+    },
+    {
+      "id": "EDGE-0024",
+      "kind": "CONTAINS",
+      "src": "SOC:EARLGREY",
+      "dst": "BASE:uart3",
+      "source_refs": [
+        "TOP"
+      ],
+      "source_line": 328,
+      "data": {}
+    }
+  ],
+  "coverage": {
+    "scope": "PARTIAL_EXCERPT",
+    "topology_complete": false,
+    "pins_complete": false,
+    "address_map_complete": false,
+    "csr_complete": false,
+    "clock_reset_complete": false,
+    "ip_qualification_complete": false
+  },
+  "authorizations": {
+    "customer_approved": false,
+    "engineering_implementation": false,
+    "dmc_dispatch": false,
+    "release_approved": false
+  }
+}

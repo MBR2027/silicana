@@ -1,0 +1,11 @@
+{
+  "authority": "PROPOSAL_ONLY",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "original_v1_untouched": true,
+  "packet_sha256": "8a9cd8148e8ba6b692db931a1f724fb27a88835c5db7a0784c8fcd003e896ca5",
+  "prompt_sha256": "677b247b8e4b987fabdb147802ef67a7fa11e8e476ba309ea26fdc0c56ad5829",
+  "rtl_context_included": false,
+  "schema_modified": false,
+  "sds_sha256": "b4ad3e2deeaaf8f2fb303372323f896c75fb3a7c0be3ba7d638c5e6b8f9d7d33",
+  "v1_proposal_sha256": "c25d61bff13100932a7dc28a3d25b4134dc06ac6d94b6904b70137af76bfccb9"
+}

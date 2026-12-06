@@ -1,0 +1,32 @@
+{
+  "api_attempt_count": 1,
+  "api_error_type": null,
+  "canonical_sds_changed": false,
+  "conventional_baseline_minutes": null,
+  "economic_go_no_go": "NOT_ASSESSED",
+  "finish_reason": "stop",
+  "http_status": 200,
+  "human_preparation_minutes": null,
+  "human_review_minutes": null,
+  "human_rework_minutes": null,
+  "implementation_authorized": false,
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "nvidia",
+  "raw_model_text_present": true,
+  "request_elapsed_seconds": 23.451,
+  "requirement_id_mentions_only_not_quality": {
+    "REQ:TX_DISABLE": true,
+    "REQ:TX_DONE": true,
+    "REQ:TX_FIFO": true,
+    "REQ:TX_FRAME": true,
+    "REQ:TX_PARITY": true,
+    "REQ:TX_STATUS": true
+  },
+  "research_only": true,
+  "rtl_or_behavioral_verification": "NOT_PERFORMED",
+  "rubric_sha256": "d8a16e1fdf914007cf5ef04d10d7b4d15fff7974f767ec4ed3fadc7ae53019a3",
+  "sds_revision": 0,
+  "sds_sha256": "b4ad3e2deeaaf8f2fb303372323f896c75fb3a7c0be3ba7d638c5e6b8f9d7d33",
+  "semantic_engineering_review": "NOT_PERFORMED",
+  "truncated_by_model_token_limit": false
+}

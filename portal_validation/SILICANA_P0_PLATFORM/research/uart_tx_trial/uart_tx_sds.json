@@ -1,0 +1,248 @@
+{
+  "schema_version": "silicana-sds-v0.5",
+  "project_id": "PUBLIC-OPENTITAN-UART-TX-RESEARCH",
+  "revision": 0,
+  "maturity": "EXPLORATION",
+  "intake": null,
+  "source_catalog": [
+    {
+      "id": "OT-THEORY",
+      "locator": "https://opentitan.org/earlgrey_1.0.0/book/hw/ip/uart/doc/theory_of_operation.html",
+      "revision": "earlgrey_1.0.0",
+      "source_sha256": null,
+      "verification": "CURATED_EXCERPT_ONLY"
+    },
+    {
+      "id": "OT-INTERFACES",
+      "locator": "https://opentitan.org/earlgrey_1.0.0/book/hw/ip/uart/doc/interfaces.html",
+      "revision": "earlgrey_1.0.0",
+      "source_sha256": null,
+      "verification": "CURATED_EXCERPT_ONLY"
+    }
+  ],
+  "fixture_identity": {
+    "provenance": "RESEARCH_ONLY_CURATED_PUBLIC_OPENTITAN_EARLGREY_1_0_0",
+    "facts_sha256": null,
+    "source_snapshot_pinned": false
+  },
+  "nodes": [
+    {
+      "id": "PRODUCT:UART",
+      "kind": "PRODUCT",
+      "name": "Public reference UART (TX bounded scope)",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"research_scope": "UART transmit subfunction only; not an entire peripheral qualification"}
+    },
+    {
+      "id": "CU:UART",
+      "kind": "COMPOSITION_UNIT",
+      "name": "UART integration boundary (not evaluated)",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {
+        "scope": {"owns": ["Define UART-level integration obligations in a later experiment"], "excludes": ["Integration is not part of TX-only research run"]},
+        "concerns": ["control", "data", "clock_reset"],
+        "requirement_refs": [],
+        "interface_refs": [],
+        "constraint_refs": [],
+        "decision_refs": []
+      }
+    },
+    {
+      "id": "EU:UART_TX",
+      "kind": "ENGINEERING_UNIT",
+      "name": "UART transmit datapath and local FIFO control",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {
+        "scope": {
+          "owns": ["Queue up to 32 transmit bytes", "Serialize data and optional parity to TX pin", "Derive transmit status events"],
+          "excludes": ["TL-UL register transport and decode", "16x baud NCO implementation", "UART receiver", "Pin override", "SoC integration and clock/reset generation"],
+          "owns_refs": ["BLOCK:TX_FIFO", "BLOCK:TX_SERIALIZER"],
+          "excludes_refs": []
+        },
+        "concerns": ["data", "control", "clock_reset"],
+        "requirement_refs": ["REQ:TX_FRAME", "REQ:TX_PARITY", "REQ:TX_FIFO", "REQ:TX_DISABLE", "REQ:TX_DONE", "REQ:TX_STATUS"],
+        "interface_refs": ["IF:TX_WRITES", "IF:TX_CONFIG", "IF:BAUD", "IF:TX_PIN", "IF:TX_EVENTS"],
+        "constraint_refs": ["CON:TX_BIT_TIMING", "CON:TX_FIFO_DEPTH"],
+        "decision_refs": []
+      }
+    },
+    {
+      "id": "BLOCK:TX_FIFO",
+      "kind": "BLOCK",
+      "name": "Transmit byte FIFO logical function",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"function": "32-byte FIFO; implementation choice is open"}
+    },
+    {
+      "id": "BLOCK:TX_SERIALIZER",
+      "kind": "BLOCK",
+      "name": "Transmit serializer logical function",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"function": "Start/data/optional parity/stop serializer; implementation choice is open"}
+    },
+    {
+      "id": "IF:TX_WRITES",
+      "kind": "INTERFACE",
+      "name": "Abstract WDATA-to-TX FIFO enqueue boundary",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"contract": {"input": "8-bit byte on accepted WDATA write", "behavior": "Accepted bytes enqueue in order; concrete bus protocol and FIFO-full policy are out of scope"}}
+    },
+    {
+      "id": "IF:TX_CONFIG",
+      "kind": "INTERFACE",
+      "name": "Transmit enable and optional parity configuration",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"contract": {"inputs": ["TX enable", "parity enable", "parity selection odd/even"], "behavior": "TX remains queued while disabled; configuration change during an active frame is unresolved"}}
+    },
+    {
+      "id": "IF:BAUD",
+      "kind": "INTERFACE",
+      "name": "Baud-bit tick input",
+      "status": "CANDIDATE",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"contract": {"input": "one-bit-time tick derived from baud generator", "behavior": "Advances serializer one frame bit per baud tick; NCO implementation external"}}
+    },
+    {
+      "id": "IF:TX_PIN",
+      "kind": "INTERFACE",
+      "name": "UART tx output pin",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY", "OT-INTERFACES"],
+      "source_line": null,
+      "data": {"contract": {"output": "tx serial pin, idle high", "frame": "0 start, eight data LSB first, optional odd/even parity, 1 stop"}}
+    },
+    {
+      "id": "IF:TX_EVENTS",
+      "kind": "INTERFACE",
+      "name": "TX status events and watermark outputs",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY", "OT-INTERFACES"],
+      "source_line": null,
+      "data": {"contract": {"outputs": ["tx_done event", "tx_watermark level", "tx_empty level"], "behavior": "tx_done after final byte completes; tx_empty and watermark reflect FIFO level"}}
+    },
+    {
+      "id": "REQ:TX_FRAME",
+      "kind": "REQUIREMENT",
+      "name": "UART transmit framing",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "When transmitting, TX idles at 1, sends start 0, eight data bits least-significant first, then stop 1 (with parity between data and stop only if enabled).", "verification": "For every 8-bit byte test generated pin sequence versus bit-accurate golden frame oracle."}
+    },
+    {
+      "id": "REQ:TX_PARITY",
+      "kind": "REQUIREMENT",
+      "name": "Optional odd/even parity",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "Configurable parity is either absent or one odd/even parity bit after eight data bits and before stop.", "verification": "Golden oracle checks disabled/odd/even parity for representative bytes."}
+    },
+    {
+      "id": "REQ:TX_FIFO",
+      "kind": "REQUIREMENT",
+      "name": "32-byte transmit FIFO",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "WDATA writes enqueue bytes into a 32-byte FIFO; transmitter consumes queued bytes in order.", "verification": "FIFO directed tests cover enqueue order, 32-byte capacity, and sequential byte transmission; handling of a write while full is excluded and must be called out."}
+    },
+    {
+      "id": "REQ:TX_DISABLE",
+      "kind": "REQUIREMENT",
+      "name": "Disabled TX retains enqueued data",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "While TX disabled, enqueued bytes remain buffered and transmit once TX is enabled.", "verification": "Disable, enqueue multiple bytes, check no serial frames until enabled and FIFO order after enable."}
+    },
+    {
+      "id": "REQ:TX_DONE",
+      "kind": "REQUIREMENT",
+      "name": "tx_done after final frame completion",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "When the FIFO becomes empty through transmission, tx_done is raised only after the last byte has fully completed transmission, distinct from watermark event.", "verification": "Queue one and two bytes; assert tx_done cannot precede final stop-bit completion, and differentiate from tx_empty."}
+    },
+    {
+      "id": "REQ:TX_STATUS",
+      "kind": "REQUIREMENT",
+      "name": "Level-based TX watermark and empty status",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"statement": "tx_watermark is a persistent level when FIFO depth is below configured TX watermark; tx_empty persists while FIFO is empty, independently of tx_done.", "verification": "Check level behavior at FIFO thresholds and while final byte remains in serializer."}
+    },
+    {
+      "id": "CON:TX_BIT_TIMING",
+      "kind": "CONSTRAINT",
+      "name": "Serial bit timing boundary",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"constraint": "Serializer outputs advance on baud clock boundaries, one bit per baud period", "out_of_scope": "NCO frequency calculation and clock source generation"}
+    },
+    {
+      "id": "CON:TX_FIFO_DEPTH",
+      "kind": "CONSTRAINT",
+      "name": "Transmit queue capacity",
+      "status": "CANDIDATE",
+      "origin": "SUPPLIER_SOURCE",
+      "source_refs": ["OT-THEORY"],
+      "source_line": null,
+      "data": {"capacity_bytes": 32, "ordering": "FIFO"}
+    }
+  ],
+  "edges": [
+    {"id": "EDGE:PRODUCT-CU", "kind": "CONTAINS", "src": "PRODUCT:UART", "dst": "CU:UART", "source_refs": [], "source_line": null, "data": {}},
+    {"id": "EDGE:CU-TX", "kind": "CONTAINS", "src": "CU:UART", "dst": "EU:UART_TX", "source_refs": [], "source_line": null, "data": {}}
+  ],
+  "coverage": {
+    "scope": "BOUNDED_RESEARCH",
+    "topology_complete": false,
+    "pins_complete": false,
+    "address_map_complete": false,
+    "csr_complete": false,
+    "clock_reset_complete": false,
+    "ip_qualification_complete": false
+  },
+  "authorizations": {
+    "customer_approved": false,
+    "engineering_implementation": false,
+    "dmc_dispatch": false,
+    "release_approved": false
+  }
+}

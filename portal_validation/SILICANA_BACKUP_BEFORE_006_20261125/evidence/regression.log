@@ -1,0 +1,22 @@
+== Compile React TypeScript Studio ==
+== Original SDS v0.5 regression ==
+----------------------------------------------------------------------
+Ran 311 tests in 4.546s
+
+OK
+== P0 connected Studio API regression ==
+test_list_events_and_proposals_are_consistent (test_api.BrowserBackendTests.test_list_events_and_proposals_are_consistent) ... ok
+test_list_proposals_reads_research_database (test_api.BrowserBackendTests.test_list_proposals_reads_research_database) ... ok
+test_ui_assets_from_real_server (test_api.BrowserBackendTests.test_ui_assets_from_real_server) ... ok
+test_api_readback_in_new_python_process (test_api.StudioTests.test_api_readback_in_new_python_process) ... ok
+test_health (test_api.StudioTests.test_health) ... ok
+test_invalid_requests_denied (test_api.StudioTests.test_invalid_requests_denied) ... ok
+test_parent_valid_research_only (test_api.StudioTests.test_parent_valid_research_only) ... ok
+test_proposal_persists_and_parent_does_not_change (test_api.StudioTests.test_proposal_persists_and_parent_does_not_change) ... ok
+test_reject_tampered_parent_file (test_api.StudioTests.test_reject_tampered_parent_file) ... ok
+test_scope_uses_real_graph (test_api.StudioTests.test_scope_uses_real_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.981s
+
+OK

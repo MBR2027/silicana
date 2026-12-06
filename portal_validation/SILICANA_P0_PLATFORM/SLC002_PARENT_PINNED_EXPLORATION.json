@@ -1,0 +1,769 @@
+{
+  "authorizations": {
+    "customer_approved": false,
+    "dmc_dispatch": false,
+    "engineering_implementation": false,
+    "release_approved": false
+  },
+  "coverage": {
+    "address_map_complete": false,
+    "clock_reset_complete": false,
+    "csr_complete": false,
+    "ip_qualification_complete": false,
+    "pins_complete": false,
+    "scope": "BOUNDED_RESEARCH",
+    "topology_complete": false
+  },
+  "edges": [
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:001",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "PRODUCT:SW1"
+    },
+    {
+      "data": {},
+      "dst": "SUBSYS:INGRESS",
+      "id": "EDGE:002",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "SUBSYS:FABRIC",
+      "id": "EDGE:003",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "SUBSYS:EGRESS",
+      "id": "EDGE:004",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "SUBSYS:MGMT",
+      "id": "EDGE:005",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "SUBSYS:PHY",
+      "id": "EDGE:006",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "FABRIC:SW1",
+      "id": "EDGE:007",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH0",
+      "id": "EDGE:008",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH1",
+      "id": "EDGE:009",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH2",
+      "id": "EDGE:010",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH3",
+      "id": "EDGE:011",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH4",
+      "id": "EDGE:012",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH5",
+      "id": "EDGE:013",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH6",
+      "id": "EDGE:014",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "PORT:ETH7",
+      "id": "EDGE:015",
+      "kind": "CONTAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "DIE:SW1"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:016",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:PORTS"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:017",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:FRAME"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:018",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:L2"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:019",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:CONTROL"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:020",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:PERF"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:021",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:RTL"
+    },
+    {
+      "data": {},
+      "dst": "DIE:SW1",
+      "id": "EDGE:022",
+      "kind": "CONSTRAINS",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "src": "REQ:PPA"
+    },
+    {
+      "data": {},
+      "dst": "FABRIC:SW1",
+      "id": "EDGE:023",
+      "kind": "RELATED_TO",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-ARCH",
+        "SRC:SW1-AUDIT"
+      ],
+      "src": "DECISION:SSF"
+    },
+    {
+      "data": {},
+      "dst": "OPEN:FAIRNESS",
+      "id": "EDGE:024",
+      "kind": "DEPENDS_ON",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-AUDIT"
+      ],
+      "src": "FABRIC:SW1"
+    },
+    {
+      "data": {},
+      "dst": "OPEN:INTEGRATION",
+      "id": "EDGE:025",
+      "kind": "DEPENDS_ON",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-AUDIT-CHECKPOINT"
+      ],
+      "src": "DIE:SW1"
+    }
+  ],
+  "engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+  "fixture_identity": {
+    "facts_sha256": "8677ab99d3787f81d3a2784bb7eb5869b277871b9e5d30eeccda33a9f3b9b47d",
+    "provenance": "SW1-001 source + later SW1-002 audit reconciled for exploration; no authority grant",
+    "source_snapshot_pinned": false
+  },
+  "intake": null,
+  "maturity": "EXPLORATION",
+  "nodes": [
+    {
+      "data": {
+        "aggregate_nominal_rate_gbps": 200,
+        "capacity_is_nominal_sum": true,
+        "design_class": "Ethernet switch research vehicle",
+        "die_count": 1
+      },
+      "id": "PRODUCT:SW1",
+      "kind": "PRODUCT",
+      "name": "SW-1 Single-Die Switch ASIC",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-ARCH",
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "DIE:SW1",
+      "kind": "DIE",
+      "name": "SW-1 ASIC die",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "SUBSYS:INGRESS",
+      "kind": "SUBSYSTEM",
+      "name": "Ingress parsing and classification",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "architecture_release": "HOLD_SW1_002",
+        "candidate": "B / SILICANA Scalable Fabric",
+        "comparison_baseline": "A / flat VOQ + crossbar"
+      },
+      "id": "SUBSYS:FABRIC",
+      "kind": "SUBSYSTEM",
+      "name": "Switch fabric (architecture qualification pending)",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-ARCH",
+        "SRC:SW1-AUDIT"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {},
+      "id": "SUBSYS:EGRESS",
+      "kind": "SUBSYSTEM",
+      "name": "Egress queues and scheduler",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {},
+      "id": "SUBSYS:MGMT",
+      "kind": "SUBSYSTEM",
+      "name": "Management, telemetry and CSR",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "ip_rights": "UNKNOWN",
+        "technology": "UNKNOWN"
+      },
+      "id": "SUBSYS:PHY",
+      "kind": "SUBSYSTEM",
+      "name": "MAC/PCS/SerDes integration",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "N_ports": 8,
+        "T_ports_per_tile": 8,
+        "architecture": "SSF Candidate B - provisional",
+        "cell_bytes_candidates": [
+          128,
+          256,
+          512
+        ],
+        "cell_bytes_primary": 256,
+        "hierarchy_advantage_at_N8_T8": "NOT_ESTABLISHED",
+        "tile_count_for_N8_T8": 1
+      },
+      "id": "FABRIC:SW1",
+      "kind": "FABRIC",
+      "name": "Candidate switch-fabric architecture",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-ARCH",
+        "SRC:SW1-AUDIT"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "aggregate_nominal_gbps": 200,
+        "future_parameterized_N": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "port_count": 8,
+        "port_rate_gbps": 25
+      },
+      "id": "REQ:PORTS",
+      "kind": "REQUIREMENT",
+      "name": "8 nominal 25GbE ports",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "max_frame_bytes": 9416,
+        "min_frame_bytes": 64
+      },
+      "id": "REQ:FRAME",
+      "kind": "REQUIREMENT",
+      "name": "Ethernet frame sizes",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "VLAN": "OPTIONAL_FIRST_SILICON",
+        "learning_vs_static": "OPEN"
+      },
+      "id": "REQ:L2",
+      "kind": "REQUIREMENT",
+      "name": "L2 forwarding and classification",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "data": {
+        "detailed_protocols": "UNRESOLVED",
+        "mandatory_interfaces": [
+          "PFC",
+          "ECN",
+          "tile_credit_backpressure"
+        ]
+      },
+      "id": "REQ:CONTROL",
+      "kind": "REQUIREMENT",
+      "name": "PFC, ECN, credit and backpressure",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "no_performance_advantage_claim": true,
+        "numerical_acceptance": "UNRESOLVED",
+        "requires_baseline_comparison": true,
+        "test_workloads": [
+          "uniform",
+          "permutation",
+          "incast",
+          "hotspot",
+          "MoE-like",
+          "locality-biased"
+        ]
+      },
+      "id": "REQ:PERF",
+      "kind": "REQUIREMENT",
+      "name": "Throughput and head-of-line / incast behavior",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "DMC_release": "BLOCKED",
+        "tool_execution": "NOT_DEMONSTRATED"
+      },
+      "id": "REQ:RTL",
+      "kind": "REQUIREMENT",
+      "name": "SDS-governed RTL/DV evidence required",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PDK": "NOT_SELECTED",
+        "foundry": "NOT_SELECTED",
+        "signoff_targets": "UNRESOLVED"
+      },
+      "id": "REQ:PPA",
+      "kind": "REQUIREMENT",
+      "name": "Technology-specific power area timing",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "current_disposition": "PROVISIONAL_RESEARCH_ONLY",
+        "implementation_ready": false,
+        "later_qualification": "HOLD_SW1_002",
+        "prior_decision": "CANDIDATE_B_SELECTED_IN_SW1_001"
+      },
+      "id": "DECISION:SSF",
+      "kind": "DECISION",
+      "name": "SW1-001 Candidate B selection superseded for implementation by audit hold",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-ARCH",
+        "SRC:SW1-AUDIT",
+        "SRC:SW1-AUDIT-CHECKPOINT"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "required": [
+          "identical precomputed arrivals and seed ensemble",
+          "one physical input and output service per slot",
+          "source/destination tile edge budgets",
+          "common arbitration baseline",
+          "backpressure and loss/completion accounting",
+          "confidence intervals and analytical port-rate upper bounds"
+        ]
+      },
+      "id": "OPEN:FAIRNESS",
+      "kind": "OPEN_QUESTION",
+      "name": "Equal-resource flat vs tiled comparison",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-AUDIT"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {},
+      "id": "OPEN:INTEGRATION",
+      "kind": "OPEN_QUESTION",
+      "name": "Full pin/IP/clock/reset/CSR/PDK/DFT integration contracts",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS",
+        "SRC:SW1-AUDIT-CHECKPOINT"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH0",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 0",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH1",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 1",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH2",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 2",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH3",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 3",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH4",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 4",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH5",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 5",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH6",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 6",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "data": {
+        "PHY_MAC_PCS_binding": "UNRESOLVED",
+        "parent": "DIE:SW1",
+        "rate_gbps_nominal": 25
+      },
+      "id": "PORT:ETH7",
+      "kind": "PORT",
+      "name": "Nominal Ethernet port 7",
+      "origin": "ENGINEERING_PROPOSAL",
+      "source_line": null,
+      "source_refs": [
+        "SRC:SW1-LEGACY-SDS"
+      ],
+      "status": "UNRESOLVED"
+    }
+  ],
+  "parent_revision": null,
+  "project_id": "SILICANA-SW1-SINGLE-DIE",
+  "revision": 0,
+  "schema_version": "silicana-sds-v0.5",
+  "source_catalog": [
+    {
+      "id": "SRC:SW1-ARCH",
+      "locator": "sw1-001/selection/SW1-001_Architecture_Selection_Decision_v1.0.md",
+      "revision": "2026-11-07",
+      "source_sha256": "61371c400341b45a70c1035a7e19b7956ef19b93b02dd32a4b9bd86d16f07e00",
+      "verification": "FULL_FILE_VERIFIED"
+    },
+    {
+      "id": "SRC:SW1-LEGACY-SDS",
+      "locator": "sw1-001/sds/SW1_SDS_v0.5_Implementation_Ready_Baseline.md",
+      "revision": "2026-11-07",
+      "source_sha256": "880d21f693db806db38c4fcb76cdbe3968e119c12a3b7af473c5d78b6783764f",
+      "verification": "FULL_FILE_VERIFIED"
+    },
+    {
+      "id": "SRC:SW1-AUDIT",
+      "locator": "SILICANA_SW1_002_v02/docs/SW1-002_Independent_Audit_and_Sensitivity_v0.2.md",
+      "revision": "2026-11-07",
+      "source_sha256": "1ce8b53a8ac444e5f7271bfc66cb06a6300eb47f301168eddbe3eb6679dfcd71",
+      "verification": "FULL_FILE_VERIFIED"
+    },
+    {
+      "id": "SRC:SW1-AUDIT-CHECKPOINT",
+      "locator": "SILICANA_SW1_002_v02/docs/LIVE_CHECKPOINT_v0.2.md",
+      "revision": "2026-11-07",
+      "source_sha256": "461f5cd236dff25adc401e32cdc1772682f29b35511223f81212e34b8f8ea888",
+      "verification": "FULL_FILE_VERIFIED"
+    }
+  ]
+}

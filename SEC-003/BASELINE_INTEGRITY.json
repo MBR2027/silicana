@@ -1,0 +1,42 @@
+{
+  "core_archive": "SILICANA_CORE_V1_A01_STAGE1_BLIND_BENCHMARK_2026-11-30(1).zip",
+  "core_archive_sha256": "ec8df0983046fa259a042f7d9ddc6d0998fab692d9d7163aff5aef6a0ae9d0e4",
+  "architecture_archive_sha256": "dc423c1fafcffdce38fbce3e5c90d52885d2d2d07b3aacd6b44b2ecd32e2ffe7",
+  "requirements_sha256": "23289d77dd446859d667bf6211e9373a1a9642c80e850fe9fa735339c5a39a10",
+  "core_lock_checks": {
+    "sds-core/src/unified_sds.schema.json": true,
+    "sds-core/src/obligation_profile.schema.json": true,
+    "sds-core/src/contract_completeness.py": true,
+    "sds-core/src/canonical_semantics.py": true,
+    "sds-core/src/obligation_completeness.py": true,
+    "sds-core/src/golden_readiness.py": true,
+    "sds-core/src/semantic_adapter_dispatch.py": true,
+    "sds-core/obligation_profiles/MEM_FABRIC_OBLIGATIONS_V1.json": true,
+    "sds-core/obligation_profiles/SW1_STAGE4_OBLIGATIONS_V1.json": true
+  },
+  "architecture_manifest_checks": {
+    "01_METAMODEL.md": true,
+    "02_COMPOSITION.md": true,
+    "03_MATURITY_AND_LEASES.md": true,
+    "04_EVIDENCE_AND_ACCEPTANCE.md": true,
+    "05_CHANGE_AND_REQUALIFICATION.md": true,
+    "06_PILOT_WALKTHROUGHS.md": true,
+    "07_FOUNDER_DECISIONS.md": true,
+    "08_INTEGRITY.md": true,
+    "09_ENACTED_INVARIANTS.md": true,
+    "ARCHITECTURAL_REQUIREMENTS.json": true,
+    "DECISION_REGISTER.json": true,
+    "METAMODEL.json": true,
+    "PILOT_INTERFACES.json": true,
+    "START_HERE.md": true
+  },
+  "extracted_archive_members_verified": 148,
+  "recorded_regression": {
+    "retained": "468/468 PASS",
+    "new_v1_policy_tests": "9/9 PASS",
+    "combined": "477/477 PASS"
+  },
+  "regression_rerun": false,
+  "A01_executed": false,
+  "source_changes": false
+}

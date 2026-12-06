@@ -1,0 +1,32 @@
+{
+  "NO_AUTHORITY_GRANTED": true,
+  "supported_semantics": {
+    "structural": [
+      "mandatory clock_reset/fifo/stream_rules/csr/verification objects and typed fields",
+      "pin inventory direction/width",
+      "full CSR table offset/access/reset for all five registers",
+      "FIFO depth/bypass/ordering/min latency",
+      "reset polarity/synchronism vs narrative",
+      "verification property_class membership and VID mapping",
+      "choice narrative vs structured field consistency",
+      "proposal vs contract: digest, depth, bypass, min latency, clock/reset, widths"
+    ],
+    "not_supported": [
+      "cycle-exact ready/valid temporal proof without executable model",
+      "full semantic qualification while executable_model_present=false"
+    ]
+  },
+  "semantic_qualification_status": "STRUCTURAL_ONLY_CANDIDATE",
+  "gates": {
+    "A1": "PASS",
+    "A2_structural_semantic_internal": "PASS",
+    "A2_full_executable_qualification": "BLOCKED_NO_EXECUTABLE_MODEL",
+    "A3_founder": "PENDING_EXTERNAL_REVIEW",
+    "B1": "PASS",
+    "B2": "PASS",
+    "B3_generative_AI": "NOT_DEMONSTRATED",
+    "B4_independent_QA": "PENDING_EXTERNAL_REVIEW",
+    "B5_writeback": "BLOCKED"
+  },
+  "tests": "46/46 PASS"
+}

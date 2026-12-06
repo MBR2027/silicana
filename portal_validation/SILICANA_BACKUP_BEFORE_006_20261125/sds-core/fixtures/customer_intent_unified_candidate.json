@@ -1,0 +1,950 @@
+{
+  "schema_version": "silicana-sds-v0.4-unified-candidate",
+  "project_id": "S013-8215CBAF5A89",
+  "revision": 0,
+  "maturity": "SOURCE_INTAKE",
+  "intake": {
+    "legacy_schema": "a008-entry-v0.3-candidate",
+    "original_file_sha256": "9916584ab03fdd4cbfb1634c43cb0464e178d00893ce217e99e5504b1fca9dda",
+    "record_set_revision": 0,
+    "records_sha256": "ba094617e88c637d33a9ec30769f7f0918c340f9f6e471ede5aa166088dc0a78",
+    "records": [
+      {
+        "record_id": "SRC-CUSTOMER-001",
+        "kind": "SOURCE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "CUSTOMER_SOURCE",
+        "authority": "CUSTOMER",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "locator": "customer_edge_vision_soc.md",
+          "text": "# Proposed Edge-Vision Inference SoC — Customer Brief EV-1\n\nWe need a single-die semiconductor device that accepts video from two image sensors over MIPI CSI-2, runs a neural-network object detector, and sends bounding-box metadata to a host over PCIe. This is a proposed product requirement, not a qualified design.\n\nUnder the **nighttime pedestrian-detection workload** (two simultaneous 3840×2160, 30-frame/s camera streams), the time from **the complete arrival of a frame at the SoC's CSI-2 receive boundary** to **the corresponding detection metadata being made available at the host-visible output queue** must be at most **45 milliseconds at the 99th percentile**. The workload trace and model version are not yet supplied. Latency must not be measured from the neural-network core's first instruction.\n\nThe SoC package's average electrical power while executing that nighttime workload must not exceed **6 W** over a **60-second measurement window**. Separately, the same SoC package must use no more than **1.2 W average electrical power while idle**. A preliminary **8 W thermal-design rating** is proposed for heat-sink sizing and is not a measured peak electrical-power commitment.\n\nExternal memory shall be LPDDR5X. Supplier will propose qualified controller/PHY options. The customer prefers that SILICANA recommend a foundry and technology node; no foundry, PDK, or node is mandated. An image-signal-processor IP license may already exist, but access rights and test collateral have not been verified.\n\nRequired capabilities include scan-based production test, appropriate memory BIST, debug/test access, and an externally testable image sensor interface. Final ATPG coverage target, at-speed scan strategy, and package/board test responsibilities are open.\n\nThe host interface should support secure boot and field firmware update. Detailed security threat model and firmware policy remain open.\n",
+          "sha256": "8215cbaf5a893a0bce2adfd886f17e92f3931b8687b824e538618cd8f1b09d5a",
+          "media_type": ".md"
+        }
+      },
+      {
+        "record_id": "PRODUCT-001",
+        "kind": "PRODUCT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "Proposed Edge-Vision Inference SoC — Customer Brief EV-1",
+          "class": "single-die semiconductor device",
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "FUNCTION-001",
+        "kind": "FUNCTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "accepts video from two image sensors over MIPI CSI-2",
+          "intent": "accepts video from two image sensors over MIPI CSI-2",
+          "actors": [],
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "FUNCTION-002",
+        "kind": "FUNCTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "runs a neural-network object detector",
+          "intent": "runs a neural-network object detector",
+          "actors": [],
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "FUNCTION-003",
+        "kind": "FUNCTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "sends bounding-box metadata to a host over PCIe",
+          "intent": "sends bounding-box metadata to a host over PCIe",
+          "actors": [],
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "WORKLOAD_PROFILE-001",
+        "kind": "WORKLOAD_PROFILE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "nighttime pedestrian-detection",
+          "description": "Under the **nighttime pedestrian-detection workload",
+          "definition_status": "UNRESOLVED",
+          "traffic_descriptor": null
+        }
+      },
+      {
+        "record_id": "CONSTRAINT-001",
+        "kind": "CONSTRAINT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "scope_ref": "WORKLOAD_PROFILE-001",
+          "statement": "two simultaneous 3840×2160, 30-frame/s",
+          "constraint_class": "QUALITATIVE",
+          "limit": {
+            "state": "UNSPECIFIED",
+            "value": null,
+            "unit": null,
+            "operator": null
+          },
+          "operating_conditions": {
+            "workload_ref": "WORKLOAD_PROFILE-001"
+          }
+        }
+      },
+      {
+        "record_id": "FUNCTION-004",
+        "kind": "FUNCTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "name": "End-to-end transaction: complete arrival of a frame at the SoC's CSI-",
+          "intent": "From complete arrival of a frame at the SoC's CSI-2 receive boundary to corresponding detection metadata being made available at the host-visible output queue",
+          "actors": [],
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "TRANSACTION-001",
+        "kind": "TRANSACTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          },
+          {
+            "relation": "DEPENDS_ON",
+            "target_ref": "FUNCTION-004"
+          }
+        ],
+        "data": {
+          "function_ref": "FUNCTION-004",
+          "initiator": null,
+          "target": null,
+          "request_event": "complete arrival of a frame at the SoC's CSI-2 receive boundary",
+          "completion_event": "corresponding detection metadata being made available at the host-visible output queue",
+          "completion_semantics": "END_TO_END",
+          "transfer_size_bytes": null,
+          "definition_status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "PERFORMANCE_CONTRACT-001",
+        "kind": "PERFORMANCE_CONTRACT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          },
+          {
+            "relation": "DEPENDS_ON",
+            "target_ref": "TRANSACTION-001"
+          }
+        ],
+        "data": {
+          "function_ref": "FUNCTION-004",
+          "transaction_ref": "TRANSACTION-001",
+          "metric": "LATENCY",
+          "metric_scope": "TRANSACTION",
+          "target": {
+            "state": "PROVISIONAL",
+            "value": 45.0,
+            "unit": "ms",
+            "operator": "<="
+          },
+          "statistic": "p99",
+          "operating_conditions": {
+            "workload_ref": "WORKLOAD_PROFILE-001",
+            "scope": "END_TO_END"
+          },
+          "measurement_status": "PROPOSED",
+          "acceptance_method": null,
+          "decision_owner": "CUSTOMER"
+        }
+      },
+      {
+        "record_id": "POWER_BOUNDARY-001",
+        "kind": "POWER_BOUNDARY",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "entity_ref": "SOC_PACKAGE",
+          "boundary_scope": "PACKAGE",
+          "quantity_kind": "ELECTRICAL_POWER_AVG",
+          "limit": {
+            "value": 6.0,
+            "unit": "W",
+            "operator": "<="
+          },
+          "normalized_W": 6.0,
+          "workload_ref": "WORKLOAD_PROFILE-001",
+          "measurement_interval_s": 60.0,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "POWER_BOUNDARY-002",
+        "kind": "POWER_BOUNDARY",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "entity_ref": "SOC_PACKAGE",
+          "boundary_scope": "PACKAGE",
+          "quantity_kind": "ELECTRICAL_POWER_IDLE",
+          "limit": {
+            "value": 1.2,
+            "unit": "W",
+            "operator": "<="
+          },
+          "normalized_W": 1.2,
+          "workload_ref": "IDLE",
+          "measurement_interval_s": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "POWER_BOUNDARY-003",
+        "kind": "POWER_BOUNDARY",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "entity_ref": "SOC_PACKAGE",
+          "boundary_scope": "PACKAGE",
+          "quantity_kind": "THERMAL_DESIGN_RATING",
+          "limit": {
+            "value": 8.0,
+            "unit": "W",
+            "operator": "="
+          },
+          "normalized_W": 8.0,
+          "workload_ref": "THERMAL_SIZING",
+          "measurement_interval_s": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "TECHNOLOGY_CONTRACT-001",
+        "kind": "TECHNOLOGY_CONTRACT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "die_id": "PRIMARY_DIE",
+          "foundry": {
+            "mode": "OPEN",
+            "value": null
+          },
+          "node": {
+            "mode": "OPEN",
+            "value": null
+          },
+          "pdk_revision": null,
+          "qualification_state": "NOT_QUALIFIED"
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-001",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Select foundry/node candidate(s) and acquire qualified PDK, libraries and access rights",
+          "related_refs": [],
+          "decision_owner": "FACTORY_DELEGATE",
+          "required_by_gate": "IMPLEMENTATION_ENTRY",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "CONSTRAINT-002",
+        "kind": "CONSTRAINT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "scope_ref": null,
+          "statement": "External memory shall be LPDDR5X",
+          "constraint_class": "TECHNOLOGY",
+          "limit": {
+            "state": "UNSPECIFIED",
+            "value": null,
+            "unit": null,
+            "operator": null
+          },
+          "operating_conditions": null
+        }
+      },
+      {
+        "record_id": "FOUNDATION_IP_CONTRACT-001",
+        "kind": "FOUNDATION_IP_CONTRACT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "function": "LPDDR5X controller/PHY",
+          "die_id": "PRIMARY_DIE",
+          "vendor": null,
+          "ip_type": "HARD",
+          "license_state": "UNKNOWN",
+          "qualification_state": "UNQUALIFIED",
+          "required_views": [
+            "COMPATIBILITY",
+            "TIMING",
+            "PHYSICAL",
+            "TEST"
+          ]
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-002",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Identify available qualified memory controller/PHY, PDK and licensing status",
+          "related_refs": [],
+          "decision_owner": "FACTORY_DELEGATE",
+          "required_by_gate": "IMPLEMENTATION_ENTRY",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "FOUNDATION_IP_CONTRACT-002",
+        "kind": "FOUNDATION_IP_CONTRACT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "function": "An image-signal-processor",
+          "die_id": "PRIMARY_DIE",
+          "vendor": null,
+          "ip_type": "SOFT",
+          "license_state": "UNKNOWN",
+          "qualification_state": "UNQUALIFIED",
+          "required_views": [
+            "INTEGRATION",
+            "TEST"
+          ]
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-003",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Verify IP rights, compatible deliverables and test collateral for An image-signal-processor",
+          "related_refs": [],
+          "decision_owner": "CUSTOMER",
+          "required_by_gate": "IMPLEMENTATION_ENTRY",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "TESTABILITY_OBJECTIVE-001",
+        "kind": "TESTABILITY_OBJECTIVE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "objective": "scan required",
+          "required_metric": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "TESTABILITY_OBJECTIVE-002",
+        "kind": "TESTABILITY_OBJECTIVE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "objective": "memory BIST required",
+          "required_metric": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "TESTABILITY_OBJECTIVE-003",
+        "kind": "TESTABILITY_OBJECTIVE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "objective": "debug/test access required",
+          "required_metric": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "TESTABILITY_OBJECTIVE-004",
+        "kind": "TESTABILITY_OBJECTIVE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "objective": "externally testable sensor interface required",
+          "required_metric": null,
+          "status": "PROPOSED"
+        }
+      },
+      {
+        "record_id": "CONSTRAINT-003",
+        "kind": "CONSTRAINT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "scope_ref": null,
+          "statement": "secure boot required",
+          "constraint_class": "QUALITATIVE",
+          "limit": {
+            "state": "UNSPECIFIED",
+            "value": null,
+            "unit": null,
+            "operator": null
+          },
+          "operating_conditions": {
+            "domain": "SECURITY"
+          }
+        }
+      },
+      {
+        "record_id": "CONSTRAINT-004",
+        "kind": "CONSTRAINT",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "scope_ref": null,
+          "statement": "firmware update required",
+          "constraint_class": "QUALITATIVE",
+          "limit": {
+            "state": "UNSPECIFIED",
+            "value": null,
+            "unit": null,
+            "operator": null
+          },
+          "operating_conditions": {
+            "domain": "SECURITY"
+          }
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-004",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Supply workload trace and model version",
+          "related_refs": [],
+          "decision_owner": "CUSTOMER",
+          "required_by_gate": "RELEVANT_STATION",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-005",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Define ATPG coverage, at-speed test and test responsibilities",
+          "related_refs": [],
+          "decision_owner": "CUSTOMER",
+          "required_by_gate": "RELEVANT_STATION",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-006",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Define product security threat model and firmware policy",
+          "related_refs": [],
+          "decision_owner": "CUSTOMER",
+          "required_by_gate": "RELEVANT_STATION",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "OPEN_QUESTION-007",
+        "kind": "OPEN_QUESTION",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "CANDIDATE",
+        "origin": "AI_EXTRACTION",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [
+          "SRC-CUSTOMER-001"
+        ],
+        "relations": [
+          {
+            "relation": "DERIVED_FROM",
+            "target_ref": "SRC-CUSTOMER-001"
+          }
+        ],
+        "data": {
+          "question": "Validate supplier IP rights and DFT collateral",
+          "related_refs": [],
+          "decision_owner": "FACTORY_DELEGATE",
+          "required_by_gate": "RELEVANT_STATION",
+          "resolution_status": "OPEN"
+        }
+      },
+      {
+        "record_id": "BASELINE-001",
+        "kind": "BASELINE",
+        "record_version": 1,
+        "project_id": "S013-8215CBAF5A89",
+        "lifecycle": "NEEDS_CLARIFICATION",
+        "origin": "FACTORY_POLICY",
+        "authority": "NONE",
+        "owner": "ENTRY_REVIEW",
+        "source_refs": [],
+        "relations": [],
+        "data": {
+          "baseline_kind": "PRODUCT_INTENT",
+          "baseline_status": "DRAFT",
+          "readiness": "CLARIFICATION_ONLY",
+          "included_refs": [
+            "SRC-CUSTOMER-001",
+            "PRODUCT-001",
+            "FUNCTION-001",
+            "FUNCTION-002",
+            "FUNCTION-003",
+            "WORKLOAD_PROFILE-001",
+            "CONSTRAINT-001",
+            "FUNCTION-004",
+            "TRANSACTION-001",
+            "PERFORMANCE_CONTRACT-001",
+            "POWER_BOUNDARY-001",
+            "POWER_BOUNDARY-002",
+            "POWER_BOUNDARY-003",
+            "TECHNOLOGY_CONTRACT-001",
+            "OPEN_QUESTION-001",
+            "CONSTRAINT-002",
+            "FOUNDATION_IP_CONTRACT-001",
+            "OPEN_QUESTION-002",
+            "FOUNDATION_IP_CONTRACT-002",
+            "OPEN_QUESTION-003",
+            "TESTABILITY_OBJECTIVE-001",
+            "TESTABILITY_OBJECTIVE-002",
+            "TESTABILITY_OBJECTIVE-003",
+            "TESTABILITY_OBJECTIVE-004",
+            "CONSTRAINT-003",
+            "CONSTRAINT-004",
+            "OPEN_QUESTION-004",
+            "OPEN_QUESTION-005",
+            "OPEN_QUESTION-006",
+            "OPEN_QUESTION-007"
+          ],
+          "open_question_refs": [
+            "OPEN_QUESTION-001",
+            "OPEN_QUESTION-002",
+            "OPEN_QUESTION-003",
+            "OPEN_QUESTION-004",
+            "OPEN_QUESTION-005",
+            "OPEN_QUESTION-006",
+            "OPEN_QUESTION-007"
+          ],
+          "approval_refs": []
+        }
+      }
+    ],
+    "approved": false
+  },
+  "source_catalog": [],
+  "fixture_identity": {
+    "provenance": "PRIOR_A008_S013_CANDIDATE",
+    "facts_sha256": null,
+    "source_snapshot_pinned": false
+  },
+  "nodes": [],
+  "edges": [],
+  "coverage": {
+    "scope": "INTAKE_ONLY",
+    "topology_complete": false,
+    "pins_complete": false,
+    "address_map_complete": false,
+    "csr_complete": false,
+    "clock_reset_complete": false,
+    "ip_qualification_complete": false
+  },
+  "authorizations": {
+    "customer_approved": false,
+    "engineering_implementation": false,
+    "dmc_dispatch": false,
+    "release_approved": false
+  }
+}

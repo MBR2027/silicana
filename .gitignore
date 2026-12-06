@@ -1,0 +1,29 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.sha256
+
+# Local runtime databases
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+
+# Preserve synthetic CP01 fixture
+!SEC-006-W01/fixtures/CP01_SAMPLE.sqlite
+
+# Local environment and credentials
+.venv/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.pytest_cache/

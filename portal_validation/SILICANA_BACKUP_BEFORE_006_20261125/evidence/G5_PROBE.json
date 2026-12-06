@@ -1,0 +1,12 @@
+{
+  "adapter": "http://127.0.0.1:11434/api/generate",
+  "authority": "NO_AUTHORITY_GRANTED",
+  "available": false,
+  "blocker": "LOCAL_AI_DISABLED",
+  "enabled": false,
+  "error_type": "URLError",
+  "mode": "LOCAL_ONLY",
+  "model": "",
+  "paid_ai_allowed": false,
+  "real_inference_completed": false
+}

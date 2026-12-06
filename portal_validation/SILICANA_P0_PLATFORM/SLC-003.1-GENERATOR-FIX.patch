@@ -1,0 +1,91 @@
+diff --git a/slc003_work/fix_before/sds-core/src/build_schema.py b/slc003_work/fix_after/sds-core/src/build_schema.py
+index 26472d9..e8aa339 100644
+--- a/slc003_work/fix_before/sds-core/src/build_schema.py
++++ b/slc003_work/fix_after/sds-core/src/build_schema.py
+@@ -255,3 +255,7 @@
++# SLC-003.1: preserve canonical EU/CU types during deterministic regeneration.
++from engineering_units import extend_unit_schema
++extend_unit_schema(schema)
++
+ path = Path(__file__).parent / "unified_sds.schema.json"
+ path.write_text(json.dumps(schema, indent=2) + "\n")
+ print(path)
+diff --git a/slc003_work/fix_before/sds-core/src/engineering_units.py b/slc003_work/fix_after/sds-core/src/engineering_units.py
+index 9d2207c..04c85e0 100644
+--- a/slc003_work/fix_before/sds-core/src/engineering_units.py
++++ b/slc003_work/fix_after/sds-core/src/engineering_units.py
+@@ -23,6 +23,74 @@ REFERENCE_KINDS = {
+ }
+ 
+ 
++def extend_unit_schema(schema: dict[str, Any]) -> None:
++    """Add the EU/CU vocabulary to build_schema.py's generated SDS schema.
++
++    This is idempotent and preserves existing, unrelated node-condition rules.
++    The generator, not an edited generated JSON file, is authoritative.
++    """
++    defs = schema['$defs']
++    node = defs['node']
++    kinds = node['properties']['kind']['enum']
++    for kind in ('ENGINEERING_UNIT', 'COMPOSITION_UNIT'):
++        if kind not in kinds:
++            kinds.append(kind)
++
++    for kind in ('ENGINEERING_UNIT', 'COMPOSITION_UNIT'):
++        rule = {
++            'if': {'properties': {'kind': {'const': kind}}, 'required': ['kind']},
++            'then': {'properties': {'data': {'$ref': '#/$defs/unit_definition_data'}}},
++        }
++        existing_rules = node.setdefault('allOf', [])
++        if rule not in existing_rules:
++            existing_rules.append(rule)
++
++    string_ref_array = {
++        'type': 'array', 'uniqueItems': True,
++        'items': {'type': 'string', 'minLength': 1, 'pattern': r'\S'},
++    }
++    defs['string_ref_array'] = string_ref_array
++    defs['nonempty_string_array'] = {
++        'type': 'array', 'minItems': 1, 'uniqueItems': True,
++        'items': {'type': 'string', 'minLength': 1, 'pattern': r'\S'},
++    }
++    defs['unit_definition_data'] = {
++        'description': (
++            'SLC-003.1: declarative unit intent only. Hierarchy is represented '
++            'exclusively by canonical CONTAINS edges, and cross-unit dependencies '
++            'by DEPENDS_ON edges. No mutable execution, evidence, deliverable, '
++            'or approval state is allowed here.'
++        ),
++        'type': 'object',
++        'additionalProperties': False,
++        'required': [
++            'scope', 'concerns', 'requirement_refs', 'interface_refs',
++            'constraint_refs', 'approved_decision_refs',
++        ],
++        'properties': {
++            'scope': {
++                'type': 'object', 'additionalProperties': False,
++                'required': ['owns', 'excludes'],
++                'properties': {
++                    'owns': {'$ref': '#/$defs/nonempty_string_array'},
++                    'excludes': {'$ref': '#/$defs/string_ref_array'},
++                },
++            },
++            'concerns': {
++                'type': 'array', 'minItems': 1, 'uniqueItems': True,
++                'items': {'enum': [
++                    'control', 'data', 'clock_reset', 'power', 'security',
++                    'dft', 'physical', 'analog',
++                ]},
++            },
++            'requirement_refs': {'$ref': '#/$defs/string_ref_array'},
++            'interface_refs': {'$ref': '#/$defs/string_ref_array'},
++            'constraint_refs': {'$ref': '#/$defs/string_ref_array'},
++            'approved_decision_refs': {'$ref': '#/$defs/string_ref_array'},
++        },
++    }
++
++
+ def check_canonical_units(sds: dict[str, Any]) -> list[dict[str, str]]:
+     """Return stable fail-closed issue records for EU/CU graph semantics.
+ 

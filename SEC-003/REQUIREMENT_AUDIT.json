@@ -1,0 +1,817 @@
+[
+  {
+    "id": "CA01-R01",
+    "decision": "CA01",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "Constraint",
+      "Contract",
+      "Decision",
+      "Finding",
+      "Obligation",
+      "Requirement"
+    ],
+    "requirement": "Every mandatory extension has an exact type/version/digest, typed payload, qualified rule definitions and authority; unsupported mandatory semantics hard-block dependent activities.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Opt-in semantic rules block unsupported types; profile pins exist, but generic node data is unconstrained.",
+    "gap": "Mandatory extension registry, typed payload/version/authority and enforcement on every dependent activity.",
+    "source_refs": [
+      "src/canonical_semantics.py:278-332",
+      "src/golden_readiness.py:45-63",
+      "src/unified_sds.schema.json:379-381"
+    ],
+    "regression_refs": [
+      "tests/test_canonical_semantics_memory_fabric.py:162-169",
+      "tests/test_v10_golden_policy_profile_schema.py:31-61"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA01-R02",
+    "decision": "CA01",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "Constraint",
+      "Contract",
+      "Decision",
+      "Finding",
+      "Obligation",
+      "Requirement"
+    ],
+    "requirement": "Every obligation has exact source, scope, single accountable owner and applicable evidence requirements.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND",
+    "observed": "Obligation inventory checks fields, node kind and references; EU ownership is bounded object ownership.",
+    "gap": "Per-obligation accountable principal, exact source and criterion linkage.",
+    "source_refs": [
+      "src/obligation_completeness.py:128-185",
+      "src/engineering_units.py:278-300",
+      "src/unified_sds.schema.json:365-381"
+    ],
+    "regression_refs": [
+      "tests/test_core_purity_obligation_inventory.py:100-159",
+      "tests/test_slc003_canonical_units.py:93-112"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA02-R01",
+    "decision": "CA02",
+    "AF": [
+      "AF01",
+      "AF05"
+    ],
+    "entities": [
+      "Allocation",
+      "Assessment",
+      "Contract",
+      "Scope"
+    ],
+    "requirement": "Containment is acyclic; engineering dependency cycles are distinct and allowed. Parent closure requires explicit allocation, composition and residual evidence, never child status rollup.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFINE",
+    "observed": "Containment cycle rejected separately; EU dependency cycle reported as unresolved integration blocker, not structural ERROR.",
+    "gap": "Explicit allocation and residual acceptance; permit governed iterative convergence rather than blanket cycle closure block.",
+    "source_refs": [
+      "src/unified_sds.py:182-205",
+      "src/engineering_units.py:302-377",
+      "src/contract_completeness.py:375-427"
+    ],
+    "regression_refs": [
+      "tests/test_slc003_canonical_units.py:125-162",
+      "tests/test_core_purity_obligation_inventory.py:116-125"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA03-R01",
+    "decision": "CA03",
+    "AF": [
+      "AF03"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "Binding",
+      "Obligation",
+      "Scope"
+    ],
+    "requirement": "Evaluate applicability in exact instance/mode/realization context using TRUE/FALSE/UNKNOWN; FALSE requires traceable justification, UNKNOWN blocks dependent closure. Reevaluate on changed supporting fingerprints.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Scoped exclusions require authority; profile applicability checks are narrow, not a contextual predicate system.",
+    "gap": "Three-valued instance/mode/realization evaluation with fact pins and reevaluation; avoid area-wide exclusion from intersecting scope alone.",
+    "source_refs": [
+      "src/contract_completeness.py:76-119",
+      "src/golden_readiness.py:72-98",
+      "src/contract_profiles.py:92-103"
+    ],
+    "regression_refs": [
+      "tests/test_v10_golden_policy_profile_schema.py:62-81",
+      "tests/test_v05_i2_2_contracts.py:172-192"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA04-R01",
+    "decision": "CA04",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "Binding",
+      "Constraint",
+      "EquivalenceAssessment",
+      "Interface"
+    ],
+    "requirement": "Technology binding requires authorized source revision, digest, units, conditions, scope and current qualification evidence. Unbound or conflicting constraints block or fail as appropriate; no invented numerical substitutes.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Exact integration pins vendor/version/configuration, rights source and manifest digest; source catalog used in Golden review.",
+    "gap": "Authorized technology constraints, units, PVT/mode, qualification evidence and conflict checks across scopes.",
+    "source_refs": [
+      "src/exact_integration.py:45-94",
+      "src/golden_readiness.py:65-70"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_6_exact_integration.py:43-62",
+      "tests/test_v05_i2_7_9_conformance_and_governor.py:23-49"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA04-R02",
+    "decision": "CA04",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "Binding",
+      "Constraint",
+      "EquivalenceAssessment",
+      "Interface"
+    ],
+    "requirement": "Qualification status is a derived projection of current acceptance/disposition, never a writable authoritative flag.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Legacy _ip_qualified accepts BOUND or vendor/version, while strict opt-in integration checks stronger metadata.",
+    "gap": "Replace writable binding qualification shortcuts with current acceptance projections; no legacy promotion.",
+    "source_refs": [
+      "src/contract_completeness.py:128-141",
+      "src/exact_integration.py:63-94",
+      "src/customer_transactions.py:120-127"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_2_contracts.py:114-121",
+      "tests/test_v05_i2_6_exact_integration.py:51-62"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA05-R01",
+    "decision": "CA05",
+    "AF": [
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Contract",
+      "Interface",
+      "Obligation",
+      "RoleAssignment"
+    ],
+    "requirement": "Exactly one accountable owner per obligation; contributors may be multiple. Delegation must be scoped, revocable, time-valid and within delegator rights.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND",
+    "observed": "Scoped actor-class grants and exclusive EU object ownership exist.",
+    "gap": "Exactly one accountable owner per obligation; delegated rights, scope, revocation and expiration.",
+    "source_refs": [
+      "src/authority.py:169-250",
+      "src/engineering_units.py:373-375"
+    ],
+    "regression_refs": [
+      "tests/test_slc003_canonical_units.py:105-112",
+      "tests/test_v05_i1_3_adversarial.py:95-127"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA05-R02",
+    "decision": "CA05",
+    "AF": [
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Contract",
+      "Interface",
+      "Obligation",
+      "RoleAssignment"
+    ],
+    "requirement": "Executor cannot grant itself authority; execution, evidence production, independent acceptance and release rights are separately checked; producer cannot accept own evidence.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Prototype actor authentication and reviewer-role checks; simulator has external-review confirmation.",
+    "gap": "Real principal authentication, delegation and producer/acceptor inequality, separate release rights; caller assertions are not authority.",
+    "source_refs": [
+      "src/authority.py:71-90",
+      "src/governor_g1.py:400-421",
+      "src/governor_g1.py:474-486"
+    ],
+    "regression_refs": [
+      "tests/test_g11_sds_stage_contracts.py:68-86",
+      "tests/test_g1_governor_kernel.py:31-40"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA06-R01",
+    "decision": "CA06",
+    "AF": [
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "Decision",
+      "SpecReview",
+      "SpecSnapshot"
+    ],
+    "requirement": "Maturity is a record/revision/context projection independent of execution and verification; INTAKE\u2192DEFINED\u2192REVIEWED\u2192BASELINED requires scoped specification review and publication authority, not implementation evidence.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "G06 separates review from verification, but document-wide maturity includes IMPLEMENTATION_READY and RELEASE_CANDIDATE, gate-coupled.",
+    "gap": "Scoped normative maturity projection independent of implementation and release.",
+    "source_refs": [
+      "src/maturity.py:16-75",
+      "src/golden_readiness.py:100-135",
+      "src/unified_sds.py:103-126"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_1_schema.py:67-105",
+      "tests/test_v10_golden_policy_profile_schema.py:82-99"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA06-R02",
+    "decision": "CA06",
+    "AF": [
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "Decision",
+      "SpecReview",
+      "SpecSnapshot"
+    ],
+    "requirement": "Concurrent activity eligibility is local; provisional assumptions explicitly bounded and cannot satisfy mandatory safety, legal or unsupported semantic requirements.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Independent scope grants, overlapping activity tuples and upstream provisional pins exist in non-dispatching simulator.",
+    "gap": "Bounded assumption objects with hard exclusions for mandatory safety/legal/unsupported semantics and local eligibility.",
+    "source_refs": [
+      "src/authority.py:198-227",
+      "src/governor_g1.py:156-210",
+      "src/governor_g1.py:233-272"
+    ],
+    "regression_refs": [
+      "tests/test_slc0032_unit_activity_leases.py:77-86",
+      "tests/test_slc0032_unit_activity_leases.py:120-138"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA07-R01",
+    "decision": "CA07",
+    "AF": [
+      "AF04",
+      "AF05"
+    ],
+    "entities": [
+      "ActivityDefinition",
+      "Artifact",
+      "ExecutionEvent",
+      "Lease"
+    ],
+    "requirement": "Grant atomically checks authority, entry criteria, reviewed read set, scope, snapshot, TTL and fencing epoch. Output registration atomically rechecks current authority, epoch, dependency fingerprints and effect policy; mismatch quarantines output.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Simulator pins snapshot, scope and contract, checks output digest and upstream pins; no transactional execution authority.",
+    "gap": "Atomic grant/commit, TTL, epoch, reviewed reads, effects and quarantine; actual concurrent fencing absent.",
+    "source_refs": [
+      "src/governor_g1.py:47-104",
+      "src/governor_g1.py:217-231",
+      "src/governor_g1.py:331-345"
+    ],
+    "regression_refs": [
+      "tests/test_slc0032_unit_activity_leases.py:139-162",
+      "tests/test_g11_sds_stage_contracts.py:65-79"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA07-R02",
+    "decision": "CA07",
+    "AF": [
+      "AF04",
+      "AF05"
+    ],
+    "entities": [
+      "ActivityDefinition",
+      "Artifact",
+      "ExecutionEvent",
+      "Lease"
+    ],
+    "requirement": "Provisional lease forbids irreversible effects, manufacturing, customer release, signoff and tapeout. Outputs inherit union of upstream provisional origins and local assumptions; consumption requires explicit provisional authorization covering all unresolved origins.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Runtime pins explicit upstream assumption and blocks unleased EU dependency; G1 cannot dispatch at all.",
+    "gap": "Transitive provisional origin union on artifacts, explicit authorized consumption, and irreversible effect enforcement in real executor.",
+    "source_refs": [
+      "src/governor_g1.py:1-9",
+      "src/governor_g1.py:233-272",
+      "src/governor_g1.py:306-329"
+    ],
+    "regression_refs": [
+      "tests/test_slc0032_unit_activity_leases.py:195-208",
+      "tests/test_slc0032_unit_activity_leases.py:223-248"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA07-R03",
+    "decision": "CA07",
+    "AF": [
+      "AF04",
+      "AF05"
+    ],
+    "entities": [
+      "ActivityDefinition",
+      "Artifact",
+      "ExecutionEvent",
+      "Lease"
+    ],
+    "requirement": "Revocation, expiry, supersession and affected dependencies fence writers; renewal/retry requires fresh authorization. No execution lease confers normative approval or acceptance authority.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Stale states and successor identity prevent selected simulated reuse; no actual time-limited authorization lease.",
+    "gap": "Expiry/revocation/epoch fencing, fresh retry authorization and persistent enforcement.",
+    "source_refs": [
+      "src/governor_g1.py:285-304",
+      "src/governor_g1.py:422-442",
+      "src/governor_g1.py:487-518"
+    ],
+    "regression_refs": [
+      "tests/test_g1_governor_kernel.py:66-74",
+      "tests/test_slc0032_unit_activity_leases.py:249-284"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA08-R01",
+    "decision": "CA08",
+    "AF": [
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Artifact",
+      "Assessment",
+      "Disposition",
+      "Evidence",
+      "ReleaseDecision"
+    ],
+    "requirement": "Artifacts, evidence, assessments, acceptance and release decisions are append-only, version/context bound; digest proves identity not correctness. Missing/inaccessible/inconclusive evidence cannot close an obligation.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Evidence registry ties metadata digest to scope, stage checks evidence types and metrics; same evidence ID replaced in returned SDS.",
+    "gap": "Append-only separately stored artifact/evidence/assessment/acceptance records, custody and missing/inconclusive blocking.",
+    "source_refs": [
+      "src/authority.py:386-450",
+      "src/governor_g1.py:346-376",
+      "src/unified_sds.schema.json:249-260"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i1_3_adversarial.py:42-94",
+      "tests/test_g11_sds_stage_contracts.py:60-79"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA08-R02",
+    "decision": "CA08",
+    "AF": [
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Artifact",
+      "Assessment",
+      "Disposition",
+      "Evidence",
+      "ReleaseDecision"
+    ],
+    "requirement": "Acceptance requires current applicable criterion and independent authority in each required dimension; provisional origins must be discharged by explicit evidence-backed dispositions before authoritative closure.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "G06 separates dimensions; governed reviewer check and upstream accepted-state prerequisite.",
+    "gap": "Independent principal per applicable criterion/dimension; explicit evidence-backed discharge of inherited provisional origins.",
+    "source_refs": [
+      "src/golden_readiness.py:100-135",
+      "src/governor_g1.py:306-316",
+      "src/governor_g1.py:400-421"
+    ],
+    "regression_refs": [
+      "tests/test_v10_golden_policy_profile_schema.py:82-99",
+      "tests/test_slc0032_unit_activity_leases.py:195-208"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA08-R03",
+    "decision": "CA08",
+    "AF": [
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Artifact",
+      "Assessment",
+      "Disposition",
+      "Evidence",
+      "ReleaseDecision"
+    ],
+    "requirement": "Corrections, revocations and changed applicability append records. Waivers require scoped authorized decision, risk, validity, rationale and affected obligations; prohibited for legal, non-waivable foundry and mandatory safety obligations; waiver is not PASS.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Authorized exclusions have scope and justification; evidence registry replaces entries and scope invalidation drops active grants.",
+    "gap": "Append-only supersession and scoped risk/validity/authority waiver record with non-waivable classification; exclusion is not waiver.",
+    "source_refs": [
+      "src/contract_completeness.py:76-119",
+      "src/authority.py:348-383",
+      "src/authority.py:438-450"
+    ],
+    "regression_refs": [
+      "tests/test_v10_golden_policy_profile_schema.py:68-81",
+      "tests/test_v05_i2_2_contracts.py:172-192"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA09-R01",
+    "decision": "CA09",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "ChangeProposal",
+      "Dependency",
+      "Disposition",
+      "EquivalenceAssessment",
+      "ImpactAssessment"
+    ],
+    "requirement": "Compare semantic fields, applicability, bindings, methods and artifact fingerprints; use reviewed read sets, including transitive/provisional inputs. Missing dependency information yields UNKNOWN, not independence.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Whole node/edge directional fingerprints and before/after projections; unknown edge kinds fail closed.",
+    "gap": "Reviewed field-level read sets, completeness, transitive and external dependencies; missing record is UNKNOWN.",
+    "source_refs": [
+      "src/engineering.py:67-126",
+      "src/integration_closure.py:55-93"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_3_1_dependency_integrity.py:40-74",
+      "tests/test_v05_i2_7_9_conformance_and_governor.py:63-78"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA09-R02",
+    "decision": "CA09",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "ChangeProposal",
+      "Dependency",
+      "Disposition",
+      "EquivalenceAssessment",
+      "ImpactAssessment"
+    ],
+    "requirement": "Propagate affected contexts through dependency graph to finite fixed point; record witness paths; engineering convergence is separate and unresolved tradeoffs escalate.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND",
+    "observed": "Finite set expansion for dependencies and lease propagation; graph cycle recognized as integration blocker.",
+    "gap": "Typed context-sensitive impact witness paths, convergence criteria and governed escalation.",
+    "source_refs": [
+      "src/engineering.py:86-126",
+      "src/governor_g1.py:274-295",
+      "src/engineering_units.py:342-371"
+    ],
+    "regression_refs": [
+      "tests/test_slc003_canonical_units.py:147-162",
+      "tests/test_slc0032_unit_activity_leases.py:257-284"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA09-R03",
+    "decision": "CA09",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "ChangeProposal",
+      "Dependency",
+      "Disposition",
+      "EquivalenceAssessment",
+      "ImpactAssessment"
+    ],
+    "requirement": "Publish change and invalidate affected or uncertain leases atomically with output registration fencing. Unaffected pinned work may finish but does not imply new-revision acceptance.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Read-only impact report and G1 proposal holds affected activities; no atomic publication with real workers.",
+    "gap": "Atomic change/lease invalidation/output fence; explicit new-revision acceptance.",
+    "source_refs": [
+      "src/integration_closure.py:55-93",
+      "src/governor_g1.py:487-518",
+      "src/authority.py:348-383"
+    ],
+    "regression_refs": [
+      "tests/test_g1_governor_kernel.py:44-74",
+      "tests/test_v05_i2_7_9_conformance_and_governor.py:63-84"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA09-R04",
+    "decision": "CA09",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "entities": [
+      "ApplicabilityAssessment",
+      "ChangeProposal",
+      "Dependency",
+      "Disposition",
+      "EquivalenceAssessment",
+      "ImpactAssessment"
+    ],
+    "requirement": "Classify UNAFFECTED, REASSESS_REQUIRED, REEXECUTION_REQUIRED or UNKNOWN; retain historical records; evidence reuse under new revision requires explicit authorized assessment. Changed external tool/library/model digest defaults to requalification unless certified equivalent for scope/context.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Scope authorization remains usable if fingerprint unchanged; exact integration pins views; no equivalence assessment or four-way evidence disposition.",
+    "gap": "Explicit reuse assessment for new revision; external fingerprint requalification default and certified equivalence.",
+    "source_refs": [
+      "src/authority.py:300-345",
+      "src/exact_integration.py:85-94",
+      "src/integration_closure.py:71-93"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_3_1_dependency_integrity.py:40-64",
+      "tests/test_v05_i2_6_exact_integration.py:55-62"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA10-R01",
+    "decision": "CA10",
+    "AF": [
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "ActivityDefinition",
+      "Binding",
+      "Contract",
+      "Decision",
+      "Obligation"
+    ],
+    "requirement": "Versioned realization decisions select approved profiles for NEW, REUSE, CUSTOMER, VENDOR, FOUNDRY or EXTERNAL at each scope; composite paths use child scopes. Product guarantees remain unchanged unless authorized change.",
+    "implementation_status": "MISSING",
+    "migration_class": "EXTEND",
+    "observed": "Contract profiles and supplier IP binding are adjacent mechanisms, not a realization decision model.",
+    "gap": "Six approved versioned realization paths and scoped composite strategies; preserve guarantees.",
+    "source_refs": [
+      "src/contract_profiles.py:147-180",
+      "src/exact_integration.py:63-94",
+      "src/obligation_completeness.py:128-185"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_6_exact_integration.py:43-62"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA10-R02",
+    "decision": "CA10",
+    "AF": [
+      "AF03",
+      "AF05"
+    ],
+    "entities": [
+      "ActivityDefinition",
+      "Binding",
+      "Contract",
+      "Decision",
+      "Obligation"
+    ],
+    "requirement": "Derive obligations from profile, applicability and bindings; require appropriate qualification and integration evidence for every path, including usage rights and delivery constraints. Vendor acceptance does not imply product acceptance. Changes invoke CA09.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Profiles check structure, exact IP integration requires rights source and views manifest; independent qualification explicitly not established.",
+    "gap": "Realization-driven obligations for all six paths, rights/delivery verification and integration acceptance; governed changes.",
+    "source_refs": [
+      "src/contract_profiles.py:147-180",
+      "src/exact_integration.py:63-94",
+      "src/obligation_completeness.py:128-185"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_6_exact_integration.py:43-62",
+      "tests/test_core_purity_obligation_inventory.py:163-177"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA11-R01",
+    "decision": "CA11",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF04"
+    ],
+    "entities": [
+      "ChangeProposal",
+      "Constraint",
+      "Decision",
+      "Finding",
+      "SpecReview"
+    ],
+    "requirement": "Proven contradictions FAIL with qualified reproducible witness and source trace; missing, unsupported or suspected mandatory findings BLOCK. Preserve original claims and record options without automatic normative change.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND",
+    "observed": "Generic checker distinguishes FAIL and BLOCKED; semantic findings feed completeness; customer changes revision-controlled.",
+    "gap": "Qualified witnesses and exact sources per finding, suspected contradiction record and authorized resolution history.",
+    "source_refs": [
+      "src/canonical_semantics.py:278-332",
+      "src/contract_completeness.py:393-409",
+      "src/customer_transactions.py:84-168"
+    ],
+    "regression_refs": [
+      "tests/test_canonical_semantics_memory_fabric.py:55-69",
+      "tests/test_canonical_semantics_memory_fabric.py:80-91",
+      "tests/test_canonical_semantics_memory_fabric.py:162-169"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA11-R02",
+    "decision": "CA11",
+    "AF": [
+      "AF01",
+      "AF03",
+      "AF04"
+    ],
+    "entities": [
+      "ChangeProposal",
+      "Constraint",
+      "Decision",
+      "Finding",
+      "SpecReview"
+    ],
+    "requirement": "Check assumptions for satisfiability and unsupported circular reasoning; unresolved mandatory contradictions cannot be waived or provisionally passed. Resolve only through authorized revision and CA09 requalification.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Specific contradiction checks and unit dependency-cycle blocker exist, not general assumption satisfiability.",
+    "gap": "Typed assumption discharge, circular proof rejection, contradiction non-waivability and authorized resolution requalification.",
+    "source_refs": [
+      "src/canonical_semantics.py:268-332",
+      "src/engineering_units.py:342-371",
+      "src/contract_completeness.py:393-409"
+    ],
+    "regression_refs": [
+      "tests/test_canonical_semantics_memory_fabric.py:142-153",
+      "tests/test_slc003_canonical_units.py:155-162"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA12-R01",
+    "decision": "CA12",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Allocation",
+      "Assessment",
+      "EvidenceRequirement",
+      "ReleaseDecision"
+    ],
+    "requirement": "Every mandatory product requirement must be allocated or have an owned residual obligation. Composition requires qualified domain rule, compatible assumptions, explicit discharge and independent integration/system acceptance; budgets are not evidence.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "EU/CU requirement references, profile inventory and bounded integration checks; no general allocation/residual closure proof.",
+    "gap": "Mandatory allocation coverage, qualified composition, assumptions and independent system/integration evidence.",
+    "source_refs": [
+      "src/engineering_units.py:278-285",
+      "src/obligation_completeness.py:139-185",
+      "src/exact_integration.py:45-94"
+    ],
+    "regression_refs": [
+      "tests/test_core_purity_obligation_inventory.py:116-125",
+      "tests/test_v05_i2_6_exact_integration.py:43-62"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA12-R02",
+    "decision": "CA12",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Allocation",
+      "Assessment",
+      "EvidenceRequirement",
+      "ReleaseDecision"
+    ],
+    "requirement": "Release requires exact approved snapshot, current applicable acceptance dimensions, composition and residual closure, discharged provisional origins, no unresolved mandatory findings, valid waivers and exact qualified manifest, independently authorized.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "REFACTOR",
+    "observed": "Physical-release gate checks evidence kinds and prerequisites; top-level release flag derived from grant; no exact release manifest predicate.",
+    "gap": "Independent release record with exact snapshot/manifest, applicable dimensions, residual closure, provenance, findings and waivers.",
+    "source_refs": [
+      "src/authority.py:169-227",
+      "src/authority.py:278-297",
+      "src/unified_sds.schema.json:210-233"
+    ],
+    "regression_refs": [
+      "tests/test_g1_governor_kernel.py:85-88",
+      "tests/test_v05_i2_1_schema.py:67-97"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  },
+  {
+    "id": "CA12-R03",
+    "decision": "CA12",
+    "AF": [
+      "AF01",
+      "AF02",
+      "AF05"
+    ],
+    "entities": [
+      "Acceptance",
+      "Allocation",
+      "Assessment",
+      "EvidenceRequirement",
+      "ReleaseDecision"
+    ],
+    "requirement": "Respect contractual delivery boundary; pre-silicon evidence cannot establish actual post-silicon performance or yield. Release-relevant changes invoke CA09.",
+    "implementation_status": "PARTIAL",
+    "migration_class": "EXTEND_AND_GATE",
+    "observed": "Integration report explicitly disclaims full closure; change impact is diagnostic only.",
+    "gap": "Explicit contractual delivery boundary and claim/evidence type restrictions, release dependency requalification.",
+    "source_refs": [
+      "src/integration_closure.py:16-52",
+      "src/integration_closure.py:55-93"
+    ],
+    "regression_refs": [
+      "tests/test_v05_i2_7_9_conformance_and_governor.py:55-84"
+    ],
+    "regression_evidence": "Existing test source inspected; not rerun; adjacent tests do not prove full requirement."
+  }
+]

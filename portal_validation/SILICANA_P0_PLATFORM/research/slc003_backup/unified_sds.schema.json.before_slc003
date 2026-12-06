@@ -1,0 +1,619 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:silicana:sds:v0.4-v0.5-unified",
+  "title": "SILICANA SDS v0.4 / v0.5 unified schema (additive)",
+  "description": "Additive dual-version schema. v0.4 documents remain valid with original three maturity states and const-false authorizations. v0.5 adds maturity states and optional engineering/authority identity fields. High maturity labels require validated scoped authority in validate(), not mere presence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "maturity",
+    "intake",
+    "source_catalog",
+    "fixture_identity",
+    "nodes",
+    "edges",
+    "coverage",
+    "authorizations"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "silicana-sds-v0.4-unified-candidate",
+        "silicana-sds-v0.5"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "maturity": {
+      "enum": [
+        "SOURCE_INTAKE",
+        "EXPLORATION",
+        "INTEGRATION_CANDIDATE",
+        "PRODUCT_INTENT_BASELINE",
+        "IMPLEMENTATION_READY",
+        "RELEASE_CANDIDATE"
+      ]
+    },
+    "intake": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "legacy_schema",
+            "original_file_sha256",
+            "record_set_revision",
+            "records_sha256",
+            "records",
+            "approved"
+          ],
+          "properties": {
+            "legacy_schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "original_file_sha256": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record_set_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "records_sha256": {
+              "type": "string",
+              "minLength": 1
+            },
+            "records": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "approved": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "source_catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "locator",
+          "revision",
+          "source_sha256",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "CURATED_EXCERPT_ONLY",
+              "FULL_FILE_VERIFIED"
+            ]
+          }
+        }
+      }
+    },
+    "fixture_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "facts_sha256",
+        "source_snapshot_pinned"
+      ],
+      "properties": {
+        "provenance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_snapshot_pinned": {
+          "const": false
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "topology_complete",
+        "pins_complete",
+        "address_map_complete",
+        "csr_complete",
+        "clock_reset_complete",
+        "ip_qualification_complete"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "PARTIAL_EXCERPT",
+            "INTAKE_ONLY",
+            "BOUNDED_RESEARCH"
+          ]
+        },
+        "topology_complete": {
+          "type": "boolean"
+        },
+        "pins_complete": {
+          "type": "boolean"
+        },
+        "address_map_complete": {
+          "type": "boolean"
+        },
+        "csr_complete": {
+          "type": "boolean"
+        },
+        "clock_reset_complete": {
+          "type": "boolean"
+        },
+        "ip_qualification_complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "authorizations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer_approved",
+        "engineering_implementation",
+        "dmc_dispatch",
+        "release_approved"
+      ],
+      "properties": {
+        "customer_approved": {
+          "type": "boolean"
+        },
+        "engineering_implementation": {
+          "type": "boolean"
+        },
+        "dmc_dispatch": {
+          "type": "boolean"
+        },
+        "release_approved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "parent_revision": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "engineering_digest": {
+      "type": "string"
+    },
+    "scope_boundary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorization_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scope_authorizations": {
+      "type": "object"
+    },
+    "evidence_registry": {
+      "type": "object"
+    },
+    "work_package_definitions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "migration_note": {
+      "type": "object"
+    },
+    "stage_contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entry_obligations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/stage_obligation"
+            }
+          },
+          "exit_obligations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/stage_obligation"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "status",
+        "origin",
+        "source_refs",
+        "source_line",
+        "data"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "PRODUCT",
+            "PACKAGE",
+            "DIE",
+            "CHIPLET",
+            "SUBSYSTEM",
+            "BLOCK",
+            "IP_INSTANCE",
+            "PORT",
+            "INTERFACE",
+            "FABRIC",
+            "FABRIC_ENDPOINT",
+            "CLOCK_SOURCE",
+            "CLOCK_DOMAIN",
+            "RESET_DOMAIN",
+            "POWER_DOMAIN",
+            "ADDRESS_SPACE",
+            "ADDRESS_ANCHOR",
+            "ADDRESS_REGION",
+            "CSR_BLOCK",
+            "REGISTER",
+            "FIELD",
+            "DFT_RESOURCE",
+            "REQUIREMENT",
+            "CONSTRAINT",
+            "DECISION",
+            "OPEN_QUESTION",
+            "EVIDENCE",
+            "TECHNOLOGY",
+            "IP_CONTRACT",
+            "CONTRACT_EXCLUSION"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "UNRESOLVED",
+            "REJECTED"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "CUSTOMER_SOURCE",
+            "SUPPLIER_SOURCE",
+            "ENGINEERING_PROPOSAL",
+            "EXTRACTED_CANDIDATE"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_line": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "minimum": 0
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "src",
+        "dst",
+        "source_refs",
+        "source_line",
+        "data"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "CONTAINS",
+            "FABRIC_ENDPOINT_OF",
+            "ROUTE_TO",
+            "INTENDED_FLOW",
+            "CONNECTS_TO",
+            "IMPLEMENTS",
+            "CONSTRAINS",
+            "DEPENDS_ON",
+            "CLOCKED_BY",
+            "RESET_BY",
+            "POWERED_BY",
+            "MAPS_TO",
+            "VERIFIED_BY",
+            "RELATED_TO"
+          ]
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dst": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_line": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "minimum": 0
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "stage_obligation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "evidence_kind",
+        "acceptance_rule"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance_rule": {
+          "oneOf": [
+            {
+              "const": "PASS"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "metric",
+                "comparison",
+                "threshold",
+                "unit"
+              ],
+              "properties": {
+                "type": {
+                  "const": "METRIC"
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "comparison": {
+                  "enum": [
+                    ">=",
+                    ">",
+                    "<=",
+                    "<",
+                    "=="
+                  ]
+                },
+                "threshold": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "conditions"
+              ],
+              "properties": {
+                "type": {
+                  "const": "CONDITION_MATRIX"
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "selectors",
+                      "metric",
+                      "comparison",
+                      "threshold",
+                      "unit"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "selectors": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "additionalProperties": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "metric": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparison": {
+                        "enum": [
+                          ">=",
+                          ">",
+                          "<=",
+                          "<",
+                          "=="
+                        ]
+                      },
+                      "threshold": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "silicana-sds-v0.4-unified-candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "maturity": {
+            "enum": [
+              "SOURCE_INTAKE",
+              "EXPLORATION",
+              "INTEGRATION_CANDIDATE"
+            ]
+          },
+          "authorizations": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "customer_approved",
+              "engineering_implementation",
+              "dmc_dispatch",
+              "release_approved"
+            ],
+            "properties": {
+              "customer_approved": {
+                "const": false
+              },
+              "engineering_implementation": {
+                "const": false
+              },
+              "dmc_dispatch": {
+                "const": false
+              },
+              "release_approved": {
+                "const": false
+              }
+            }
+          },
+          "stage_contracts": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

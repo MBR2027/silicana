@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+SQLAlchemy>=2.0,<3
+jsonschema>=4,<5
+psycopg[binary]>=3,<4 # required only for PostgreSQL; install for deployment
+alembic>=1.13,<2 # reserved for future incremental migrations; versioned bootstrap is explicit

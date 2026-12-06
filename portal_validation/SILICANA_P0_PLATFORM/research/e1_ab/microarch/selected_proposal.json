@@ -1,0 +1,122 @@
+{
+  "NO_AUTHORITY_GRANTED": true,
+  "authority": "PROPOSAL_ONLY",
+  "choices": {
+    "SL-001": {
+      "decision": "1 posedge clk; sync active-low rst_n; no CDC",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-002": {
+      "decision": "64-bit data, 8-bit keep, valid/ready/last",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-003": {
+      "decision": "contiguous keep; nonlast=0xFF; no empty packets",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-004": {
+      "decision": "fixed one-to-one route; not L2/MAC",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-005": {
+      "decision": "32-beat FIFO; no bypass; min latency 1; conservative full",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-006": {
+      "decision": "RX_BEATS and TX_PACKETS saturating; no sw clear",
+      "rationale": "SLC-001 draft"
+    },
+    "SL-007": {
+      "decision": "simple single-cycle CSR not AXI-Lite; 5 regs as specified",
+      "rationale": "SLC-001 draft"
+    }
+  },
+  "contract_authority": "CANDIDATE_RESEARCH",
+  "contract_digest": "0eeafc715d24d3e6e5e5cf0ee4ed5c773cccfd24a2b4dc716ea5ce63a15d6ac4",
+  "decision_details": {
+    "clocking": {
+      "cdc": false,
+      "clocks": 1,
+      "edge": "posedge",
+      "reset": "sync_active_low",
+      "reset_polarity": "active_low",
+      "reset_synchronism": "synchronous"
+    },
+    "counters": {
+      "rx_beats": "sat_inc_on_accept",
+      "software_clear": false,
+      "tx_packets": "sat_inc_on_last_deliver"
+    },
+    "csr_transport": {
+      "preedge_observation": true,
+      "response": "same_cycle",
+      "transport": "simple_single_cycle_not_axi"
+    },
+    "fifo": {
+      "allow_conservative_full": true,
+      "bypass": false,
+      "depth_beats": 32,
+      "internal_organization": "OPT-A_REGISTERED_READ",
+      "minimum_output_latency_cycles": 1,
+      "ordering": "FIFO",
+      "overflow_behavior": "BACKPRESSURE"
+    },
+    "packet_rules": {
+      "illegal_source": "assert_not_repair",
+      "last_keep_legal": [
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "no_empty_packets": true,
+      "nonlast_keep": 255
+    },
+    "routing": {
+      "arbitration": "not_applicable",
+      "type": "fixed_one_input_to_one_output"
+    },
+    "stream": {
+      "data_width": 64,
+      "keep_width": 8,
+      "max_input_beats_per_cycle": 1,
+      "max_output_beats_per_cycle": 1,
+      "stall_stability": true,
+      "transfer": "rising_edge_valid_and_ready"
+    }
+  },
+  "format": "silicana-microarch-proposal-v0.1",
+  "limitations": [
+    "PROPOSAL_ONLY from CANDIDATE contract \u2014 not founder-approved",
+    "Independent semantic review PENDING",
+    "No RTL or write-back authorization"
+  ],
+  "microarch_option_id": "OPT-A_REGISTERED_READ",
+  "parent_pin": {
+    "engineering_digest": "b0d73491abb710e565d7a861a7f669c9a2a40fbeeb91b806cf657ee9bb3de26f",
+    "project_id": "SILICANA-SW1-SINGLE-DIE",
+    "revision": 0
+  },
+  "scope_node_ids": [
+    "SUBSYS:INGRESS",
+    "SUBSYS:EGRESS",
+    "SUBSYS:MGMT"
+  ],
+  "semantic_qualification": "REQUIRES_INDEPENDENT_REVIEW",
+  "verification_ids": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10"
+  ]
+}

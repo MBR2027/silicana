@@ -1,0 +1,1 @@
+React v16.0.0 and ReactDOM v16.0.1, Copyright Facebook Inc.; licensed under MIT. Bundled for offline local research only; upgrade before customer deployment. See https://github.com/facebook/react for current source and license.
